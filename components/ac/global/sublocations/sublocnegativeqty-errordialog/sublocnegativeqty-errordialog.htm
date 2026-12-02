@@ -1,0 +1,56 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h3 data-translate="7490">Error : Negative quantities restricted for sublocation(s)</h3>
+  </div>
+  <div class="panel-body">
+    <h4 data-translate="7491" style="padding: 0em 0.5em">
+      The items listed below don't have enough item quantity on-hand in their sublocations.
+      Please adjust item quantities or reassign excess items to another sublocation before tendering the document.
+    </h4>
+    <table class="table col-xs-12 table-bordered table-reponsive table-centered" style="font-size: 12px">
+      <thead>
+        <tr>
+          <th><strong data-translate="677">UPC</strong></th>
+          <th><strong data-translate="2118">Description 1</strong></th>
+          <th><strong data-translate="2119">Description 2</strong></th>
+          <th><strong data-translate="3333">Attribute</strong></th>
+          <th><strong data-translate="7492">Item size</strong></th>
+          <th><strong data-translate="7493">Sublocation ID</strong></th>
+          <th><strong data-translate="7344">Sublocation Code</strong></th>
+          <th><strong data-translate="7494">Sublocation Name</strong></th>
+          <th><strong data-translate="837">Doc Qty</strong></th>
+          <th><strong data-translate="7495">Sublocation Qty</strong></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="sublocDocItem in $ctrl.sublocationqtydata">
+          <td style="padding: 1em">{{sublocDocItem.upc}}</td>
+          <td style="padding: 1em">{{sublocDocItem.description1}}</td>
+          <td style="padding: 1em">{{sublocDocItem.description2}}</td>
+          <td style="padding: 1em">{{sublocDocItem.attribute}}</td>
+          <td style="padding: 1em">{{sublocDocItem.itemsize}}</td>
+          <td style="padding: 1em">{{sublocDocItem.sublocid}}</td>
+          <td style="padding: 1em">{{sublocDocItem.subloccode}}</td>
+          <td style="padding: 1em">{{sublocDocItem.sublocname}}</td>
+          <td style="padding: 1em">{{sublocDocItem.qty}}</td>
+          <td style="padding: 1em">{{sublocDocItem.sublocqty}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel-footer">
+    <div class="text-right">
+      <button class="btn btn-lg btn-default" style="border-radius: 0.4em" type="button" data-translate="1.1" ng-click="$ctrl.dismiss()">
+        OK
+      </button>
+    </div>
+  </div>
+</div>

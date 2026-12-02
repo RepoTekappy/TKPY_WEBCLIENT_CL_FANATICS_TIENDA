@@ -1,0 +1,18 @@
+<div class="btn-group">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+  <button ng-if="!altSwitch && !isGlyph" type="button" class="btn btn-default" ng-disabled="disabled()||deny" event-name="{{event}}" ng-click="click()">
+    <span>{{transid | translate}}</span>
+  </button>
+  <button style="line-height:12px; height:57px;" ng-if="!altSwitch && isGlyph" type="button" class="btn btn-default" ng-disabled="disabled()||deny" event-name="{{event}}" ng-click="click()">
+    <span ng-if="!glyphClass">{{transid | translate}}</span>
+    <span style="margin-left:1px;margin-bottom:3px;font-size:26px;" ng-if="glyphClass" class="{{glyphClass}}"></span><br>
+    <span style="font-size:10px;font-weight: normal" ng-if="glyphClass && transid">{{transid | translate}} </span>
+  </button>
+</div>

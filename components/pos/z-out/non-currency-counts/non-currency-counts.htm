@@ -1,0 +1,22 @@
+<div class="panel panel-default" style="height:100%;overflow:hidden">
+  <div class="panel-heading">
+    <div class="row">
+      <div class="col-xs-9">
+        <h4 data-translate="2244">Close Register</h4>
+      </div>
+      <div class="col-xs-3 text-right">
+      </div>
+    </div>
+  </div>
+  <div class="panel-body" style="height:100%">
+    <div class="row">
+      <div class="col-xs-4">
+        <non-currency-list></non-currency-list>
+      </div>
+      <div class="col-xs-8">
+        <non-currency-tenders ng-if="$ctrl.zOut.activeNonCurrency"></non-currency-tenders>
+      </div>
+    </div>
+  </div>
+  <action-button-bar ng-if="$ctrl.actionButtons" action-bar="$ctrl.actionButtons"></action-button-bar>
+</div>

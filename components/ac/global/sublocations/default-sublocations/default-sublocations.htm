@@ -1,0 +1,59 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div>
+  <div class="panel panel-default" ng-if="!isCorporate && !isSubsidiary && isSublocationsEnabled">
+    <div class="panel-heading">
+      <span data-translate="7328">Default Sublocations</span>
+    </div>
+    <div class="panel-body">
+      <div class="col-xs-12" style="margin-bottom: 0.5em">
+        <div class="col-xs-6">
+          <label data-translate="4805" style="padding-left: 0.5em">POS Transaction</label>
+
+          <rp-select-input required="defaultTransactionObj" repeater-data="sublocationList" key-string="'name'" suppress-translate="true" default-obj="defaultTransactionSlObj" value-key="'value'" ng-model="pData.default_sublocation_for_pos_transaction.value" ng-change="OnChange()">
+          </rp-select-input>
+        </div>
+        <div class="col-xs-6">
+          <label data-translate="4066" style="padding-left: 0.5em">Slip</label>
+
+          <rp-select-input required="defaultSlipSlObj" repeater-data="sublocationList" key-string="'name'" suppress-translate="true" default-obj="defaultSlipSlObj" value-key="'value'" ng-model="pData.default_sublocation_for_slip.value" ng-change="OnChange()">
+          </rp-select-input>
+        </div>
+      </div>
+      <div class="col-xs-12" style="margin-bottom: 0.5em">
+        <div class="col-xs-6">
+          <label data-translate="3898.1" style="padding-left: 0.5em">Voucher</label>
+
+          <rp-select-input required="defaultVoucherSlObj" repeater-data="sublocationList" key-string="'name'" suppress-translate="true" default-obj="defaultVoucherSlObj" value-key="'value'" ng-model="pData.default_sublocation_for_voucher.value" ng-change="OnChange()">
+          </rp-select-input>
+        </div>
+        <div class="col-xs-6">
+          <label data-translate="2941" style="padding-left: 0.5em">ASN</label>
+
+          <rp-select-input required="defaultAsnSlObj" repeater-data="sublocationList" key-string="'name'" suppress-translate="true" default-obj="defaultAsnSlObj" value-key="'value'" ng-model="pData.default_sublocation_for_asn.value" ng-change="OnChange()">
+          </rp-select-input>
+        </div>
+      </div>
+      <!-- <div class="col-xs-12" style="margin-bottom: 0.5em">
+        <div class="col-xs-6">
+          <label data-translate="4712" style="padding-left: 0.5em">Adjustment Memo</label>
+
+          <rp-select-input required="defaultMemoSlObj" repeater-data="sublocationList" key-string="'name'" suppress-translate="true" default-obj="defaultMemoSlObj" value-key="'value'" ng-model="pData.default_sublocation_for_adjustment_memo.value" ng-change="OnChange()">
+          </rp-select-input>
+        </div>
+      </div> -->
+    </div>
+  </div>
+
+  <div class="panel panel-body">
+    <span data-translate="7329" ng-if="isCorporate || isSubsidiary">Default Sublocation assignment is available at store and workstation
+      level</span>
+    <span data-translate="7330" ng-if="!isCorporate && !isSubsidiary && !isSublocationsEnabled">Sublocations are not enabled</span>
+  </div>
+</div>

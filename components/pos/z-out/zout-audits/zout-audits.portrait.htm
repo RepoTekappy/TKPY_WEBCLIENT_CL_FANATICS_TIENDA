@@ -1,0 +1,55 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<div class="panel portrait-panel panel-default" style="margin-bottom: 0 !important;">
+  <div class="panel-heading portrait-panel-header">
+    <h4 data-translate="7165">Z-Out Audits</h4>
+  </div>
+  <div class="panel-body" style="height:75vh; overflow:auto;overflow-x: hidden">
+    <div class="well well-sm text-center advanced-search-well" style="position:relative;height:65vh" ng-if="$ctrl.audits.length===0">
+      <em style="font-size:24px;"><span data-translate="2333">No Records Found</span></em>
+      <span style="font-size:75px;" class="glyphicon glyphicon-ban-circle center-icon"></span>
+    </div>
+    <div ng-if="$ctrl.audits.length>0">
+      <div class="list-group fs-large" style="height:60vh;overflow-x:auto;overflow-x: hidden">
+        <div ng-repeat="audit in $ctrl.audits">
+          <div class="row height15" ng-class="{'bg-success':$ctrl.audit===audit}" ng-click="$ctrl.audit===audit ? $ctrl.audit=null : $ctrl.audit=audit">
+            <div class="col-xs-2 text-center lightgrey-bg" style="position:relative;height:100%; padding-top:30px">
+              <label>{{audit.audit_no}}</label>
+            </div>
+            <div class="col-xs-5 top-padding5">
+              <label data-translate="7167"></label><br>
+              <label data-translate="7168"></label><br>
+              <label data-translate="7169"></label><br>
+              <label data-translate="7171"></label><br>
+            </div>
+            <div class="col-xs-3 top-padding5">
+              <div style="margin-bottom:5px">{{audit.tender_total_open | currency}}</div>
+              <div style="margin-bottom:5px">{{audit.tender_total_close | currency}}</div>
+              <div style="margin-bottom:5px">{{audit.total_sales | currency}}</div>
+              <div style="margin-bottom:5px">{{audit.over_short_amt | currency}}</div>
+            </div>
+            <div class="col-xs-2" style="padding-top:30px">
+              <img ng-hide="$ctrl.audit===audit" width="22" src="../../../images/unchecked_32.png">
+              <img ng-show="$ctrl.audit===audit" width="22" src="../../../images/checked_32.png">
+            </div>
+          </div>
+          <hr class="no-margin">
+        </div>
+      </div>
+    </div>
+    <!--<div class="row form-group">
+      <div ng-if="$ctrl.audits" ui-grid-selection class="search-results" ui-grid="$ctrl.gridOptions"></div>
+    </div>-->
+  </div>
+  <div class="panel-footer text-right portrait-panel-footer">
+    <button class="btn btn-default" ng-disabled="!$ctrl.audit" ng-click="$ctrl.printAudit()" data-translate="522">Print</button>
+    <button class="btn btn-default" ng-click="$ctrl.close()" data-translate="583">Close</button>
+  </div>
+</div>

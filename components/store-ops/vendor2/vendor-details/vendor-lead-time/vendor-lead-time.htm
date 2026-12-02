@@ -1,0 +1,30 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="vendor-contact-information">
+  <div class="col-xs-12 no-padding">
+    <div class="row row-container vendor-tab-content">
+      <div class="col-xs-12 padding-20">
+        <div class="form-group">
+          <div class="form-group">
+            <label for="vendor-leadtime" data-translate="7002">
+              Lead
+            </label>
+            <label data-translate="1625">Time</label>
+            <input id="vend-leadtime" class="form-control" type="number" ng-disabled="vendor.isViewOnly" ng-change="vendor.state.makeFormDirty(obj)" ng-model="vendor.service.active.vendleadtime">
+          </div>
+
+          <div class="form-group" ng-repeat="obj in vendor.state.leadTimesCalcFields">
+            <label>{{ obj.title }}</label>
+            <input ng-disabled="true" type="number" class="form-control" id="vl_{{ $index }}" ng-model="obj.model">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

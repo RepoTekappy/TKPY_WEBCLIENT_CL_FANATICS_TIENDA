@@ -1,0 +1,22 @@
+<div class="panel panel-default">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="panel-heading">
+    <h4 data-translate="3834">Payment Terms</h4>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col-xs-12">
+        <!--disable is the opposite since it is validating agains !(disable)-->
+        <payment-terms parent="purchaseOrder.active.sid" disable="purchaseOrder.isEdit" parent-name="'posid'" resource="'Poterm'"></payment-terms>
+      </div>
+    </div>
+  </div>
+</div>

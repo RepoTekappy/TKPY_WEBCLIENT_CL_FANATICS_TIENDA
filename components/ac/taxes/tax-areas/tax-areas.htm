@@ -1,0 +1,28 @@
+<div class="outerWrapper">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="alert alert-danger" ng-show="!isSubsidiary" role="alert" data-translate="5290">Tax Areas require your context be set to the Subsidiary Level</div>
+
+  <div id="taxAreas" ng-show="isSubsidiary">
+    <div class="row">
+      <div class="col-xs-6">
+        <tax-code-details></tax-code-details>
+      </div>
+      <div class="col-xs-6">
+        <tax-area-details></tax-area-details>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <tax-rule-details></tax-rule-details>
+      </div>
+    </div>
+  </div>
+</div>

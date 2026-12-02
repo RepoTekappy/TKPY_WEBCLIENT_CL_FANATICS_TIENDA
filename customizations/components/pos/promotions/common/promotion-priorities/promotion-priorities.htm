@@ -1,0 +1,70 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="form">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4>
+        <span data-translate="4585">Promotion Priorities</span>
+      </h4>
+    </div>
+    <div class="modal-body">
+      <div class="col-xs-12">
+        <div class="row">
+          <div class="col-xs-4">
+            <div class="form-group">
+              <label data-translate="4354">Promotion Group</label>
+              <select ng-model="promotionGroupFilter.value" class="form-control" ng-disabled="performingSearch.value" ng-change="prepareFilter(promotionGroupFilter.value)" ng-options="group.name as group.name | translate for group in promotionsGroupList"></select>
+            </div>
+          </div>
+          <div class="col-xs-4">
+            <div class="form-group">
+              <label data-translate="6910">Date/Time Status</label>
+              <select ng-model="promotionDateStatusFilter" class="form-control" ng-disabled="performingSearch.value" ng-change="prepareDateTimeFilter(promotionDateStatusFilter)" ng-options="status.value as status.name | translate for status in dateStatusList"></select>
+            </div>
+          </div>
+        </div>
+        <div class="row col-xs-12 full-height">
+          <div class="panel panel-default">
+            <div class="panel-body">
+              <div class="row">
+                <div class="col-xs-8">
+                  <select multiple="multiple" style="height: 100%;" size="30" class="form-control" ng-options="promo as (promo.general_pos+' - '+promo.general_promo_name) for promo in promotionList" ng-model="selectedPromotion.value"></select>
+                </div>
+
+                <div class="col-xs-4">
+                  <ul class="list-group priorities-action-buttons">
+                    <li class="list-group-item">
+                      <button ng-disabled="disableActionButtons()" disable-by-permission="pcpromoedit" class="btn btn-info full-width" type="button" ng-click="moveSelected('top');"><span data-translate="4586">Top</span></button>
+                    </li>
+                    <li class="list-group-item">
+                      <button ng-disabled="disableActionButtons()" disable-by-permission="pcpromoedit" class="btn btn-info full-width" type="button" ng-click="moveSelected('up');"><span data-translate="3.2">Up</span></button>
+                    </li>
+                    <li class="list-group-item">
+                      <button ng-disabled="disableActionButtons()" disable-by-permission="pcpromoedit" class="btn btn-info full-width" type="button" ng-click="moveSelected('down');"><span data-translate="3.3">Down</span></button>
+                    </li>
+                    <li class="list-group-item">
+                      <button ng-disabled="disableActionButtons()" disable-by-permission="pcpromoedit" class="btn btn-info full-width" type="button" ng-click="moveSelected('bottom');"><span data-translate="4587">Bottom</span></button>
+                    </li>
+                    <li class="list-group-item">
+                      <input ng-disabled="disableActionButtons()" type="number" class="form-control" ng-model="position.value" placeholder="{{ '3851' | translate }}" enter-blur="" ng-blur="moveSelected('position', position.value);" min="1">
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer right">
+      <button class="btn btn-default" data-translate="583" ng-click="close()" event-name="closePromotionPriority" id="closePromotionPriorityButton">Close</button>
+    </div>
+  </div>
+</ng-form>

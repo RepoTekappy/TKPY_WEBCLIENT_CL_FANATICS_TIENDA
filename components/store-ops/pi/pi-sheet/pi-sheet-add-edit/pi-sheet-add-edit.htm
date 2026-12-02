@@ -1,0 +1,43 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="form">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4>{{title}}</h4>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group" ng-if="availableStores">
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="1798">Store Name</label>
+          <select class="form-control" ng-disabled="enableStoreSelect()" ng-if="availableStores" ng-options="store.sid as store.store_code + ' - ' + store.store_name for store in availableStores" ng-model="pisheetService.activePiSheet.store_sid"></select>
+        </div>
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="3821">PI Sheet Name</label>
+          <input type="text" class="form-control" ng-required="true" ng-model="pisheetService.activePiSheet.name">
+        </div>
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="594">Notes</label>
+          <textarea ng-model="pisheetService.activePiSheet.note" class="form-control" style="resize: vertical; max-height: 200px"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer right">
+      <button class="btn btn-large btn-default" type="button" ng-disabled="form.$invalid" ng-click="close('save')">
+        <span ng-if="!pisheetService.activePiSheet.sid" data-translate="2904">Create</span>
+        <span ng-if="pisheetService.activePiSheet.sid" data-translate="547">Save</span>
+      </button>
+      <button class="btn btn-large btn-default" type="button" ng-if="!pisheetService.activePiSheet.sid" ng-disabled="form.$invalid" ng-click="close('addfilter')">
+        <span data-translate="3684">Create with Filters</span>
+      </button>
+      <button class="btn btn-large btn-default" type="button" ng-click="cancel(false)"><span data-translate="1.2">Cancel</span></button>
+    </div>
+  </div>
+</ng-form>

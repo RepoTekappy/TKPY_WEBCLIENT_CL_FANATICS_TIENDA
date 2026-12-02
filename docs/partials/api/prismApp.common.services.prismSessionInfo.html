@@ -1,0 +1,84 @@
+<h1><code ng:non-bindable="">prismSessionInfo</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-prismsessioninfo-page"><p>Manages the session information for the current login session.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js">prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;prismSessionInfo&#39;,
+    function($scope, prismSessionInfo){
+
+}]);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods">(permissions) clearCollection()</h3>
+<div class=""><div class="-permissions-clearcollection-page"><p>Removes all collected permissions from internal storage. DOES NOT CHANGE THE SESSION VALUES.<br /></p>
+<h4 id="methods_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    prismSessionInfo.permissions.clearCollection();
+</code></pre>
+<p>Called as: prismSessionInfo.permissions.clearCollection()</p>
+</div></div>
+</li>
+<li><h3 id="methods">(permissions) collectPermission(permName)</h3>
+<div class=""><div class="-permissions-collectpermission-page"><p>Saves the provided permission internally for later use.<br /></p>
+<h4 id="methods_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    prismSessionInfo.permissions.collectPermission(&#39;PermissionName&#39;);
+</code></pre>
+</div><h5 id="methods_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>permName</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="-permissions-collectpermission-page"><ul>
+<li>The name of the permission to be saved.</li>
+</ul>
+</div></td></tr></tbody></table></div>
+</li>
+<li><h3 id="methods">(permissions) getCollectedPermissions()</h3>
+<div class=""><div class="-permissions-getcollectedpermissions-page"><p>Retrieves the collected permissions for use.<br /></p>
+<h4 id="methods_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    prismSessionInfo.permissions.getCollectedPermissions();
+</code></pre>
+</div><h5 id="methods_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-array">Array</a></td><td><div class="-permissions-getcollectedpermissions-page"><p>An array that contain the collected permissions.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods">(permissions) isAllowed(permissionName)</h3>
+<div class=""><div class="-permissions-isallowed-page"><p>Checks the provided permission against the list of permissions in the current session.<br />
+Returns true if the permission is set to &#39;ALLOW&#39; or &#39;OVERRIDE&#39;.<br /></p>
+<h4 id="methods_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    prismSessionInfo.permissions.isAllowed(&#39;PermissionName)
+</code></pre>
+</div><h5 id="methods_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>permissionName</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="-permissions-isallowed-page"><ul>
+<li>The name of the permission to be checked.</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="-permissions-isallowed-page"><p>Boolean value indicating the result of the comparison.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods">(permissions) needsOverride(permissionName)</h3>
+<div class=""><div class="-permissions-needsoverride-page"><p>Checks the provided permission against the list of permissions in the current session.<br />
+Returns true if the permission is set to &#39;OVERRIDE&#39;.<br /></p>
+<h4 id="methods_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    prismSessionInfo.permissions.needsOverride(&#39;PermissionName&#39;);
+</code></pre>
+</div><h5 id="methods_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>permissionName</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="-permissions-needsoverride-page"><ul>
+<li>The name of the permission to be checked.</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="-permissions-needsoverride-page"><p>Boolean value indicating the result of the comparison.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_get">get()</h3>
+<div class="get"><div class="get-page"><p>Used to get the current session information.<br /></p>
+<h4 id="methods_get_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    prismSessionInfo.getSession();
+</code></pre>
+</div><h5 id="methods_get_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="get-page"><p>An object that contain the session information.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_set">set(newSession)</h3>
+<div class="set"><div class="set-page"><p>Used to set the current session information in the service for later retrieval.<br /></p>
+<h4 id="methods_set_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    prismSessionInfo.setSession();
+</code></pre>
+</div><h5 id="methods_set_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>newSession</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="set-page"><p>object containing new session information with preferences to set.</p>
+</div></td></tr></tbody></table></div>
+</li>
+</ul>
+</div>
+</div>

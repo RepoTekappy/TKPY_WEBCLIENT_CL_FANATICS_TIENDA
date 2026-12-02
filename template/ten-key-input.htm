@@ -1,0 +1,31 @@
+<div>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <input
+        type="tel"
+        numberonly
+        focus-me="focuser"
+        max="{{max}}"
+        min="{{min}}"
+        ng-model="ngModel"
+        decimals="{{decimals}}"
+        ng-disabled="disabled"
+        id="{{id}}"
+        class="form-control text-right"
+        data-currency-formatter="{{format}}" ng-show="!isApple" />
+    <input
+        ng-click="tenKey()"
+        class="form-control text-right no-shade"
+        ng-model="ngModel"
+        id="portrait_{{id}}"
+        data-currency-formatter="{{format}}"
+        readonly="true"
+        ng-show="isApple&&!modalOn" />
+</div>

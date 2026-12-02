@@ -1,0 +1,42 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div name="image_form">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="row">
+        <div class="col-xs-12">
+          <h4 data-translate="4327">Upload Image</h4>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="browse-wrap col-xs-12">
+            <div class="title"><span data-translate="5009">Choose file to upload</span> <span class="glyphicon glyphicon-upload" aria-hidden="true"></span></div>
+            <input type="file" accept=".png,.bmp,.jpg" class="form-control upload" input-file="" ng-model="$ctrl.imageData" base-sixty-four-input="undefined">
+          </div>
+        </div>
+        <div ng-if="$ctrl.imageData" class="col-xs-12">
+          <div class="img_to_upload text-center">
+            <img style="width:350px;" ng-src="data:{{$ctrl.imageData.filetype}};base64,{{$ctrl.imageData.base64}}">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer text-right">
+      <button ng-if="!$ctrl.ios&&!$ctrl.ie" class="btn btn-primary pull-left" ng-click="$ctrl.takePicture()" type="button">
+        <span style="margin-right: 5px" class="glyphicon glyphicon-camera" aria-hidden="true"></span>
+        <span data-translate="5010">Take Picture</span></button>
+      <button ng-disabled="!$ctrl.imageData" class="btn btn-info" ng-click="$ctrl.done()" data-translate="4328" type="button">Upload</button>
+      <button class="btn btn-danger" ng-click="$ctrl.delete()" data-translate="4329" type="button">Delete Image</button>
+      <button class="btn btn-info" ng-click="$ctrl.close()" data-translate="1.2" type="button">Cancel</button>
+    </div>
+  </div>
+</div>

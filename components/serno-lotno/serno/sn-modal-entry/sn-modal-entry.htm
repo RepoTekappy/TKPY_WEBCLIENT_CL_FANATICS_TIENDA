@@ -1,0 +1,63 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form action="noAction" name="SerialNumbersForm" id="SerialNumbersForm" class="form-horizontal" novalidate="novalidate" ui-keypress="{13:'submitForm(SerialNumbersForm)'}">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 data-translate="3380">Serial Number Required</h4>
+    </div>
+    <div class="modal-body">
+      <div class="container-fluid modal-maxHeight autoOverflow">
+        <div class="row" ng-repeat="thisItem in promptItems.listData track by $index">
+          <div class="form-group has-feedback list-group-item" ng-class="((thisItem.serial_type === 2)&&(!thisItem.serial_number)) ? 'has-error' : (!thisItem.serial_number) ? 'has-warning' : 'has-success'">
+            <ng-form name="serNoForm">
+              <div class="col-xs-5" ng-class="{ 'has-error' : serNoForm.itemSerialNumber.$invalid }">
+                <input type="text" tabindex="{{1000 + $index}}" maxlength="50" id="itemSerialNumber{{$index}}" name="itemSerialNumber" class="form-control uppercase" ng-model="thisItem.serial_number" ng-keydown="handleKeyDown($event)" enter-blur ng-blur="validateSerNo(thisItem,serNoForm)" ng-change="serNoChange(thisItem)" unique>
+                <i class="glyphicon glyphicon-search form-control-feedback snLookupButton" id="serNoLookupIcon" ng-mousedown="serNoLookup(thisItem,serNoForm)"></i>
+              </div>
+              <div class="error" ng-if="serNoForm.itemSerialNumber.$error.unique">
+                <span class="text-danger" data-translate="3381">Duplicate</span>
+              </div>
+            </ng-form>
+            <div class="col-xs-7">
+              <div class="row">
+                <div class="col-xs-6">
+                  <strong data-translate="677">UPC</strong> {{ thisItem.scan_upc|padUPC }}
+                </div>
+                <div class="col-xs-6" ng-if="thisItem.item_type">
+                  <strong data-translate="542">Type:</strong> {{ thisItem.item_type|itemTypeName : thisItem.order_type | translate }}
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12">
+                  {{thisItem.item_description1}}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="row text-center">
+        <paging-control ng-if="promptItems.listData.length && promptItems.totalRecords" total-records="promptItems.totalRecords" results-per-page="promptItems.pagesize" call-back="getPage" init-page="promptItems.page">
+        </paging-control>
+      </div>
+      <br>
+      <div class="row text-center">
+        <div class="badge-info badge record-count" ng-if="promptItems.totalRecords"><span data-translate="2789">Total Records</span> {{promptItems.totalRecords}}</div>
+      </div>
+      <button type="button" event-name="submitSerNoForm" id="submitButton" remove-modal class="btn btn-info btn-default" ng-click="submitForm(SerialNumbersForm);" ng-disabled="SerialNumbersForm.$dirty && SerialNumbersForm.$invalid">
+        <span data-translate="2226">Ok</span>
+      </button>
+    </div>
+
+  </div>
+</ng-form>
+

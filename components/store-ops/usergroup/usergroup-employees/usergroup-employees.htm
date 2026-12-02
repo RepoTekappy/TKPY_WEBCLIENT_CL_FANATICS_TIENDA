@@ -1,0 +1,28 @@
+<ng-form name="userempform">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h4>
+      <span data-translate="6481">Employee Group Assignments</span> - {{groupEmployees.userGroup.active.usergroupname}}
+    </h4>
+  </div>
+  <div class="panel-body group-employees">
+    <div class="row form-group">
+      <div class="col-xs-12">
+        <fieldset>
+          <check-list ng-if="groupEmployees.loadComplete" filter-controls="true" height="'475px'" form="userempform" ng-disabled="groupEmployees.mode==='view'" model="groupEmployees.userGroup.groupEmployees" ng-required="false" label="'2845'" check-value="'sid'" collection="groupEmployees.userGroup.employeeList" check-txt="'fullname'"></check-list>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</div>
+</ng-form>
+<action-button-bar action-bar="groupEmployees.userGroup.buttonBar"></action-button-bar>

@@ -1,0 +1,33 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="form">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 data-translate="2897">Time Clock Entry</h4>
+    </div>
+
+    <div class="modal-body">
+      <div class="row">
+        <h5 data-translate="6709">Please select action to perform</h5>
+      </div>
+      <div class="row">
+        <div class="col-xs-6 text-center">
+          <button class="btn btn-default btn-block" ng-click="close('in')" data-translate="511" type="button">Check In</button>
+        </div>
+        <div class="col-xs-6 text-center">
+          <button class="btn btn-default btn-block" ng-click="close('out')" data-translate="512" type="button">Check Out</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer right">
+      <button class="btn btn-default" ng-click="cancel()" data-translate="1.2" type="button">Cancel</button>
+    </div>
+  </div>
+</ng-form>

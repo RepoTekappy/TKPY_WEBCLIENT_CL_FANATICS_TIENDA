@@ -1,0 +1,51 @@
+<div class="panel panel-default" style="margin-bottom: 0">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <!-- Default panel contents -->
+  <div class="panel-heading"><span data-translate="6312">Edit Denomination</span></div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col-xs-6">
+        <form name="denomeditform">
+        <div class="form-group">
+          <label for="denomination" data-translate="1831">Denomination</label>
+          <input type="text" id="denomination" required maxlength="15" class="form-control" ng-model="denomination.denominationname">
+        </div>
+        <div class="form-group">
+          <label for="multiplier" data-translate="6311">Multiplier</label>
+          <input type="number" limit-number="16" mymodel="denomination.multiplier" required id="multiplier" class="form-control" ng-model="denomination.multiplier">
+        </div>
+        <div class="form-group">
+          <label for="denomid" data-translate="1473.1">Currency Order</label>
+          <input type="number" id="denomid" limit-number="5" mymodel="denomination.denomid" required class="form-control" ng-model="denomination.denomid">
+        </div>
+      </form></div>
+      <div class="col-xs-6">
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" ng-model="denomination.active"><span data-translate="586"> Active</span>
+          </label>
+        </div>
+      </div>
+    
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="pull-right">
+          <button type="button" ng-disabled="denomeditform.$invalid" class="btn btn-default" ng-click="save()"><span data-translate="1514">Save & Exit</span></button>
+          <button type="button" class="btn btn-default" ng-click="close()"><span data-translate="0.1">Exit</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

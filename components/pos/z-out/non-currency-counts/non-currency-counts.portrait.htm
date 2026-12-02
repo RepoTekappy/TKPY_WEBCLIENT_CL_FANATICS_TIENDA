@@ -1,0 +1,43 @@
+<div class="panel no-border panel-default" style="height:100%;background-color:#222222;overflow:hidden">
+  <div class="panel-heading no-border height10">
+    <div class="row">
+      <div class="col-xs-12">
+        <h4 class="top-padding15" data-translate="2244">Close Register</h4>
+      </div>
+      <div class="col-xs-3 text-right">
+      </div>
+    </div>
+  </div>
+  <div class="panel-body" style="height:100%">
+    <div class="row tb-padding10">
+      <div class="col-xs-4 text-right top-padding3">
+        <label style="color:white"><span data-translate="978">Non-Currency</span></label>
+      </div>
+      <div class="col-xs-8">
+        <button type="button" class="btn" style="width:100%; border: 1px solid #cbcbcb; font-weight:normal; color:#222222;background-color: white; border-radius: 7px;height:26px" ng-click="$ctrl.zOut.selectingCurrency= !$ctrl.zOut.selectingCurrency">
+          <div style="position:absolute;top:2.5px;left:10px;border-left:none;border-bottom-left-radius: 0;border-top-left-radius: 0">
+            {{$ctrl.zOut.activeNonCurrency.translation | translate}}
+          </div>
+          <div style="position:absolute;top:3px;right:10px;border-left:none;border-bottom-left-radius: 0;border-top-left-radius: 0">
+            <span ng-hide="$ctrl.zOut.selectingCurrency" class="glyphicon glyphicon-chevron-down"></span>
+            <span ng-show="$ctrl.zOut.selectingCurrency" class="glyphicon glyphicon-chevron-up"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12" ng-show="$ctrl.zOut.selectingCurrency">
+        <non-currency-list></non-currency-list>
+      </div>
+      <div class="col-xs-12" ng-hide="$ctrl.zOut.selectingCurrency">
+        <non-currency-tenders ng-if="$ctrl.zOut.activeNonCurrency"></non-currency-tenders>
+      </div>
+    </div>
+  </div>
+  <div class="navbar navbar-fixed-bottom">
+    <currency-summary></currency-summary>
+    <div>
+      <action-button-bar ng-if="$ctrl.actionButtons" action-bar="$ctrl.actionButtons"></action-button-bar>
+    </div>
+  </div>
+</div>

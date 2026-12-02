@@ -1,0 +1,60 @@
+<div class="row">
+  <div class="col-xs-12">
+    <rp-select-input ng-if="$ctrl.columns" ng-disabled="$ctrl.ngDisabled" repeater-data="$ctrl.columns" key-string="'translatedName'" ng-change="$ctrl.addColumn($ctrl.activeColumn)" ng-model="$ctrl.activeColumn"></rp-select-input>
+  </div>
+</div>
+<fieldset ng-disabled="$ctrl.ngDisabled">
+<div ng-repeat="col in $ctrl.filterColumns track by $index">
+  <div class="row" ng-if="$index!==0" style="margin-bottom:5px;">
+    <div class="col-xs-12">
+      <span class="badge">AND</span>
+    </div>
+  </div>
+  <div class="well well-sm">
+    <h4 style="margin-bottom: 0">{{col.translatedName}}</h4>
+    <div ng-repeat="filter in col.filters">
+      <div class="row form-group" ng-if="col.ready">
+        <div ng-if="col.uidatatype.indexOf('DATE')===-1">
+          <div class="col-xs-3">
+            <select-filter-operator update="$ctrl.buildFilter();" ng-if="col.uidatatype!==null&&col.uidatatype!==''&&col.uidatatype!==undefined" d-type="col.uidatatype" ng-model="filter.operator"></select-filter-operator>
+          </div>
+          <div class="col-xs-7">
+            <span ng-if="!col.list">
+              <define-string-filter ng-required="false" update="$ctrl.buildFilter();" ng-if="col.uidatatype.toLowerCase()==='string'" ng-model="filter.value"></define-string-filter>
+              <define-number-filter ng-required="false" update="$ctrl.buildFilter();" ng-if="$ctrl.numberDataTypes.indexOf(col.uidatatype.toLowerCase())!==-1" ng-model="filter.value"></define-number-filter>
+              <define-boolean-filter ng-required="false" update="$ctrl.buildFilter();" ng-if="col.uidatatype.toLowerCase()==='boolean'" ng-model="filter.value"></define-boolean-filter>
+            </span>
+            <define-select-filter update="$ctrl.buildFilter();" ng-if="col.list" list="col.list" default-obj="col.defaultObj" last-page="col.lastPage" page="col.page" call-back="col.callBack" key="col.key" value="col.value" ng-model="filter.value"></define-select-filter>
+          </div>
+          <div class="col-xs-2 text-right">
+            <button class="btn btn-danger" ng-click="$ctrl.removeFilter(col,$index)"><span class="glyphicon glyphicon-remove"></span></button>
+          </div>
+        </div>
+      </div>
+      <div ng-if="col.uidatatype.indexOf('DATE')!==-1">
+        <div class="row form-group">
+          <div class="col-xs-12">
+            <span class="badge">BETWEEN</span>
+          </div>
+        </div>
+        <div class="row form-group">
+          <div class="col-xs-10">
+            <define-date-filter update="$ctrl.buildFilter();" ng-if="$ctrl.dateDataTypes.indexOf(col.uidatatype.toLowerCase())!==-1" dates="filter.dates"></define-date-filter>
+          </div>
+          <div class="col-xs-2 text-right">
+            <button class="btn btn-danger" ng-click="$ctrl.removeFilter(col,$index)"><span class="glyphicon glyphicon-remove"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-2">
+          <span class="badge" ng-if="$index!==col.filters.length-1">OR</span>
+        </div>
+        <div class="col-xs-10 text-right" ng-if="$index===col.filters.length-1&&col.datatype.toLowerCase()!=='boolean'">
+          <button class="btn btn-success" ng-click="$ctrl.addColumn(col)"><span class="glyphicon glyphicon-plus"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</fieldset>

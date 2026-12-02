@@ -1,0 +1,191 @@
+<h1><code ng:non-bindable="">Printers</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-printers-page"><p>Service that handles printing in Prism.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;PrintersService&#39;,
+ function($scope, PrintersService){
+
+}]);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_preview">Preview(transformType, sidToTransform, designSidToUse, whatToPrint)</h3>
+<div class="preview"><div class="preview-page"><p>Performs the same transform as printing but returns the result for display.<br /></p>
+<h4 id="methods_preview_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       PrintersService.Print(transformType, sidToTransform, designSidToUse, whatToPrint);
+</code></pre>
+</div><h5 id="methods_preview_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>transformType</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="preview-page"><ul>
+<li>String indicating the type of transform to use. (required)</li>
+</ul>
+</div></td></tr><tr><td>sidToTransform</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="preview-page"><ul>
+<li>The SID of the document or report to transform and print. (required if not xzout or custom)</li>
+</ul>
+</div></td></tr><tr><td>designSidToUse</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="preview-page"><ul>
+<li>The SID of the design to use in the transform. (required)</li>
+</ul>
+</div></td></tr><tr><td>whatToPrint</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="preview-page"><ul>
+<li>An already transformed payload to be included in the preview. (optional)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_preview_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="preview-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_dialog">Dialog(type)</h3>
+<div class="dialog"><div class="printers-dialog-page"><p>Opens a print dialog that allows you to choose a print design and then print, preview or email a document
+or custom print payload. This function requires that additional information such as Payload, Title, Design and  Printer
+be specified in the DocumentPersistedData.PrintData.<br /></p>
+<h4 id="methods_dialog_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       PrintersService.Print(transformType);
+</code></pre>
+</div><h5 id="methods_dialog_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>type</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="printers-dialog-page"><ul>
+<li>The data type to be printed.</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_dialog_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="printers-dialog-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_email">Email(documentTitle, transformType, sidToTransform, designSidToUse, emailAddress, whatToPrint)</h3>
+<div class="email"><div class="printers-email-page"><p>Sends an email version of the print job with a PDF attachment. Using this method <strong>REQUIRES</strong> that you have an email server
+configured or nothing will be sent.<br /></p>
+<h4 id="methods_email_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       PrintersService.Email(documentTitle, transformType, sidToTransform, designSidToUse, emailAddress, whatToPrint);
+</code></pre>
+</div><h5 id="methods_email_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>documentTitle</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-email-page"><ul>
+<li>The title of the document being sent. (optional)</li>
+</ul>
+</div></td></tr><tr><td>transformType</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-email-page"><ul>
+<li>String indicating the type of transform to use. (required)</li>
+</ul>
+</div></td></tr><tr><td>sidToTransform</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-email-page"><ul>
+<li>The SID of the document or report to transform and print. (required if not xzout or custom)</li>
+</ul>
+</div></td></tr><tr><td>designSidToUse</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-email-page"><ul>
+<li>The SID of the design to use in the transform. (required)</li>
+</ul>
+</div></td></tr><tr><td>emailAddress</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-email-page"><ul>
+<li>A valid email address to send the information to. (optional)</li>
+</ul>
+</div></td></tr><tr><td>whatToPrint</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-email-page"><ul>
+<li>An already transformed payload to be included in the email. (optional)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_email_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="printers-email-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_iosprint">IOSPrint(documentTitle, transformType, sidToTransform, designSidToUse, whatToPrint)</h3>
+<div class="iosprint"><div class="printers-iosprint-page"><p>Requests an IOS version of the print job with a PDF attachment. Using this method <strong>REQUIRES</strong> that you have a bluetooth or AirPrint printer
+binded to the mobile device.<br /></p>
+<h4 id="methods_iosprint_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       PrintersService.IOSPrint(documentTitle, transformType, sidToTransform, designSidToUse, emailAddress, whatToPrint);
+</code></pre>
+</div><h5 id="methods_iosprint_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>documentTitle</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-iosprint-page"><ul>
+<li>The title of the document being sent. (optional)</li>
+</ul>
+</div></td></tr><tr><td>transformType</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-iosprint-page"><ul>
+<li>String indicating the type of transform to use. (required)</li>
+</ul>
+</div></td></tr><tr><td>sidToTransform</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-iosprint-page"><ul>
+<li>The SID of the document or report to transform and print. (required if not xzout or custom)</li>
+</ul>
+</div></td></tr><tr><td>designSidToUse</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-iosprint-page"><ul>
+<li>The SID of the design to use in the transform. (required)</li>
+</ul>
+</div></td></tr><tr><td>whatToPrint</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-iosprint-page"><ul>
+<li>An already transformed payload to be included in the email. (optional)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_iosprint_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="printers-iosprint-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_print">Print(printerType, documentTitle, numberOfCopies, collateCopies, transformType, sidToTransform, designSidToUse, whatToPrint)</h3>
+<div class="print"><div class="printers-print-page"><p>Sends a print job to the specified printer.<br />
+<br /></p>
+<h4 id="methods_print_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       PrintersService.Print(printerSid, documentTitle, numberOfCopies, collateCopies, transformType, sidToTransform, designSidToUse, whatToPrint);
+</code></pre>
+</div><h5 id="methods_print_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>printerType</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-print-page"><ul>
+<li>The SID for the type of printer to send the print job to. (required)</li>
+</ul>
+</div></td></tr><tr><td>documentTitle</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-print-page"><ul>
+<li>The title of the document being printed. (optional)</li>
+</ul>
+</div></td></tr><tr><td>numberOfCopies</td><td><a href="" class="label type-hint type-hint-int">Int</a></td><td><div class="printers-print-page"><ul>
+<li>The number of copies this print job should print. The default value is 1. (optional)</li>
+</ul>
+</div></td></tr><tr><td>collateCopies</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="printers-print-page"><ul>
+<li>Whether the printer should collate the copies. (optional)</li>
+</ul>
+</div></td></tr><tr><td>transformType</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-print-page"><ul>
+<li>String indicating the type of transform to use. (required)</li>
+</ul>
+</div></td></tr><tr><td>sidToTransform</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-print-page"><ul>
+<li>The SID of the document or report to transform and print. (required)</li>
+</ul>
+</div></td></tr><tr><td>designSidToUse</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-print-page"><ul>
+<li>The SID of the design to use in the transform. (required)</li>
+</ul>
+</div></td></tr><tr><td>whatToPrint</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printers-print-page"><ul>
+<li>An already transformed payload to be passed to the printer. (optional)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_print_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="printers-print-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getlist">getList(filter, cols, sort)</h3>
+<div class="getlist"><div class="printers-getlist-page"><p>Gets a list of all printers currently available for the active workstation.<br /></p>
+<h4 id="methods_getlist_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       PrintersService.getList(filter, cols, sort);
+</code></pre>
+</div><h5 id="methods_getlist_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>filter</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="printers-getlist-page"><p>object literal of filtering parameters <code>{ filter: &#39;sid,eq,123&#39;}</code>  (optional)</p>
+</div></td></tr><tr><td>cols</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="printers-getlist-page"><p>object literal of column parameters <code>{ cols: &#39;*&#39; }</code> (optional)</p>
+</div></td></tr><tr><td>sort</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="printers-getlist-page"><p>object literal of sorting parameters <code>{ sort: &#39;field1, field2&#39; }</code> (optional)</p>
+</div></td></tr></tbody></table><h5 id="methods_getlist_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="printers-getlist-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getlist">getList(filter, cols, sort)</h3>
+<div class="getlist"><div class="printers-getlist-page"><p>Gets a list of all printers currently available for the active workstation.<br /></p>
+<h4 id="methods_getlist_usage-example">Usage Example</h4>
+<pre><code class="lang-js">         PrintersService.getList(filter, cols, sort);
+</code></pre>
+</div><h5 id="methods_getlist_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>filter</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="printers-getlist-page"><p>object literal of filtering parameters <code>{ filter: &#39;sid,eq,123&#39;}</code>  (optional)</p>
+</div></td></tr><tr><td>cols</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="printers-getlist-page"><p>object literal of column parameters <code>{ cols: &#39;*&#39; }</code> (optional)</p>
+</div></td></tr><tr><td>sort</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="printers-getlist-page"><p>object literal of sorting parameters <code>{ sort: &#39;field1, field2&#39; }</code> (optional)</p>
+</div></td></tr></tbody></table><h5 id="methods_getlist_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="printers-getlist-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getsingle">getSingle(printerSid, columns)</h3>
+<div class="getsingle"><div class="printesr-getsingle-page"><p>Gets the details for a specific printer.<br />
+<br />
+At this time all columns are returned with this request regardless of what is specified. This will be
+corrected in the future and the current functionality should not be relied upon.<br /></p>
+<h4 id="methods_getsingle_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       PrintersService.getSingle(printerSid, columns);
+</code></pre>
+</div><h5 id="methods_getsingle_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>printerSid</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printesr-getsingle-page"><ul>
+<li>The SID for the printer to be used in the request. (required)</li>
+</ul>
+</div></td></tr><tr><td>columns</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printesr-getsingle-page"><ul>
+<li>A list of columns to return. (optional)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_getsingle_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="printesr-getsingle-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getsingle">getSingle(printerSid, columns)</h3>
+<div class="getsingle"><div class="printesr-getsingle-page"><p>Gets the details for a specific printer.<br />
+<br />
+At this time all columns are returned with this request regardless of what is specified. This will be
+corrected in the future and the current functionality should not be relied upon.<br /></p>
+<h4 id="methods_getsingle_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       PrintersService.getSingle(printerSid, columns);
+</code></pre>
+</div><h5 id="methods_getsingle_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>printerSid</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printesr-getsingle-page"><ul>
+<li>The SID for the printer to be used in the request. (required)</li>
+</ul>
+</div></td></tr><tr><td>columns</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="printesr-getsingle-page"><ul>
+<li>A list of columns to return. (optional)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_getsingle_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="printesr-getsingle-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

@@ -1,0 +1,164 @@
+<h1><code ng:non-bindable="">Notification</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-notification-page"><p>Used to display notifications on the screen. Each notification may be dismissed individually, regardless of the order in which it appears.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;NotificationService&#39;,
+ function($scope, NotificationService){
+
+}]);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_addalert">addAlert(alertText, alertHeader, alertBackdrop, alertKeyboard, alertClass)</h3>
+<div class="addalert"><div class="addalert-page"><p>Used to add an alert for display. This mimics the default JavaScript alert() function without calling that
+function. Alerts are non-blocking, allow for other actions to take place in the background, and are not
+self-dismissing (must be cleared by the user.) The OK button is the only button that appears in an alert.<br /></p>
+<h4 id="methods_addalert_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       NotificationService.addAlert(&#39;Alert Text&#39;,&#39;Alert Header&#39;);
+</code></pre>
+</div><h5 id="methods_addalert_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>alertText</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addalert-page"><ul>
+<li>The text to be displayed in the alert (required.)</li>
+</ul>
+</div></td></tr><tr><td>alertHeader</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addalert-page"><ul>
+<li>The header text to be displayed in the alert (required.)</li>
+</ul>
+</div></td></tr><tr><td>alertBackdrop</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="addalert-page"><ul>
+<li>Sets whether a backdrop is to be used with the alert (optional) (defaults to true.)</li>
+</ul>
+</div></td></tr><tr><td>alertKeyboard</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="addalert-page"><ul>
+<li>Sets whether the ESC key on the keyboard can be used to dismiss the alert (optional) (defaults to true.)</li>
+</ul>
+</div></td></tr><tr><td>alertClass</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addalert-page"><ul>
+<li>Any additional CSS classes to be added to the alert. Each class must be separated by a space (optional.)*</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_addalert_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="addalert-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_addconfirm">addConfirm(confirmText, confirmHeader, confirmBackdrop, confirmClass)</h3>
+<div class="addconfirm"><div class="addconfirm-page"><p>Used to add a confirmation dialog for display with Yes/No. This mimics the default JavaScript confirm() function without
+calling that function. Confirms are non-blocking, allow for other actions to take place in the background, and
+are not self-dismissing (must be cleared by the user.) The Yes and No buttons appear in a confirmation dialog.
+The keyboard ESC key may not be used to dismiss a confirmation dialog.<br /></p>
+<h4 id="methods_addconfirm_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       NotificationService.addConfirm(&#39;Confirm Text&#39;,&#39;Confirm Header&#39;);
+</code></pre>
+</div><h5 id="methods_addconfirm_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>confirmText</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addconfirm-page"><ul>
+<li>The text to be displayed in the confirmation dialog (required.)</li>
+</ul>
+</div></td></tr><tr><td>confirmHeader</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addconfirm-page"><ul>
+<li>The header text to be displayed in the confirmation dialog (required.)</li>
+</ul>
+</div></td></tr><tr><td>confirmBackdrop</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="addconfirm-page"><ul>
+<li>Sets whether a backdrop is to be used with the confirmation dialog (optional) (defaults to true.)</li>
+</ul>
+</div></td></tr><tr><td>confirmClass</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addconfirm-page"><ul>
+<li>Any additional CSS classes to be added to the confirmation dialog. Each class must be separated by a space (optional.)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_addconfirm_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="addconfirm-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_addconfirmok">addConfirmOk(confirmText, confirmHeader, confirmBackdrop, confirmClass)</h3>
+<div class="addconfirmok"><div class="addconfirmok-page"><p>Used to add a confirmation dialog for display with Ok/Cancel. This mimics the default JavaScript confirm() function without
+calling that function. Confirms are non-blocking, allow for other actions to take place in the background, and
+are not self-dismissing (must be cleared by the user.) The Ok and Cancel buttons appear in a confirmation dialog.
+The keyboard ESC key may not be used to dismiss a confirmation dialog.<br /></p>
+<h4 id="methods_addconfirmok_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       NotificationService.addConfirmOk(&#39;Confirm Text&#39;,&#39;Confirm Header&#39;);
+</code></pre>
+</div><h5 id="methods_addconfirmok_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>confirmText</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addconfirmok-page"><ul>
+<li>The text to be displayed in the confirmation dialog (required.)</li>
+</ul>
+</div></td></tr><tr><td>confirmHeader</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addconfirmok-page"><ul>
+<li>The header text to be displayed in the confirmation dialog (required.)</li>
+</ul>
+</div></td></tr><tr><td>confirmBackdrop</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="addconfirmok-page"><ul>
+<li>Sets whether a backdrop is to be used with the confirmation dialog (optional) (defaults to true.)</li>
+</ul>
+</div></td></tr><tr><td>confirmClass</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addconfirmok-page"><ul>
+<li>Any additional CSS classes to be added to the confirmation dialog. Each class must be separated by a space (optional.)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_addconfirmok_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="addconfirmok-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_addcustom">addCustom(configObject)</h3>
+<div class="addcustom"><div class="addcustom-page"><p>Used to add a custom notification for display. Custom notifications are non-blocking, allow for other actions
+to take place in the background, and may be self-dismissing (may not need to be cleared by the user.) No buttons
+appear in a custom notification by default, the backdrop is shown by default, the ESC key on the keyboard may
+be used to clear the notification by default, and the buttons may be configured individually in the configObject.<br /></p>
+<h4 id="methods_addcustom_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       NotificationService.addCustom(configObject);
+</code></pre>
+</div><h5 id="methods_addcustom_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>configObject</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="addcustom-page"><ul>
+<li>The configuration that is desired for the custom notification. Valid properties
+are: msg (string), header (string), backdrop (Boolean), keyboard (Boolean), delay (Integer), class (String),
+showCancel (Boolean), showClose (Boolean), showOK (Boolean), showNo (Boolean), and showYes (Boolean).</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_addcustom_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="addcustom-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_addnotification">addNotification(notificationText, notificationHeader, notificationBackdrop, notificationKeyboard, notificationTimeout, notificationClass)</h3>
+<div class="addnotification"><div class="addnotification-page"><p>Used to add a notification for display. Notifications are non-blocking, allow for other actions to take place
+in the background, and are self-dismissing (do not need to be cleared by the user.) No buttons appear in a
+notification, and it will self-dismiss in 15 seconds if not configured otherwise.<br /></p>
+<h4 id="methods_addnotification_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       NotificationService.addNotification(&#39;Notification Text&#39;,&#39;Notification Header&#39;);
+</code></pre>
+</div><h5 id="methods_addnotification_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>notificationText</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addnotification-page"><ul>
+<li>The text to be displayed in the notification (required.)</li>
+</ul>
+</div></td></tr><tr><td>notificationHeader</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addnotification-page"><ul>
+<li>The header text to be displayed in the notification (required.)</li>
+</ul>
+</div></td></tr><tr><td>notificationBackdrop</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="addnotification-page"><ul>
+<li>Sets whether a backdrop is to be used with the notification (optional) (defaults to true.)</li>
+</ul>
+</div></td></tr><tr><td>notificationKeyboard</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="addnotification-page"><ul>
+<li>Sets whether the ESC key on the keyboard can be used to clear a notification before the timeout (optional) (defaults to true.)</li>
+</ul>
+</div></td></tr><tr><td>notificationTimeout</td><td><a href="" class="label type-hint type-hint-integer">Integer</a></td><td><div class="addnotification-page"><ul>
+<li>Sets the timeout (in seconds) before the notification self-clears to this number of seconds (optional) (defaults to 15.)</li>
+</ul>
+</div></td></tr><tr><td>notificationClass</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="addnotification-page"><ul>
+<li>Any additional CSS classes to be added to the notification. Each class must be separated by a space (optional.)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_addnotification_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="addnotification-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_ajaxloader">ajaxLoader(title, message)</h3>
+<div class="ajaxloader"><div class="ajaxloader-page"><p>Creates an Ajax Loading screen that will notify the user that a process is occurring<br />
+Calling $( &quot;.modal&quot; ).remove(); and $(&quot;.modal-backdrop&quot;).remove();; is required to close<br />
+the screen when your processing is completed<br /></p>
+<h4 id="methods_ajaxloader_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       NotificationService.ajaxLoader(&#39;Title&#39;,&#39;Message&#39;);
+</code></pre>
+</div><h5 id="methods_ajaxloader_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>title</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="ajaxloader-page"><ul>
+<li>The title to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>message</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="ajaxloader-page"><ul>
+<li>The message to be displayed (required.)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_ajaxloader_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="ajaxloader-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_overrideprompt">overridePrompt(permission)</h3>
+<div class="overrideprompt"><div class="overrideprompt-page"><p>Used to prompt the user for credentials that will allow the requested action to be performed. Override
+prompts are non-blocking, allow for other actions to take place in the background and are not self-dismissing
+(need to be cleared by the user.) An input for username and password appear in the prompt. Clicking the OK
+button submits the credentials for authorization against the provided permission. Clicking Cancel dismisses
+the modal and does NOT perform the requested action.<br /></p>
+<h4 id="methods_overrideprompt_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       NotificationService.overridePrompt(&#39;PermissionName&#39;);
+</code></pre>
+</div><h5 id="methods_overrideprompt_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>permission</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="overrideprompt-page"><ul>
+<li>The permission to be authorized for override (required.)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_overrideprompt_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="overrideprompt-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

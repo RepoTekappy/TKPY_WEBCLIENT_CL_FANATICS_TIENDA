@@ -1,0 +1,88 @@
+<div class="row padding-15">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="col-xs-12">
+        <div class="row padding-5">
+            <div class="col-xs-4 no-left-padding">
+                <label data-translate="588">Title</label>
+                <select ng-disabled="state.disableOnReadOnlyMode()" class="form-control" ng-model="contact.titlesid" ng-options="opt.sid as opt.title for opt in types.titleTypes">
+                    <option value="?"></option>
+                </select>
+            </div>
+            <div class="col-xs-8 no-right-padding">
+                <label for="vci-first-name" data-translate="637">First Name</label>
+                <input ng-disabled="state.disableOnReadOnlyMode()" type="text" ng-model="contact.firstname" class="form-control" id="vci-first-name">
+            </div>
+        </div>
+        <div class="row padding-5">
+            <div class="col-xs-4 no-left-padding">
+                <label data-translate="4982">Contact Type</label>
+                <select ng-disabled="state.disableOnReadOnlyMode()" class="form-control" ng-model="contact.contacttypesid" ng-options="opt.sid as opt.contacttype for opt in types.contactTypes">
+                    <option value="?"></option>
+                </select>
+            </div>
+            <div class="col-xs-8 no-right-padding">
+                <label for="vci-last-name" data-translate="636">Last Name</label>
+                <input ng-disabled="state.disableOnReadOnlyMode()" type="text" ng-model="contact.lastname" class="form-control" id="vci-last-name">
+            </div>
+        </div>
+        <div class="row padding-5">
+            <div class="col-xs-4 no-left-padding">
+                <label data-translate="5007">Phone 1 Type</label>
+                <select ng-disabled="state.disableOnReadOnlyMode()" ng-model="contact.phone1typesid" class="form-control" ng-options="opt.sid as opt.phonetype for opt in types.phoneTypes">
+                    <option value="?"></option>
+                </select>
+            </div>
+            <div class="col-xs-8 no-right-padding">
+                <label for="vci-phone-1" data-translate="1640">Phone 1</label>
+                <input ng-disabled="state.disableOnReadOnlyMode()" type="tel" phone-number ng-model="contact.phone1no" class="form-control" id="vci-phone-1">
+            </div>
+        </div>
+        <div class="row padding-5">
+            <div class="col-xs-4 no-left-padding">
+                <label data-translate="5008">Phone 2 Type</label>
+                <select ng-disabled="state.disableOnReadOnlyMode()" ng-model="contact.phone2typesid" class="form-control" ng-options="opt.sid as opt.phonetype for opt in types.phoneTypes">
+                    <option value="?"></option>
+                </select>
+            </div>
+            <div class="col-xs-8 no-right-padding">
+                <label for="vci-phone-2" data-translate="1641">Phone 2</label>
+                <input ng-disabled="state.disableOnReadOnlyMode()" type="tel" phone-number ng-model="contact.phone2no" class="form-control" id="vci-phone-2">
+            </div>
+        </div>
+        <div class="row padding-5">
+            <div class="col-xs-4 no-left-padding">
+                <label data-translate="590">Email Type</label>
+                <select ng-disabled="state.disableOnReadOnlyMode()" ng-model="contact.emailtypesid" class="form-control" ng-options="opt.sid as opt.emailtype for opt in types.emailTypes">
+                    <option value="?"></option>
+                </select>
+            </div>
+            <div class="col-xs-8 no-right-padding">
+                <label for="vci-email" data-translate="524">Email</label>
+                <input ng-if="!state.disableOnReadOnlyMode()" type="text" ng-model="contact.emailaddress" class="form-control" id="vci-email">
+                <div ng-if="state.disableOnReadOnlyMode()" class="form-control mailto">
+                    <a href="mailto:{{contact.emailaddress}}?Subject=Prism">
+                        <span class="glyphicon glyphicon-envelope"></span> {{contact.emailaddress}}
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="row padding-5">
+            <div class="col-xs-12 align-right">
+                <button ng-disabled="state.disableOnReadOnlyMode()" type="button" class="btn btn-info btn-sm" ng-click="state.buttons.add()" ng-if="contact.isNew">
+                    <span data-translate="1.8">Add</span>
+                </button>
+                <button ng-disabled="state.disableOnReadOnlyMode()" type="button" class="btn btn-warning btn-sm" ng-click="state.buttons.cancel()" ng-if="contact.isNew">
+                    <span data-translate="1.2">Cancel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

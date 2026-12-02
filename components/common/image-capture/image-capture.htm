@@ -1,0 +1,38 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="modal-content">
+  <div class="take_picture modal-body text-center">
+    <div ng-show="$ctrl.webcamError" class="alert_wrapper">
+      <div class="alert alert-danger" role="alert">
+        <span data-translate="5000">Webcam could not be started. Did you give access to it?</span>
+      </div>
+      <button ng-click="$ctrl.refreshWebcam()" type="button" class="btn btn-danger">
+        <span data-translate="2707">Retry</span>
+        <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div ng-show="!$ctrl.webcamError" class="camera-wrapper">
+      <webcam channel="$ctrl.channel" ng-click="$ctrl.makeSnapshot()" holder="'/images/ajax-loader.gif'" on-streaming="$ctrl.onSuccess()" on-error="$ctrl.onError(err)" on-stream="$ctrl.onStream(stream)"></webcam>
+      <canvas ng-show="!$ctrl.webcamError" class="text-center" id="snapshot" width="480" height="360"></canvas>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <div class="col-xs-12 text-right">
+      <button type="button" ng-disabled="$ctrl.webcamError" class="btn btn-default pull-left" ng-click="$ctrl.makeSnapshot()">
+        <span data-translate="5001">Capture</span>
+      </button>
+      <button type="button" ng-disabled="!$ctrl.snapshotData" id="{{$ctrl.imageType}}PictureSubmitButton" name="{{$ctrl.imageType}}PictureSubmitButton" class="btn btn-info" ng-click="$ctrl.done()">
+        <span data-translate="1342">Accept</span>
+      </button>
+      <button type="button" id="{{$ctrl.imageType}}PictureCancelButton" event-name="{{$ctrl.imageType}}PictureCancel" name="{{$ctrl.imageType}}PictureCancelButton" class="btn btn-info" ng-click="$ctrl.close()">
+        <span data-translate="1.2">Cancel</span>
+      </button>
+    </div>
+  </div>
+</div>

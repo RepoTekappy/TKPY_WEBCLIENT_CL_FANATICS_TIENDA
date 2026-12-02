@@ -1,0 +1,81 @@
+<div class="panel panel-default">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+	<div class="panel-heading">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6">
+				<h4 data-translate="1831">Denomination</h4>
+			</div>
+			<div class="col-xs-12 col-sm-6">
+        <h4 class="pull-right"><span data-translate="6846">Currency name:</span> {{ $ctrl.curServ.denominationAPI.currency.currencyname }}</h4>
+			</div>
+		</div>
+	</div>
+	<div class="panel-body">
+		<!--<table class="table col-md-12 table-bordered table-reponsive table-centered">
+			<thead>
+				</thead><td><strong data-translate="774">Edit</strong></td>
+				<td><strong data-translate="544">Delete</strong></td>
+				<td><strong data-translate="1831">Denomination</strong></td>
+				&lt;!&ndash; DT19441 - Changing translation from 981 ('Non-Currency Type') to 3918 ('Value') &ndash;&gt;
+				<td><strong data-translate="3918">Value</strong></td>
+				<td><strong data-translate="1473.1">Order Number</strong></td>
+
+
+			<tbody>
+				<tr ng-repeat="denomination in denominations" ng-click="setRow(denomination)" ng-class="{ 'context-rowtrue' : denomination === selectedRow }">
+					<td>
+						<button class="btn btn-default btn-icon glyphicon glyphicon-pencil" data-permission="managecurrencies" ng-click="setRow(denomination);openEdit(denomination)">
+						</button>
+					</td>
+					<td>
+						<button class="btn btn-default btn-icon glyphicon glyphicon-remove" ng-click="setRow(denomination);openDelete()">
+						</button>
+					</td>
+					<td>{{ denomination.denominationname }}</td>
+					<td>{{ denomination.multiplier }}</td>
+					<td>{{ denomination.denomid }}</td>
+				</tr>
+			</tbody>
+		</table>-->
+    <div style="width: 100%; height: 100%; text-align: center;" ng-if="$ctrl.curServ.denominationAPI.loading">
+      <div loader-css="ball-clip-rotate" style="margin-top: 10vh"></div>
+    </div>
+    <div style="width:100%" ng-if="$ctrl.curServ.denominationAPI.initialized && $ctrl.curServ.denominationAPI.currencyRowSelected && !$ctrl.curServ.denominationAPI.loading" id="denominationGrid" ui-grid="$ctrl.curServ.denominationAPI.state.denominationGrid" class="height30 autoOverflow" ui-grid-resize-columns ui-grid-selection>
+    </div>
+	</div>
+	<div class="panel-footer">
+		<div class="row">
+			<div class="col-xs-12">
+				<div class="pull-right">
+          <button ng-show="$ctrl.curServ.denominationAPI.isSelected && !$ctrl.curServ.denominationAPI.selected.active" type="submit" class="btn btn-default" ng-click="$ctrl.activateDenomination()">
+            <span data-translate="2334">Activate</span></button>
+          <button ng-show="$ctrl.curServ.denominationAPI.isSelected  && $ctrl.curServ.denominationAPI.selected.active" type="submit" class="btn btn-default" ng-click="$ctrl.deactivateDenomination()">
+            <span data-translate="3041">Deactivate</span>
+          </button>
+          <button type="submit" class="btn btn-default" ng-disabled="!$ctrl.curServ.denominationAPI.isSelected" data-permission="managecurrencies" ng-click="$ctrl.openEdit()">
+            <span data-translate="774">Edit</span>
+          </button>
+          <button type="submit" class="btn btn-default" ng-disabled="!$ctrl.curServ.denominationAPI.isSelected" data-permission="managecurrencies" ng-click="$ctrl.openDelete()">
+            <span data-translate="1523">Remove</span>
+          </button>
+          <button type="submit" class="btn btn-default" data-permission="managecurrencies" ng-click="$ctrl.openCreate()">
+            <span data-translate="6847">New Denomination</span>
+          </button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+

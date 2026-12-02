@@ -1,0 +1,10 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<rp-select-input ng-required="true" repeater-data="store.stores" key-string="'store_name'" call-back="store.getStores()" filter-string="store.searchString" default-obj="store.defaultObj" page="store.page" is-last-page="store.isLastPage" value-key="'sid'" form="store.form" ng-model="store.storeModel" ng-change="store.ngChange()" ng-disabled="!store.subsidiarySid || store.ngDisabled" ng-blur="store.onBlur()" suppress-translate="true">
+</rp-select-input>

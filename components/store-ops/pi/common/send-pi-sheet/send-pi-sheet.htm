@@ -1,0 +1,37 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default" ng-if="$ctrl.showForm">
+  <div class="panel-heading">
+    <h3 data-translate="7578">Send PI Sheet</h3>
+  </div>
+  <div class="panel-body" style="padding: 1em">
+    <form name="$ctrl.sendPISheetForm">
+      <div ng-if="!$ctrl.loading">
+        <label data-translate="7579" style="margin: 0.5em">Destination Address</label>
+        <rp-select-input suppress-translate="true" ng-disabled="$ctrl.objControllers.isDisabled" repeater-data="$ctrl.objControllers.listData" value-key="$ctrl.objControllers.valueKey" key-string="$ctrl.objControllers.textKey" filter-string="$ctrl.objControllers.searchString" default-obj="$ctrl.objControllers.defaultObj" ng-model="$ctrl.destPiController">
+        </rp-select-input>
+      </div>
+    </form>
+    <div ng-if="$ctrl.loading" style="text-align: center">
+      <img src="/api-explorer/img/ajax-loader.gif" class="glyphicon glyphicon-refresh">
+    </div>
+  </div>
+  <div class="panel-footer">
+    <div class="btn-group btn-group-justified" role="group" aria-label="...">
+      <div class="btn-group" role="group" style="padding-right: 0.5em">
+        <button class="btn btn-lg btn-info" style="border-radius: 0.4em" type="button" data-translate="2795" ng-disabled="!$ctrl.destPiController || $ctrl.sendPISheetForm.$invalid" ng-click="$ctrl.sendPISheet()">
+          <span data-translate="2795">Send</span>
+        </button>
+      </div>
+      <div class="btn-group" role="group" style="padding-left: 0.5em">
+        <button class="btn btn-lg btn-default" style="border-radius: 0.4em" type="button" data-translate="1.2" ng-click="$ctrl.dismiss()"><span data-translate="1.2">Cancel</span></button>
+      </div>
+    </div>
+  </div>
+</div>

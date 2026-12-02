@@ -1,0 +1,31 @@
+/*
+==============================================================================================================
+
+Copyright © 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+*/
+
+{
+  "name": "marked",
+  "description": "A markdown parser built for speed",
+  "author": "Christopher Jeffrey",
+  "version": "0.3.2",
+  "main": "./lib/marked.js",
+  "bin": "./bin/marked",
+  "man": "./man/marked.1",
+  "preferGlobal": true,
+  "repository": "git://github.com/chjj/marked.git",
+  "homepage": "https://github.com/chjj/marked",
+  "bugs": { "url": "http://github.com/chjj/marked/issues" },
+  "license": "MIT",
+  "keywords": ["markdown", "markup", "html"],
+  "tags": ["markdown", "markup", "html"],
+  "devDependencies": {
+    "markdown": "*",
+    "showdown": "*",
+    "robotskirt": "*"
+  },
+  "scripts": { "test": "node test", "bench": "node test --bench" }
+}

@@ -1,0 +1,48 @@
+<ng-form name="$ctrl.zOutForm">
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h4>{{$stateParams.mode}} <span data-translate="7716">Register</span></h4>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div class="col-xs-4">
+          <currencies-list></currencies-list>
+        </div>
+        <div class="col-xs-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <div class="row">
+                <div class="col-xs-6">
+                  <h4><span data-translate="4443">Currency Media Counts</span> {{$ctrl.zOut.activeCurrency.alphabetic_code}} : {{$ctrl.zOut.activeCurrency.currency_name}}</h4>
+                </div>
+              </div>
+
+            </div>
+            <div class="panel-body">
+              <div class="row">
+                <div class="col-xs-8">
+                  <div class="well well-sm">
+                    <currency-denominations></currency-denominations>
+                  </div>
+                </div>
+                <div class="col-xs-4">
+                  <div class="row">
+                    <div class="col-xs-12 text-right">
+                      <ul class="nav nav-tabs">
+                        <li ng-class="{'active':$ctrl.zOut.entryMode===1}"><a ng-click="$ctrl.setEntryMode(1)"><span data-translate>Enter Denominations</span></a></li>
+                        <li ng-class="{'active':$ctrl.zOut.entryMode===2}"><a ng-click="$ctrl.setEntryMode(2)"><span data-translate="5918">Enter Totals</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <currency-totals ng-if="$ctrl.zOut.activeCurrency"></currency-totals>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <action-button-bar ng-if="$ctrl.actionButtonsOpen&&$ctrl.mode==='open'" action-bar="$ctrl.actionButtonsOpen"></action-button-bar>
+  <action-button-bar ng-if="$ctrl.actionButtonsClose&&$ctrl.mode==='close'" action-bar="$ctrl.actionButtonsClose"></action-button-bar>
+</ng-form>

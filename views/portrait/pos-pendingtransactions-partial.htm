@@ -1,0 +1,202 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<form name="pendingDocumentForm" id="pendingDocumentForm">
+  <nav class="navbar navbar-fixed-bottom" style="min-height:48px">
+    <div class="container-fluid">
+      <div class="navbar-header navbar-portrait">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="btn-group btn-group-sm btn-group-justified" ng-if="pendingTransactions.length === undefined">
+              <div class="btn-group"><button class="btn btn-sm btn-default" ng-disabled="disablePosPendingLookup" id="search" event-name="posSearchTransactionsSearch" tabindex="4" ng-click="searchTransactions()"><span data-translate="630">Search</span></button></div>
+              <div class="btn-group"><button class="btn btn-sm btn-default" type="button" id="resetSearchButton" event-name="posSearchTransactionsReset" tabindex="5" ng-click="resetSearchFields()"><span data-translate="614">Reset</span></button></div>
+              <div class="btn-group"><button class="btn btn-sm btn-default closeTransaction" type="button" id="closeSearchButton" event-name="posSearchTransactionsClose" tabindex="6" ng-click="closeForm()"><span data-translate="583">Close</span></button></div>
+            </div>
+            <div class="btn-group btn-group-sm btn-group-justified" ng-if="pendingTransactions.length !== undefined">
+              <div class="btn-group"><button class="btn btn-sm btn-default" type="button" id="back" event-name="posSearchTransactionsBack" tabindex="4" ng-click="backToSearch()"><span data-translate="801">Back</span></button></div>
+              <div class="btn-group"><button class="btn btn-sm btn-default" type="button" id="view" event-name="posSearchTransactionsView" tabindex="5" ng-click="editSelectedTransaction(false)" ng-disabled="gotoTransactionButton"><span data-translate="3214">View</span></button></div>
+              <div class="btn-group"><button class="btn btn-sm btn-danger" type="button" id="delete" event-name="posSearchTransactionsDiscard" tabindex="6" ng-click="discardTransaction()" ng-disabled="discardTransactionButton"><span data-translate="3215">Discard</span></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="panel panel-default portrait-panel" ng-class="{'darkgrey-bg':pendingTransactions.length !== undefined}" style="height:92vh; margin-bottom:0">
+    <div class="panel-heading portrait-panel-header height10">
+      <h4 class="top-padding15" data-translate="504">Pending Transactions</h4>
+    </div>
+    <div class="panel-body padding-5 autoOverflow no-top-padding" style="height:75vh; overflow:hidden">
+      <div class="col-xs-6 ng-hide">
+        <top-filter-change-button asklayout="asklayout" ng-disabled="doDisableTFButton" on-close="updateTopFilter">
+        </top-filter-change-button>
+      </div>
+      <div class="row lr-padding-5">
+        <div class="col-xs-12 no-padding" id="pendingTransactionLookup">
+          <div class="row padding-10" ng-if="pendingTransactions.length === undefined">
+            <div class="form-group">
+              <label class="control-label" for="start-date" data-translate="1451">From Date:</label>
+              <dateinput id="start-date" name="transactionSearchStartDate" ng-model="startDate.date" is-time="true"></dateinput>
+            </div>
+            <div class="form-group">
+              <label class="control-label" for="end-date" data-translate="1452">To Date:</label>
+              <dateinput id="end-date" name="transactionSearchEndDate" ng-model="endDate.date" is-time="true"></dateinput>
+            </div>
+
+            <div class="form-group" id="workstationDiv">
+              <label for="workstation" data-translate="809">Workstation</label>
+              <select id="workstation" tabindex="4" ng-model="tlist.workstation" class="form-control" ng-options="w.sid as w.workstation_name for w in workstationList" ng-change="searchTransactions()">
+                <option value="undefined" data-translate="1143">All</option>
+              </select>
+            </div>
+            <div class="form-group" id="transStateDiv">
+              <label for="transState" data-translate="1453">Status</label>
+              <select id="transState" tabindex="3" class="form-control" ng-model="tlist.trans_state" ng-change="searchTransactions()">
+                <option value="0" data-translate="1143">All</option>
+                <option value="1" data-translate="1454">Held</option>
+                <option value="2" data-translate="3012">Pending</option>
+                <option value="3" data-translate="3215">Discard</option>
+              </select>
+            </div>
+            <div class="row" id="sortByDiv">
+              <div class="col-xs-6">
+                <label for="sortBy" data-translate="634">Sort By</label>
+                <select id="sortBy" tabindex="1" class="form-control" ng-model="tlist.sort_by" ng-change="searchTransactions()">
+                  <option value="bt_last_name" data-translate="1456">Customer Name</option>
+                  <option value="created_datetime" data-translate="1457">Created Date</option>
+                  <option value="transaction_total_amt" data-translate="1458">Document Total</option>
+                  <option ng-if="tlist.trans_state === '3'" value="reason_code" data-translate="4808">Discard Reason</option>
+                </select>
+              </div>
+              <div class="col-xs-6">
+                <label for="sortOrder" data-translate="908">Sort Order:</label>
+                <select id="sortOrder" tabindex="2" class="form-control" ng-model="tlist.sort_order" ng-change="searchTransactions()">
+                  <option value="asc" data-translate="1459">Ascending</option>
+                  <option value="desc" data-translate="1460">Descending</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xs-12" id="noTransactionResults" ng-if="pendingTransactions.length < 1">
+            <div class="row">
+              <div class="col-xs-12 text-center">
+                <br><br>
+                <strong data-translate="2333">No Records Found.</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xs-12" id="pendingTransactionResults" ng-if="pendingTransactions.length > 0">
+            <div id="pendingTransactionSearchResults">
+              <div class="row lightgrey-bg" style="padding-top:5px;padding-bottom: 5px;">
+                <div class="col-xs-3 text-right">
+                  <label class="top-padding7" data-translate="634">Sort By:</label>
+                </div>
+                <div class="col-xs-5">
+                  <select style="height:30px; font-size:1em" id="sortBy2" tabindex="1" class="form-control" ng-model="tlist.sort_by" ng-change="searchTransactions()">
+                    <option value="bt_last_name" data-translate="1456">Customer Name</option>
+                    <option value="created_datetime" data-translate="1457">Created Date</option>
+                    <option value="transaction_total_amt" data-translate="1458">Document Total</option>
+                    <option ng-if="tlist.trans_state === '3'" value="reason_code" data-translate="4808">Discard Reason</option>
+                  </select>
+                </div>
+                <div class="col-xs-4">
+                  <div class="btn-group btn-group-justified">
+                    <div class="btn-group">
+                      <button type="button" style="height:30px; font-size:0.9em;" class="btn btn-default" id="descendingButton" ng-click="setDescend()" ng-disabled="tlist.sort_order==='desc'">
+                        <span class="glyphicon glyphicon-arrow-down"></span>
+                      </button>
+                    </div>
+                    <div class="btn-group">
+                      <button type="button" style="height:30px; font-size:0.9em;" class="btn btn-default" id="AscendingButton" ng-click="setAscend()" ng-disabled="tlist.sort_order==='asc'">
+                        <span class="glyphicon glyphicon-arrow-up"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="well well-sm" style="height:60vh;overflow:auto; margin:10px 3px 0px 3px">
+                <div class="list-group">
+                  <a name="link{{$index}}" event-name="posPendingTransactionsThisTransaction" class="list-group-item" id="searchTransactionsResult{{$index}}" tabindex="10{{$index}}" index="{{$index}}" data-item-group="data-item-group" ng-repeat="thisTransaction in pendingTransactions" ng-click="selectTransaction($index)">
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <span data-translate="3936">Created</span> <strong class="margin-left-5">{{ thisTransaction.created_datetime|cleanDate:'locale' }}</strong>
+                      </div>
+                    </div>
+                    <div class="row" ng-show="thisTransaction.bt_first_name">
+                      <div class="col-xs-12">
+                        <span data-translate="790">Customer</span> <strong class="margin-left-5">{{thisTransaction.bt_first_name}} {{thisTransaction.bt_last_name}}</strong>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-7">
+                        <span data-translate="622">Cashier</span> <strong class="margin-left-5">{{ thisTransaction.cashier_login_name }}</strong>
+                      </div>
+                      <div class="col-xs-5">
+                        <div class="row col-xs-12" ng-show="thisTransaction.sold_qty">
+                          <span data-translate="623">Sold Qty</span> <strong class="margin-left-5">{{ thisTransaction.sold_qty| number }}</strong>
+                        </div>
+                        <div class="row col-xs-12" ng-show="thisTransaction.return_qty">
+                          <span data-translate="625">Return Qty</span> <strong class="margin-left-5">{{ thisTransaction.return_qty| number }}</strong>
+                        </div>
+                        <div class="row col-xs-12" ng-show="thisTransaction.order_qty">
+                          <span data-translate="624">Order Qty</span> <strong class="margin-left-5">{{ thisTransaction.order_qty| number }}</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <span data-translate="795">Document Total</span> <strong class="margin-left-5">{{ thisTransaction.transaction_total_amt|currency }}</strong>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <span data-translate="627">Tender Type</span> <strong class="margin-left-5"><span ng-show="thisTransaction.tender_name">{{ thisTransaction.tender_name }}</span><span ng-hide="thisTransaction.tender_name" data-translate="7573">Missing</span></strong>
+                      </div>
+                    </div>
+                    <!--<div class="row">
+                      <div class="col-xs-4">
+                        <strong data-translate="623">Sold Qty</strong> {{ thisTransaction.sold_qty| number }}
+                      </div>
+                      <div class="col-xs-4">
+                        <strong data-translate="625">Return Qty</strong> {{ thisTransaction.return_qty| number }}
+                      </div>
+                      <div class="col-xs-4">
+                        <strong data-translate="624">Order Qty</strong> {{ thisTransaction.order_qty| number }}
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-4">
+                        <strong data-translate="622">Cashier</strong> {{ thisTransaction.cashier_login_name }}
+                      </div>
+                      <div class="col-xs-4">
+                        <strong data-translate="795">Document Total</strong> {{ thisTransaction.transaction_total_amt|currency }}
+                      </div>
+                      <div class="col-xs-4">
+                        <strong data-translate="627">Tender Type</strong> {{ thisTransaction.tender_name }}
+                      </div>
+                    </div>-->
+                  </a>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12">
+                  <span class="pull-right padding-10">
+                    <label style="color:white"><span data-translate="6335">Results</span>: {{pendingTransactions.length}}</label>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+

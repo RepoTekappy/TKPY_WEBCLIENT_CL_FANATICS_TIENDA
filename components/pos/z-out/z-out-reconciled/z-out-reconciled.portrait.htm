@@ -1,0 +1,201 @@
+<div class="panel portrait-panel panel-default" style="margin-top:5px; margin-left:10px; margin-right: 10px">
+  <div class="panel-heading portrait-panel-header height10">
+    <h4 class="top-padding15" data-translate="7706">Reconciliation</h4>
+  </div>
+  <div class="panel-body">
+    <table class="table-responsive table-bordered" style="text-align:center;width:100%;margin-bottom: 1px;" ng-if="!$ctrl.blind">
+      <thead class="panel-heading">
+      <tr>
+        <th data-translate="7555">&nbsp;</th>
+        <th data-translate="571">Cash</th>
+        <th data-translate="7561">Non-Cash</th>
+        <th data-translate="979">Total</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <th data-translate="973" style="text-align:left">Open</th>
+        <td>{{$ctrl.totals.popencurrency | currency}}</td>
+        <td>{{$ctrl.totals.popennoncurrency | currency}}</td>
+        <td>{{$ctrl.totals.ptotalopen | currency}}</td>
+      </tr>
+      <tr>
+        <th data-translate="974" style="text-align:left">Sales</th>
+        <td>{{$ctrl.totals.psalescurrency | currency}}</td>
+        <td>{{$ctrl.totals.psalesnoncurrency | currency}}</td>
+        <td>{{$ctrl.totals.ptotalsales | currency}}</td>
+      </tr>
+      <tr>
+        <th data-translate="4051" style="text-align:left">Paid In/Out</th>
+        <td>{{$ctrl.totals.ppaidinoutcurrency | currency}}</td>
+        <td>{{$ctrl.totals.ppaidinoutnoncurrency | currency}}</td>
+        <td>{{$ctrl.totals.ptotalpaidinout | currency}}</td>
+      </tr>
+      <tr>
+        <th data-translate="975" style="text-align:left">Drop</th>
+        <td>{{$ctrl.totals.pdropcurrency | currency}}</td>
+        <td>{{$ctrl.totals.pdropnoncurrency | currency}}</td>
+        <td>{{$ctrl.totals.ptotaldrop | currency}}</td>
+      </tr>
+      <tr>
+        <th data-translate="583" style="text-align:left">Close</th>
+        <td>{{$ctrl.totals.pclosecurrency | currency}}</td>
+        <td>{{$ctrl.totals.pclosenoncurrency | currency}}</td>
+        <td>{{$ctrl.totals.ptotalclose | currency}}</td>
+      </tr>
+      </tbody>
+    </table>
+    <table class="table-responsive table-bordered" style="text-align:center;width:100%;margin-bottom: 1px;" ng-if="$ctrl.blind">
+      <thead class="panel-heading">
+      <tr>
+        <th data-translate="7555">&nbsp;</th>
+        <th data-translate="571">Cash</th>
+        <th data-translate="7561">Non-Cash</th>
+        <th data-translate="979">Total</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <th data-translate="973" style="text-align:left">Open</th>
+        <td>{{$ctrl.totals.popencurrency | currency}}</td>
+        <td>{{$ctrl.totals.popennoncurrency | currency}}</td>
+        <td>{{$ctrl.totals.ptotalopen | currency}}</td>
+      </tr>
+      <tr>
+        <th data-translate="974" style="text-align:left">Sales</th>
+        <td>****</td>
+        <td>****</td>
+        <td>****</td>
+      </tr>
+      <tr>
+        <th data-translate="4051" style="text-align:left">Paid In/Out</th>
+        <td>****</td>
+        <td>****</td>
+        <td>****</td>
+      </tr>
+      <tr>
+        <th data-translate="975" style="text-align:left">Drop</th>
+        <td>****</td>
+        <td>****</td>
+        <td>****</td>
+      </tr>
+      <tr>
+        <th data-translate="583" style="text-align:left">Close</th>
+        <td>{{$ctrl.totals.pclosecurrency | currency}}</td>
+        <td>{{$ctrl.totals.pclosenoncurrency | currency}}</td>
+        <td>{{$ctrl.totals.ptotalclose | currency}}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel-footer portrait-panel-footer" style="min-height:85px">
+    <div class="col-xs-12">
+      <div class="row">
+        <div class="col-xs-8 top-padding5">
+          <div class="row">
+            <div class="col-xs-12">
+              <strong data-translate="7707">Cash Over/Short</strong>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12">
+              <strong data-translate="7708">Non-Cash Over/Short</strong>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12">
+              <strong data-translate="7709">Total Over/Short</strong>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-4" style="background-color:#000;color:#FEFEFE;border-radius:7px; padding: 5px" ng-if="!$ctrl.blind">
+          <div class="row">
+            <div class="col-xs-12 text-right" ng-class="{'red-text':$ctrl.totals.povershortcurrency<0,'green':$ctrl.totals.povershortcurrency>0}">
+              {{$ctrl.totals.povershortcurrency | currency}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12 text-right" ng-class="{'red-text':$ctrl.totals.povershortnoncurrency<0,'green':$ctrl.totals.povershortnoncurrency>0}">
+              {{$ctrl.totals.povershortnoncurrency | currency}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12 text-right" ng-class="{'red-text':$ctrl.totals.ptotalovershort<0,'green':$ctrl.totals.ptotalovershort>0}">
+              {{$ctrl.totals.ptotalovershort | currency}}
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-6" style="background-color:#000;color:#FEFEFE;border-radius:5px" ng-if="$ctrl.blind">
+          <div class="row">
+            <div class="col-xs-12 text-right">
+              ****
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12 text-right">
+              ****
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12 text-right">
+              ****
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="panel portrait-panel panel-default" style="margin-top:10px; margin-left:10px; margin-right: 10px">
+  <div class="panel-heading portrait-panel-header">
+    <h4 data-translate="7717">Added/Missing Tenders</h4>
+  </div>
+  <div class="panel-body" style="max-height:20vh; overflow: auto; overflow-x: hidden">
+    <div class="well well-sm" ng-show="!$ctrl.addedTotal && !$ctrl.missingTotal">
+      <em data-translate="7710">No tenders are missing or have been added.</em>
+    </div>
+    <div ng-repeat="c in $ctrl.addedMissing" ng-show="$ctrl.addedTotal || $ctrl.missingTotal">
+      <h5><strong>{{c.translation | translate}}</strong></h5>
+      <hr>
+      <div class="row form-group" style="padding:3px;" ng-class="{'gray-bg':$index%2}" ng-repeat="t in c.tenders">
+        <div class="col-xs-3">{{t.amount | currency}} <span ng-if="t.card_type_name">({{t.card_type_name}})</span></div>
+        <div class="col-xs-6">{{t.notes}}</div>
+        <div class="col-xs-3 text-right">
+          <span class="badge red-back" ng-if="t.missing" data-translate="7573">Missing</span>
+          <span class="badge" ng-if="!t.missing" data-translate="1841">Added</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-footer portrait-panel-footer" style="min-height:64px" ng-show="$ctrl.addedTotal || $ctrl.missingTotal">
+    <div class="col-xs-12">
+      <div class="row">
+        <div class="col-xs-8 top-padding5">
+          <div class="row">
+            <div class="col-xs-12">
+              <strong data-translate="7574">Added Total</strong>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12">
+              <strong data-translate="7575">Missing Total</strong>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-4" style="background-color:#000;color:#FEFEFE;border-radius:5px; padding-top:5px; padding-bottom:5px">
+          <div class="row">
+            <div class="col-xs-12 text-right">
+              {{$ctrl.addedTotal | currency}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12 text-right">
+              {{$ctrl.missingTotal | currency}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<action-button-bar ng-if="$ctrl.actionButtons" action-bar="$ctrl.actionButtons"></action-button-bar>

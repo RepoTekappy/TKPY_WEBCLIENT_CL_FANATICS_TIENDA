@@ -1,0 +1,40 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div>
+  <div class="discount-tier-container">
+    <table class="table table-bordered">
+      <thead>
+      <th ng-repeat="title in titles">{{title.name | translate}}</th>
+      </thead>
+      <tbody>
+      <tr ng-repeat="tier in discountTier" ng-if="discountTier.length > 0">
+        <td ng-repeat="title in titles">
+          <div ng-if="!(resource==='RewardItemDiscountTier' && title.field==='disc_value' && service.active.reward_validation_disc_type===4)">
+            <input type="text" ng-if="!$last" class="form-control" data-currency-formatter="{{title.type}}" numberonly="" ng-disabled="disabled" ng-model="tier[title.field]" ng-blur="saveTier($parent.$parent.$index, title, 0)" enter-blur="">
+          </div>
+          <div ng-if="(resource==='RewardItemDiscountTier' && title.field==='disc_value' && service.active.reward_validation_disc_type===4 && service.priceLevelList && service.priceLevelList.length)">
+            <select class="form-control" ng-model="tier[title.field2]" ng-options="pl.value as pl.name for pl in service.priceLevelList" ng-blur="saveTier($parent.$parent.$index, title, 1)" enter-blur="">
+              <option value="" style="display:none"></option>
+            </select>
+          </div>
+          <button ng-if="$last&&!tier.emptyTier" ng-disabled="disabled" class="btn btn-icon remove" ng-click="removeTier($parent.$parent.$index);" type="button">
+            <span class="glyphicon glyphicon-remove"></span>
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <br>
+  <div class="form-group">
+    <button class="btn btn-primary full" ng-disabled="disabled" ng-click="addTier()" type="button">
+      <span data-translate="1.8">Add</span>
+    </button>
+  </div>
+</div>

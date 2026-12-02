@@ -1,0 +1,215 @@
+<div class="panel panel-default no-border height98 no-margin" style="background-color: #222222; overflow: hidden;" ng-if="$ctrl.contentReady">
+  <div class="panel-heading no-padding no-border">
+    <div class="row">
+      <div class="col-xs-12" style="height:3vh">
+      </div>
+      <div class="col-xs-12 no-padding btn-group btn-group-justified">
+        <div class="btn-group" ng-show="$ctrl.showSearchTab">
+          <button class="btn" style="background-color: transparent !important; border:none; color:white; font-size:17px; height:36px" ng-click="$ctrl.switchTabToRegClose()">
+            <span data-translate="581">New</span>
+          </button>
+        </div>
+        <div class="btn-group" ng-hide="$ctrl.showSearchTab">
+          <button class="btn" style="background-color: #222222; border-radius: 0 7px 0 0; color:white; font-size:17px; height:36px">
+            <span data-translate="581">New</span>
+          </button>
+        </div>
+        <div class="btn-group" ng-hide="$ctrl.showSearchTab">
+          <button class="btn" style="background-color: transparent !important; border:none; color:white; font-size:17px; height:36px" ng-click="$ctrl.switchTabToSearch()">
+            <span data-translate="876">Lookup</span>
+          </button>
+        </div>
+        <div class="btn-group" ng-show="$ctrl.showSearchTab">
+          <button class="btn" style="background-color: #222222; border-radius: 7px 0 0 0; color:white; font-size:17px; height:36px">
+            <span data-translate="876">Lookup</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-body fs-large" ng-if="!$ctrl.tfService.changingSessionValues" style="height:85vh; overflow:auto">
+    <div class="row">
+      <div class="col-xs-12 lr-padding15" ng-hide="$ctrl.showSearchTab">
+        <!--<div class="top-padding10">
+          <top-filter-change-button asklayout="2" ng-disabled="doDisableTFButton" on-close="updateTopFilter">
+          </top-filter-change-button>
+        </div>-->
+        <div class="panel portrait-panel panel-info" style="margin-top: 15px; border-radius:10px 10px 7px 7px !important">
+          <div class="panel-heading portrait-panel-header" style="border-radius:7px 7px 0 0;background-color: transparent">
+            <span style="font-size:20px" data-translate="2265">Register Criteria</span>
+          </div>
+          <div class="panel-body lr-padding10 fs-large" style="height:60vh; overflow:auto;">
+            <div class="row form-group">
+              <div class="col-xs-12">
+                <div>
+                  <div class="col-xs-6 no-padding">
+                    <label class="control-label">
+                      <span data-translate="958">Start Date</span>
+                    </label>
+                  </div>
+                  <div class="col-xs-6 text-right">
+                    <a href="javascript:void(0);" ng-click="$ctrl.setToday()"><span data-translate="6948">Today</span></a>
+                  </div>
+                </div>
+                <rp-select-date-time ng-model="$ctrl.zOut.registerDefinition.period_begin" placeholder="7591 | translate" format="small" enable-time="true" show-seconds="true"></rp-select-date-time>
+              </div>
+              <div class="col-xs-12">
+                <label class="control-label">
+                  <span data-translate="611">End Date</span>
+                </label>
+                <rp-select-date-time ng-model="$ctrl.zOut.registerDefinition.period_end" placeholder="7591 | translate" enable-time="true" show-seconds="true"></rp-select-date-time>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-xs-8 no-padding">
+                <label class="control-label lr-padding5">
+                  <span data-translate="809">Workstation</span>
+                </label>
+                <rp-select-workstation class="fs-large" ng-disabled="$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.workstation_sid" none-placeholder="$ctrl.allPlaceholder"></rp-select-workstation>
+              </div>
+              <div class="col-xs-4 no-padding">
+                <label class="control-label lr-padding5">
+                  <span data-translate="662">Drawer</span>
+                </label>
+                <rp-select-drawer ng-disabled="$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.drawer_number" none-placeholder="$ctrl.allPlaceholder"></rp-select-drawer>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-xs-12 no-padding">
+                <select-till ng-disabled="$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.till_sid" subsidiary-sid="$ctrl.zOut.registerDefinition.subsidiary" none-placeholder="$ctrl.allPlaceholder"></select-till>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-xs-12 no-padding">
+                <label class="control-label lr-padding5">
+                  <span data-translate="622">Cashier</span>
+                </label>
+                <rp-select-associate ng-disabled="$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.cashier_sid" none-placeholder="$ctrl.allPlaceholder"></rp-select-associate>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 lr-padding15" ng-show="$ctrl.showSearchTab">
+        <div class="panel portrait-panel no-border panel-info" ng-show="$ctrl.noSearch" style="margin-top: 15px; border-radius:10px 10px 7px 7px !important">
+          <div class="panel-heading portrait-panel-header" style="border-radius:7px 7px 0 0;background-color: transparent">
+            <div class="row no-padding">
+              <div class="col-xs-7">
+                <span style="font-size:20px" data-translate="2265">Register Criteria</span>
+              </div>
+              <div class="col-xs-5">
+                <button class="btn btn-default no-border pull-right" ng-click="$ctrl.reset()"><span data-translate="614">Reset</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-body lr-padding10 fs-large" style="height:70vh; overflow:auto">
+            <div class="row form-group">
+              <div class="col-xs-12">
+                <div>
+                  <div class="col-xs-12 no-padding">
+                    <label class="control-label">
+                      <span data-translate="958">Start Date</span>
+                    </label>
+                  </div>
+                </div>
+                <rp-select-date-time ng-model="$ctrl.zOut.registerDefinition.period_begin" placeholder="7591 | translate" format="small" enable-time="true" show-seconds="true"></rp-select-date-time>
+              </div>
+              <div class="col-xs-12">
+                <label class="control-label">
+                  <span data-translate="611">End Date</span>
+                </label>
+                <rp-select-date-time ng-model="$ctrl.zOut.registerDefinition.period_end" placeholder="7591 | translate" enable-time="true" show-seconds="true"></rp-select-date-time>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-xs-8 no-padding">
+                <label class="control-label lr-padding5">
+                  <span data-translate="809">Workstation</span>
+                </label>
+                <rp-select-workstation ng-disabled="$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.workstation_sid" none-placeholder="$ctrl.allPlaceholder"></rp-select-workstation>
+              </div>
+              <div class="col-xs-4 no-padding">
+                <label class="control-label lr-padding5">
+                  <span data-translate="662">Drawer</span>
+                </label>
+                <rp-select-drawer ng-disabled="$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.drawer_number" none-placeholder="$ctrl.allPlaceholder"></rp-select-drawer>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-xs-12 no-padding">
+                <select-till ng-disabled="$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.till_sid" subsidiary-sid="$ctrl.zOut.registerDefinition.subsidiary"></select-till>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-xs-12 no-padding">
+                <label class="control-label lr-padding5">
+                  <span data-translate="622">Cashier</span>
+                </label>
+                <rp-select-associate ng-disabled="$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.cashier_sid" none-placeholder="$ctrl.allPlaceholder"></rp-select-associate>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-xs-12 no-padding">
+                <label class="control-label lr-padding5">
+                  <span data-translate="1453">Status</span>
+                </label>
+                <rp-select-z-out-control-status ng-model="$ctrl.statusFilter" none-placeholder="$ctrl.allPlaceholder"></rp-select-z-out-control-status>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-xs-6 no-padding">
+                <label class="control-label lr-padding5">
+                  <input style="position:relative;top:1px" type="checkbox" ng-model="$ctrl.zOut.allSbs">
+                  <span class="lr-padding5" data-translate="7534">All SBS</span>
+                </label>
+              </div>
+              <div class="col-xs-6 no-padding">
+                <label class="control-label lr-padding5">
+                  <input style="position:relative;top:1px" type="checkbox" ng-disabled="$ctrl.zOut.allSbs" ng-model="$ctrl.zOut.allStores">
+                  <span class="lr-padding5" data-translate="5560">All Stores</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-12" ng-hide="$ctrl.noSearch">
+          <z-out-lookup close-action="$ctrl.checkOverlap()" paging-options="$ctrl.pagingOptions" control-list="$ctrl.controlList" active-control="$ctrl.activeControl"></z-out-lookup>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container-fluid">
+  <nav class="navbar navbar-default navbar-fixed-bottom">
+    <div class="container-fluid">
+      <div class="navbar-header navbar-portrait">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="btn-group btn-group-justified">
+              <div class="btn-group" ng-show="$ctrl.noSearch">
+                <button style="border-right:0.5px solid white" event-name="backFromZOut" type="button" id="backFromZOutButton" class="btn btn-primary ng-binding" ng-click="$ctrl.goToLanding()">
+                  <span data-translate="801">Back</span>
+                </button>
+              </div>
+              <div class="btn-group" ng-hide="$ctrl.noSearch">
+                <button style="border-right:0.5px solid white" event-name="backFromZOut" type="button" id="backFromResultsButton" class="btn btn-primary ng-binding" ng-click="$ctrl.backToSearch()">
+                  <span data-translate="801">Back</span>
+                </button>
+              </div>
+              <div class="btn-group" ng-hide="$ctrl.showSearchTab">
+                <button style="border-left:0.5px solid white" event-name="closeRegister" type="button" id="closeRegisterButton" class="btn btn-primary ng-binding" data-permission="xzoutcloseregister" permission-disabled="$ctrl.validateClose()" ng-click="$ctrl.checkOverlap()">
+                  <span data-translate="2244" style="white-space: normal;">Close Register</span>
+                </button>
+              </div>
+              <div class="btn-group" ng-show="$ctrl.showSearchTab && $ctrl.noSearch">
+                <button style="border-left:0.5px solid white" event-name="searchZout" type="button" id="searchZoutButton" class="btn btn-primary ng-binding" ng-click="$ctrl.doSearch(1)">
+                  <span data-translate="630" style="white-space: normal;">Search</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>

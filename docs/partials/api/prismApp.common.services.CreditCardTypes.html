@@ -1,0 +1,56 @@
+<h1><code ng:non-bindable="">CreditCardTypes</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-creditcardtypes-page"><p>Service that handles retrieval of Credit Card Types.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js">prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;CreditCardTypes&#39;,
+  function($scope, CreditCardTypes){
+
+}]);
+</code></pre>
+</div></div>
+<h2 id="dependencies">Dependencies</h2>
+<ul class="dependencies"><li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.prismSessionInfo">prismSessionInfo</a></code>
+</li>
+</ul>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_getmwcardtypes">getMWCardTypes()</h3>
+<div class="getmwcardtypes"><div class="getmwcardtypes-page"><p>Gets a list of the MerchantWare credit card types that are used in Prism.<br /></p>
+<h4 id="methods_getmwcardtypes_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    CreditCardTypes.mwCardTypes();
+</code></pre>
+</div><h5 id="methods_getmwcardtypes_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-array">Array</a></td><td><div class="getmwcardtypes-page"><p>Array of objects representing the MerchantWare credit card types.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getmwprintname">getMWPrintName(cardSid)</h3>
+<div class="getmwprintname"><div class="getmwprintname-page"><p>Gets the print-friendly name of the MerchantWare credit card type.<br /></p>
+<h4 id="methods_getmwprintname_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    CreditCardTypes.mwPrintName(cardSid);
+</code></pre>
+</div><h5 id="methods_getmwprintname_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>cardSid</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="getmwprintname-page"><p>String containing the SID of the credit card type you want the print-friendly name for.</p>
+</div></td></tr></tbody></table><h5 id="methods_getmwprintname_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="getmwprintname-page"><p>String containing the print-friendly card name.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getprismcardtypes">getPrismCardTypes()</h3>
+<div class="getprismcardtypes"><div class="getprismcardtypes-page"><p>Gets a list of the credit card types used in Prism as defined in the Admin Console.<br /></p>
+<h4 id="methods_getprismcardtypes_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    CreditCardTypes.getPrismCardTypes();
+</code></pre>
+</div><h5 id="methods_getprismcardtypes_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-array">Array</a></td><td><div class="getprismcardtypes-page"><p>Array of objects representing the credit card types.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getprismprintname">getPrismPrintName(cardSid)</h3>
+<div class="getprismprintname"><div class="getprismprintname-page"><p>Gets the print-friendly name of the Prism credit card type.<br /></p>
+<h4 id="methods_getprismprintname_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    CreditCardTypes.prismPrintName(cardSid);
+</code></pre>
+</div><h5 id="methods_getprismprintname_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>cardSid</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="getprismprintname-page"><p>String containing the SID of the credit card type you want the print-friendly name for.</p>
+</div></td></tr></tbody></table><h5 id="methods_getprismprintname_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="getprismprintname-page"><p>String containing the print-friendly card name.</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

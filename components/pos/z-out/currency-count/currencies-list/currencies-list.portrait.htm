@@ -1,0 +1,10 @@
+<div class="panel-body currency-list" style="font-size: .9em !important">
+  <div class="control-label">
+    <label data-translate="805">Select</label>
+  </div>
+  <div class="input-group form-group" ng-repeat="currency in $ctrl.zOut.currencies">
+    <input style="border-right:none;font-size: .9em; height:30px !important; padding-top: 3px;padding-bottom:3px" ng-class="{'active-currency':currency.sid===$ctrl.zOut.activeCurrency.sid}" value="{{currency.alphabetic_code}} : {{currency.currency_name}}" type="button" class="form-control text-left" ng-click="$ctrl.setActiveCurrency(currency)">
+    <span class="input-group-addon currency-amount">{{currency.totalValue | foreign_currency : currency}}</span>
+  </div>
+</div>
+

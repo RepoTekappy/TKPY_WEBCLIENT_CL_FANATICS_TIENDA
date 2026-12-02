@@ -1,0 +1,29 @@
+<div class="container-fluid" ng-controller="plugin_documentation_ctrl">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="row">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3>Clientside API &amp; Plug-in Documentation</h3>
+            </div>
+            <div class="panel-body">
+                <div ng-repeat="x in pluginData" class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4>
+                            <a ng-click="toggleInfo($index,x)">{{x.name}}<span class="small"> - {{x.description}}</span></a>
+                        </h4>
+                    </div>
+                    <div class="panel-body am-fade" ng-include="x.helpPartial" ng-show="helpBlocks[$index].status">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

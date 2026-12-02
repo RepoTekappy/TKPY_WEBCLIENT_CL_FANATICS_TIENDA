@@ -1,0 +1,13 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="row row-container">
+  <div class="form-group">
+    <input type="text" id="sale-subtotal" ng-disabled="service.saving||rule.disabled||[1,2,3,4,5].indexOf(service.active.general_promo_type) !== -1" numberonly data-currency-formatter="currency" min="0" ng-model="service.active.validation_subtotal" enter-blur class="form-control">
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="well well-sm text-center" ng-if="!$ctrl.sp.sid&&$ctrl.mode!=='new'">
+  <span class="glyphicon glyphicon-arrow-left"></span> <span data-translate="7737">Select a configuration, or create one with the "New" button below.</span>
+</div>
+<div ng-if="$ctrl.sp.sid||$ctrl.mode==='new'">
+<div class="row">
+  <div class="col-xs-6">
+    <label class="control-label" data-translate="7641">
+      Fill Level
+    </label>
+    <rp-select-input ng-disabled="$ctrl.mode==='read'" ng-if="$ctrl.fillTypeDefault" ng-model="$ctrl.filltype" ng-change="$ctrl.setPercentage()" default-obj="$ctrl.fillTypeDefault" repeater-data="$ctrl.fillTypes" value-key="'val'" key-string="'txt'"></rp-select-input>
+  </div>
+  <div class="col-xs-6" ng-if="$ctrl.filltype===3">
+    <label class="control-label" data-translate="6099">
+      Percentage
+    </label>
+    <input class="form-control" ng-disabled="$ctrl.mode==='read'" ng-model="$ctrl.autoPo.active.fillpercentage" ng-required="$ctrl.filltype===3" type="number" min="1" max="99">
+  </div>
+</div>
+<div class="row form-group">
+  <div class="col-xs-12">
+    <ul class="list-group">
+      <li class="list-group-item">
+        <label><input type="checkbox" ng-disabled="$ctrl.mode==='read'" ng-model="$ctrl.autoPo.active.enforceminordqty">
+          <span data-translate="7642">Enforce Item Minimum Order Quantities</span></label>
+      </li>
+      <li class="list-group-item">
+        <label><input type="checkbox" ng-disabled="$ctrl.mode==='read'" ng-model="$ctrl.autoPo.active.orditemsabovemin">  <span data-translate="7643">Order Items Above Minimum</span></label>
+      </li>
+    </ul>
+  </div>
+</div>
+<div class="row form-group">
+  <div class="col-xs-12">
+    <label class="control-label" data-translate="4352">
+      Item Filter
+    </label>
+    <filter-builder end-point="'api/backoffice/inventory'" ng-disabled="$ctrl.mode==='read'" exclude="$ctrl.excludeColumns" ng-model="$ctrl.autoPo.active.itemfilter"></filter-builder>
+  </div>
+</div>
+</div>

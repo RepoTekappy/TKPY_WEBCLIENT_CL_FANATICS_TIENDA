@@ -1,0 +1,17 @@
+<div class="row form-group" style="margin-bottom: 0">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="col-xs-12" ng-if="field.imageExists">
+    <img ng-src="{{field.image}}" ng-disabled="field.stateParams.mode==='view'" ng-click="field.editCustomerImage()" event-name="customerAddImage" style="vertical-align:top;height:125px;" class="panel panel-default" ng-class="{'panel-invalid':!field.service.imageValid, 'cursor-pointer':field.stateParams.mode!=='view'}" err-src="images/nocustimage256.png">
+  </div>
+  <div class="col-xs-12" ng-if="!field.imageExists">
+    <img ng-src="images/nocustimage256.png" ng-disabled="field.stateParams.mode==='view'" ng-click="field.editCustomerImage()" event-name="customerAddImage" style="vertical-align:top;height:125px;" class="panel panel-default" ng-class="{'panel-invalid':!field.service.imageValid, 'cursor-pointer':field.stateParams.mode!=='view'}" err-src="images/nocustimage256.png">
+  </div>
+</div>

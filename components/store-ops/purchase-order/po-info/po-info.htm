@@ -1,0 +1,67 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default">
+    <div class="panel-heading">
+      <div class="row">
+        <div class="col-xs-2">
+          <h4 data-translate="4030" style="margin-top:0px;">Order Information</h4>
+        </div>
+        <div class="col-xs-6">
+          <top-filter-change-button asklayout="asklayout" ng-disabled="doDisableTFButton" on-close="updateTopFilter">
+          </top-filter-change-button>
+        </div>
+        <div class="col-xs-2 text-right">
+          <po-modifieddatetime></po-modifieddatetime>
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="row form-group">
+            <div class="col-xs-1">
+              <po-pono display="block" mode="edit"></po-pono>
+            </div>
+            <div class="col-xs-2">
+              <po-clerksid display="block" mode="edit"></po-clerksid>
+            </div>
+            <div class="col-xs-2">
+              <po-potype display="block" mode="edit"></po-potype>
+            </div>
+            <div class="col-xs-2">
+              <po-vendorsid display="block" mode="edit"></po-vendorsid>
+            </div>
+            <div class="col-xs-1">
+              <po-vendoracctno display="block" mode="edit"></po-vendoracctno>
+            </div>
+            <div class="col-xs-2">
+              <po-shiptostoreno display="block" mode="edit" disable="true"></po-shiptostoreno>
+            </div>
+            <div class="col-xs-2">
+              <po-billtostoreno display="block" mode="edit"></po-billtostoreno>
+            </div>
+          </div>
+          <div class="row form-group">
+            <div class="col-xs-3">
+              <po-createddatetime></po-createddatetime>
+            </div>
+            <div class="col-xs-3">
+              <po-shippingdate></po-shippingdate>
+            </div>
+            <div class="col-xs-3">
+              <po-canceldate></po-canceldate>
+            </div>
+            <div class="col-xs-3 text-right">
+              <po-active></po-active>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

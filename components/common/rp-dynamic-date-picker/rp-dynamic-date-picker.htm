@@ -1,0 +1,18 @@
+<div class="row">
+  <div class="col-xs-10">
+    <rp-select-input form="$ctrl.form" repeater-data="$ctrl.dateTypes" key-string="'name'" default-obj="$ctrl.defaultObj" value-key="'value'" ng-model="$ctrl.dateType" ng-required="$ctrl.ngRequired" ng-change="$ctrl.NgChange()" ng-disabled="$ctrl.ngDisabled" ng-blur="$ctrl.ngBlur()">
+    </rp-select-input>
+  </div>
+  <div class="col-xs-2" ng-if="($ctrl.dateType===1||$ctrl.dateType===2||$ctrl.dateType===3||$ctrl.dateType===4)">
+    <button class="btn btn-default" ng-disabled="$ctrl.ngDisabled" ng-click="$ctrl.NgChange()">
+      <span class="glyphicon glyphicon-pencil"></span>
+    </button>
+  </div>
+</div>
+<div class="row" ng-if="$ctrl.dateRange">
+  <div class="col-xs-12 text-center">
+    <span class="badge" ng-if="($ctrl.dateType===2||$ctrl.dateType===3||$ctrl.dateType===4||$ctrl.dateType===13)&&$ctrl.number1&&$ctrl.number2">{{$ctrl.getRangeTypeString()}}</span>
+    <br>
+    <span class="badge" ng-if="$ctrl.dateRange">{{$ctrl.dateRange.startdate | date:'mediumDate'}} - {{$ctrl.dateRange.enddate | date:'mediumDate'}}</span>
+  </div>
+</div>

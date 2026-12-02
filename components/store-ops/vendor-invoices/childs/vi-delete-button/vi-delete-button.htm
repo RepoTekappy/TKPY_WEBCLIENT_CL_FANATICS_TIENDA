@@ -1,0 +1,15 @@
+<button ng-if="invoices[0].active" type="button" ng-disabled="button.disable()" class="btn btn-danger" ng-click="button.action()" event-name="VendorInvoiceDelete">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <span data-translate="3041">Deactivate</span>
+</button>
+<button ng-if="!invoices[0].active" type="button" ng-disabled="button.disable()" class="btn btn-warning" ng-click="button.action()" event-name="VendorInvoiceDelete">
+    <span data-translate="2334">Activate</span>
+</button>

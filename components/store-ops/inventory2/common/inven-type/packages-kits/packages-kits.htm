@@ -1,0 +1,171 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <h3 data-translate="7790" ng-if="$ctrl.item.kittype===1">Kit Details</h3>
+    <h3 data-translate="7791" ng-if="$ctrl.item.kittype===2">Package Details</h3>
+  </div>
+  <div class="modal-body" ng-if="!$ctrl.editing">
+    <div class="well well-sm">
+      <div class="row form-group">
+        <div class="col-xs-9">
+          {{$ctrl.item.description1}} <em><span>{{$ctrl.item.description2}} - {{$ctrl.item.dcscode}} - {{$ctrl.item.vendorcode}}</span></em>
+        </div>
+        <div class="col-xs-3 text-right">
+          <span class="badge">{{$ctrl.Inventory.item.actstrohqty}} <span data-translate="7792">OH</span></span>
+          <span class="badge">{{$ctrl.Inventory.item.actstravailqty}} <span data-translate="7793">Avail</span></span>
+        </div>
+      </div>
+    </div>
+    <br ng-if="$ctrl.item.kittype===2">
+    <div class="row form-group">
+      <div class="col-xs-4" ng-if="$ctrl.item.kittype===2">
+        <label class="control-label" data-translate="7794">Component List</label>
+        <kit-components ng-change="$ctrl.forceIsOn()" ng-model="$ctrl.groupSid"></kit-components>
+      </div>
+      <div class="col-xs-2">
+        <label class="control-label" data-translate="7795">Base Quantity</label>
+        <input type="text" numberonly decimals="0" class="form-control" min="1" max="9999999" ng-blur="$ctrl.validateQty();" ng-model="$ctrl.addQty">
+      </div>
+      <div style="padding-top:25px;" ng-class="{'col-xs-8':$ctrl.item.kittype===1,'col-xs-4':$ctrl.item.kittype===2}"><item-search></item-search></div>
+      <div style="padding-top:25px;" class="col-xs-2"><button type="button" class="btn btn-default" ng-click="$ctrl.advSearch()"><span class="glyphicon glyphicon-search"></span></button></div>
+    </div>
+    <div class="pk-item-scroll-container">
+      <div class="row" style="margin-bottom:10px;" ng-if="$ctrl.item.kittype===1&&!$ctrl.PK.activeItem&&$ctrl.members.length">
+        <div class="col-xs-8"></div>
+        <div class="text-right col-xs-4">
+          <span class="input-group">
+            <span class="input-group-addon" data-translate="5349">All Items</span>
+            <input type="text" numberonly decimals="0" class="form-control text-right" ng-change="$ctrl.batchDirty=true" min="1" max="9999999" ng-blur="$ctrl.batchUpdate($ctrl.PK.itemList)" ng-model="$ctrl.batchQty">
+          </span>
+        </div>
+      </div>
+      <ul class="list-group" id="mainList">
+        <li class="list-group-item" ng-class="{'active-pk-item':($ctrl.PK.activeItem&&$ctrl.PK.activeItem.itemsid===item.itemsid)||($ctrl.PK.saveHighlight&&$ctrl.PK.saveHighlight===item.sid)||($ctrl.isOn&&item.cmpntname===$ctrl.isOn&&!$ctrl.PK.activeItem)}" style="cursor:pointer" ng-repeat="item in $ctrl.members" ng-if="(!$ctrl.isOn&&!$ctrl.PK.activeItem)||($ctrl.isOn===item.cmpntname)||item===$ctrl.PK.activeItem" ng-click="(!item.cmpntname)?$ctrl.setActiveItem(item):$ctrl.setIsOn(item);">
+          <div class="row" ng-if="item.cmpntname&&!$ctrl.isOn">
+            <div class="col-xs-9" ng-class="{'col-xs-12':!item.cmpntname}">
+              <span><span data-translate="7796">List:</span> {{item.cmpntname}}</span>
+            </div>
+            <div class="col-xs-2 text-right" ng-if="item.cmpntname">
+              <span class="badge">{{item.items.length}} <span data-translate="7797">item(s)</span></span>
+            </div>
+            <div class="col-xs-1 text-right">
+              <span class="badge">{{item.qty}}</span>
+            </div>
+          </div>
+          <div class="row" ng-if="item.cmpntname&&$ctrl.isOn&&!$ctrl.PK.activeItem">
+            <div class="col-xs-2 text-left">
+              <button class="btn btn-warning" type="button" ng-click="$ctrl.batchDelete(item.items,true);">
+                <span class="glyphicon glyphicon-remove"></span> <span data-translate="4397">Remove All</span>
+              </button>
+            </div>
+            <div class="col-xs-6"></div>
+            <div class="text-right col-xs-4">
+              <span class="input-group">
+                <span class="input-group-addon" data-translate="5349">All Items</span>
+                <input numberonly type="text" class="form-control text-right" ng-change="$ctrl.batchDirty=true" min="1" max="9999999" ng-blur="$ctrl.batchUpdate(item.items)" ng-model="$ctrl.batchQty">
+              </span>
+            </div>
+          </div>
+          <div class="row form-group">
+            <div class="col-xs-12">
+              <ul ng-if="item.cmpntname&&$ctrl.isOn===item.cmpntname" style="padding-left:5px;margin-top:5px;max-height:30vh;overflow:auto;">
+                <li class="list-group-item" ng-class="{'active-pk-item':($ctrl.PK.activeItem&&$ctrl.PK.activeItem.itemsid===gitem.itemsid)||($ctrl.PK.saveHighlight&&$ctrl.PK.saveHighlight===gitem.sid)}" ng-repeat="gitem in item.items" ng-if="(!$ctrl.PK.activeItem||$ctrl.PK.activeItem===gitem)" ng-click="$ctrl.setActiveItem(gitem)">
+                  <div class="row">
+
+                    <div ng-class="{'col-xs-8':$ctrl.PK.activeItem===gitem,'col-xs-10':$ctrl.PK.activeItem!==gitem}">
+                      <div>
+                        <span>
+                          <span ng-if="gitem.description1">
+                             {{gitem.description1}}
+                          </span>
+                          <em>
+                            <span ng-if="gitem.description2">{{gitem.description2}}</span>
+                            <span ng-if="gitem.vendcode">{{item.vendcode}}</span>
+                            <span ng-if="gitem.dcscode">{{item.dcscode}}</span>
+                            <span ng-if="gitem.attribute">{{item.attribute}}</span>
+                            <span ng-if="gitem.size">{{item.size}}</span>
+                          </em>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 text-left" ng-if="$ctrl.PK.activeItem===gitem">
+                      <button class="btn btn-warning" type="button" ng-click="$ctrl.removeMember(gitem);">
+                        <span class="glyphicon glyphicon-remove"></span> <span data-translate="767">Remove Item</span>
+                      </button>
+                    </div>
+                    <div class="col-xs-2 text-right">
+                      <input type="text" numberonly decimals="0" focus-me="$ctrl.focusItem" ng-change="$ctrl.qtyDirty=true" ng-if="$ctrl.PK.activeItem===gitem" min="1" max="9999999" class="form-control" ng-blur="$ctrl.saveItem(gitem)" ng-model="gitem.qty">
+                      <span ng-if="$ctrl.PK.activeItem!==gitem" class="badge">{{gitem.qty}}</span>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="row">
+
+            <div ng-class="{'col-xs-8':$ctrl.PK.activeItem===item,'col-xs-10':$ctrl.PK.activeItem!==item}">
+                <span ng-if="!item.cmpntname">
+                  <span data-translate="7798">Item:</span>
+                  <span ng-if="item.description1">
+                     {{item.description1}}
+                  </span>
+                  <em>
+                    <span ng-if="item.description2">{{item.description2}}</span>
+                    <span ng-if="item.vendcode">{{item.vendcode}}</span>
+                    <span ng-if="item.dcscode">{{item.dcscode}}</span>
+                    <span ng-if="item.attribute">{{item.attribute}}</span>
+                    <span ng-if="item.size">{{item.size}}</span>
+                  </em>
+              </span>
+            </div>
+            <div class="col-xs-2 text-left" ng-if="$ctrl.PK.activeItem===item&&!$ctrl.isOn">
+              <button class="btn btn-warning" type="button" ng-click="$ctrl.removeMember(item);">
+                <span class="glyphicon glyphicon-remove"></span> <span data-translate="767">Remove Item</span>
+              </button>
+            </div>
+            <div class="text-right col-xs-2">
+              <input type="text" numberonly decimals="0" ng-change="$ctrl.qtyDirty=true" focus-me="$ctrl.focusItem" min="1" max="9999999" ng-if="$ctrl.PK.activeItem===item&&!$ctrl.isOn" class="form-control" ng-blur="$ctrl.saveItem(item)" ng-model="item.qty">
+              <span ng-if="$ctrl.PK.activeItem!==item&&!item.cmpntname" class="badge">{{item.qty}}</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="well well-sm text-center" ng-if="!$ctrl.members.length&&$ctrl.isOn!==true">
+      <h4 data-translate="7831">This item has no components</h4>
+      <span class="glyphicon glyphicon-arrow-up"></span><em data-translate="7799">Add items using the item lookup above</em><span class="glyphicon glyphicon-arrow-up"></span>
+    </div>
+    <div class="well well-sm text-center" ng-if="$ctrl.isOn===true">
+      <h4 data-translate="7800">This component list has no items</h4>
+      <span class="glyphicon glyphicon-arrow-up"></span><em data-translate="7799">Add items using the item lookup above</em><span class="glyphicon glyphicon-arrow-up"></span>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <div class="row" ng-if="$ctrl.isOn">
+      <div class="col-xs-12 text-right">
+        <button class="btn btn-default" ng-if="$ctrl.isOn&&!$ctrl.PK.activeItem" type="button" ng-click="$ctrl.clearIsOn()">
+          <span class="glyphicon glyphicon-arrow-left"></span> <span data-translate="7801">Back to Component List</span>
+        </button>
+      </div>
+    </div>
+    <div class="row" ng-if="$ctrl.PK.activeItem">
+      <div class="col-xs-12 text-right">
+        <button class="btn btn-default" type="button" ng-click="$ctrl.PK.activeItem=null">
+          <span class="glyphicon glyphicon-arrow-left"></span> <span data-translate="7802">Back to</span>
+          <span ng-if="$ctrl.isOn">{{$ctrl.isOn}}</span>
+          <span ng-if="!$ctrl.isOn" data-translate="7794">Component List</span>
+        </button>
+      </div>
+    </div>
+    <div class="row" ng-if="!$ctrl.PK.activeItem">
+      <div class="col-xs-6 text-left">
+        <button type="button" ng-disabled="!$ctrl.members.length" ng-if="!$ctrl.isOn&&!$ctrl.PK.activeItem" class="btn btn-warning" ng-click="$ctrl.batchDelete($ctrl.PK.itemList);" data-translate="7803">Remove All Members</button>
+      </div>
+      <div class="col-xs-6 text-right">
+        <button type="button" permission-disabled="!$ctrl.members.length || !$ctrl.item.active" class="btn btn-default" data-permission="inventoryassemblekits" ng-if="$ctrl.item.kittype===1" ng-click="$ctrl.assBreak(0);"><span data-translate="7785">Assemble Kit</span></button>
+        <button type="button" permission-disabled="!$ctrl.members.length || !$ctrl.item.active" class="btn btn-default" data-permission="inventorybreakkits" ng-if="$ctrl.item.kittype===1" ng-click="$ctrl.assBreak(1);"><span data-translate="7784">Break Kit</span></button>
+        <button type="button" ng-if="!$ctrl.isOn" class="btn btn-default" ng-click="$ctrl.close();" data-translate="583">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

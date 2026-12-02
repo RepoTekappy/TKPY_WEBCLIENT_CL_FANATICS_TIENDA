@@ -1,0 +1,16 @@
+
+<div class="row form-group">
+  <div class="col-xs-12">
+    <rp-select-date-time when-closed="$ctrl.update()" ng-model="$ctrl.dates.date1" placeholder="" ng-required="$ctrl.ngRequired" max-date="$ctrl.dates.date2" enable-time="true" show-seconds="false"></rp-select-date-time>
+  </div>
+</div>
+<div class="row form-group">
+  <div class="col-xs-12 text-center">
+    <span class="badge" style="position:relative;top:-5px;">AND</span>
+  </div>
+</div>
+<div class="row form-group">
+  <div class="col-xs-12">
+    <rp-select-date-time when-closed="$ctrl.update()" ng-model="$ctrl.dates.date2" placeholder="" ng-required="$ctrl.ngRequired" min-date="$ctrl.dates.date1" enable-time="true" show-seconds="false"></rp-select-date-time>
+  </div>
+</div>

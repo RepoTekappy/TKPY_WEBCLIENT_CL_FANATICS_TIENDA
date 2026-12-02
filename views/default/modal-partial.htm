@@ -1,0 +1,21 @@
+<div class="modal-content">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="modal-header">
+        <h4 ng-if="headerText">{{headerText}}</h4>
+        <div ng-if="headerTemplate" ng-include="headerTemplate"></div>
+    </div>
+    <div class="modal-body">
+        <div ng-include="bodyTemplate"></div>
+    </div>
+    <div class="modal-footer text-right">
+        <div ng-include="footerTemplate"></div>
+    </div>
+</div>

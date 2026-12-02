@@ -1,0 +1,38 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="modal-content">
+  <div class="modal-header">
+    <h3 class="modal-title" data-translate="7248">Change Location</h3>
+  </div>
+  <div class="modal-body">
+    <div class="form-group">
+      <div class="row col-xs-9">
+        <label data-translate="562">Subsidiary</label>
+        <rp-select-input permissions="[objSubsidiary.permission]" suppress-translate="true" ng-disabled="objSubsidiary.isDisabled" call-back="objSubsidiary.http()" repeater-data="objSubsidiary.listData" value-key="objSubsidiary.valueKey" key-string="objSubsidiary.textKey" filter-string="objSubsidiary.searchString" default-obj="objSubsidiary.defaultObj" ng-model="service.subsidiary" ng-change="objSubsidiary.onSubsidiaryChange()" ng-required="true">
+        </rp-select-input>
+      </div>
+      <div class="row col-xs-9" ng-if="$ctrl.asklayout!==1">
+        <div>
+          <label data-translate="683">Store</label>
+        </div>
+        <rp-select-input permissions="[objStore.permission]" suppress-translate="true" ng-disabled="objStore.isDisabled" call-back="objStore.http()" repeater-data="objStore.listData" value-key="objStore.valueKey" key-string="objStore.textKey" filter-string="objStore.searchString" default-obj="objStore.defaultObj" ng-model="service.store" ng-required="true">
+        </rp-select-input>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-info pull-left" ng-disabled="disableHome()" ng-click="onHome()">
+      <span class="glyphicon glyphicon-home"></span>
+    </button>
+    <button class="btn btn-info" type="button" ng-disabled="(bksubsidiary===service.subsidiary && bkstore===service.store)" ng-click="onOk()" data-translate="1.1">Ok
+    </button>
+    <button class="btn btn-info" type="button" ng-click="onCancel()" data-translate="1.2">Cancel
+    </button>
+  </div>
+</div>

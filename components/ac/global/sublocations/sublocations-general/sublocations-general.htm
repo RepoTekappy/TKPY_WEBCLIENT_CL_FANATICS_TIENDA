@@ -1,0 +1,102 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <span data-translate="7331">Segments</span>
+  </div>
+  <div class="panel-body">
+    <form name="$ctrl.slPrefsForm">
+      <div class="row" style="padding: 1em">
+        <div class="col-xs-2">
+          <span data-translate="7332"> Number of Segments </span>
+        </div>
+        <div class="col-xs-2">
+          <input type="number" step="1" min="1" max="6" class="form-control" ng-disabled="!$ctrl.slPrefsForm.enable_sublocations" ng-model="$ctrl.slPrefsForm.number_of_segments">
+        </div>
+      </div>
+
+      <table class="table col-xs-6 table-bordered table-reponsive table-centered">
+        <thead>
+          <tr>
+            <th><strong data-translate="7333">Segment #</strong></th>
+            <th><strong data-translate="3396">Length</strong></th>
+            <th><strong data-translate="1128">Required</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 1em" class="col-xs-2">1</td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="number" step="1" min="1" max="6" class="form-control" ng-disabled="$ctrl.slPrefsForm.number_of_segments<1 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment1length" required>
+            </td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="checkbox" class="large-input-field" ng-disabled="$ctrl.slPrefsForm.number_of_segments<1 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment1required">
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 1em" class="col-xs-2">2</td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="number" step="1" min="1" max="6" class="form-control" ng-disabled="$ctrl.slPrefsForm.number_of_segments<2 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment2length" required>
+            </td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="checkbox" class="large-input-field" ng-disabled="$ctrl.slPrefsForm.number_of_segments<2 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment2required">
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 1em" class="col-xs-2">3</td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="number" step="1" min="1" max="6" class="form-control" ng-disabled="$ctrl.slPrefsForm.number_of_segments<3 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment3length" required>
+            </td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="checkbox" class="large-input-field" ng-disabled="$ctrl.slPrefsForm.number_of_segments<3 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment3required">
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 1em" class="col-xs-2">4</td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="number" step="1" min="1" max="6" class="form-control" ng-disabled="$ctrl.slPrefsForm.number_of_segments<4 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment4length" required>
+            </td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="checkbox" class="large-input-field" ng-disabled="$ctrl.slPrefsForm.number_of_segments<4 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment4required">
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 1em" class="col-xs-2">5</td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="number" step="1" min="1" max="6" class="form-control" ng-disabled="$ctrl.slPrefsForm.number_of_segments<5 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment5length" required>
+            </td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="checkbox" class="large-input-field" ng-disabled="$ctrl.slPrefsForm.number_of_segments<5 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment5required">
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 1em" class="col-xs-2">6</td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="number" step="1" min="1" max="6" class="form-control" ng-disabled="$ctrl.slPrefsForm.number_of_segments<6 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment6length" required>
+            </td>
+            <td style="padding: 0.8em" class="col-xs-2">
+              <input type="checkbox" class="large-input-field" ng-disabled="$ctrl.slPrefsForm.number_of_segments<6 || $ctrl.isFormEleDisabled()" ng-model="$ctrl.slPrefsForm.segment6required">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <div class="panel-footer">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="pull-right">
+          <button type="submit" class="btn btn-lg btn-info" ng-disabled="!$ctrl.slPrefsForm.$dirty || $ctrl.slPrefsForm.$invalid" ng-click="$ctrl.updateSubLocationPrefs()">
+            <span data-translate="547">Save</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

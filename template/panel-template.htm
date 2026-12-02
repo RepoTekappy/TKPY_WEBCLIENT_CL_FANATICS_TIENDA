@@ -1,0 +1,16 @@
+<div class="panel panel-default">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="panel-heading">
+        <h4 ng-if="header" data-translate="{{header}}">Header Text</h4>
+        <div ng-include="headerTemplate"></div>
+    </div>
+    <div class="panel-body" ng-include="templateFile" />
+</div>

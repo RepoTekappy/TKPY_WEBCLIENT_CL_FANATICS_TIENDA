@@ -1,0 +1,131 @@
+<h1><code ng:non-bindable="">LineDisplay</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-linedisplay-page"><p>Handles sending data to the line display associated with the current workstation.</p>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_cleardisplay">ClearDisplay(displaySid, blank)</h3>
+<div class="cleardisplay"><div class="cleardisplay-page"><p>Clears all of the messages on the selected line display,<br />
+if blank is false then will reset display to default messages.</p>
+</div><h5 id="methods_cleardisplay_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>displaySid</td><td><a href="" class="label type-hint type-hint-integer">Integer</a></td><td><div class="cleardisplay-page"><ul>
+<li>The SID value of the line display to be used. (Optional. If no displaySid
+is provided, the default line display will be cleared of content.)</li>
+</ul>
+</div></td></tr><tr><td>blank</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="cleardisplay-page"><ul>
+<li>Boolean value used to indicate whether you want the line display to be blank/empty(true) or set to default values (false) )</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_cleardisplay_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="cleardisplay-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table><h4 id="methods_cleardisplay_example">Example</h4>
+<div class="example"><div class="cleardisplay-page"><pre><code class="lang-js">LineDisplay.ClearDisplay(displaySid,blank);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_onfirstline">OnFirstLine(message, alignment, displaySid)</h3>
+<div class="onfirstline"><div class="onfirstline-page"><p>Displays a message on the first line of the selected line display.</p>
+</div><h5 id="methods_onfirstline_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>message</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="onfirstline-page"><ul>
+<li>The message to be displayed. Most displays truncate messages that are too long. (Required)</li>
+</ul>
+</div></td></tr><tr><td>alignment</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="onfirstline-page"><ul>
+<li>The text alignment of the message. Valid values are left, center, and right. (Optional.
+If no alignment is provided the message will be displayed with left alignment.)</li>
+</ul>
+</div></td></tr><tr><td>displaySid</td><td><a href="" class="label type-hint type-hint-integer">Integer</a></td><td><div class="onfirstline-page"><ul>
+<li>The SID value of the line display to be used. (Optional. If no displaySid is provided, the
+message will be sent to the default line display.)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_onfirstline_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="onfirstline-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table><h4 id="methods_onfirstline_example">Example</h4>
+<div class="example"><div class="onfirstline-page"><pre><code class="lang-js">LineDisplay.DisplayMessage.OnFirstLine(message, alignment, displaySid);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_onlastline">OnLastLine(message, alignment, displaySid)</h3>
+<div class="onlastline"><div class="onlastline-page"><p>Displays a message on the last line of the selected line display.</p>
+</div><h5 id="methods_onlastline_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>message</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="onlastline-page"><ul>
+<li>The message to be displayed. Most displays truncate messages that are too long. (Required)</li>
+</ul>
+</div></td></tr><tr><td>alignment</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="onlastline-page"><ul>
+<li>The text alignment of the message. Valid values are left, center, and right. (Optional.
+If no alignment is provided the message will be displayed with left alignment.)</li>
+</ul>
+</div></td></tr><tr><td>displaySid</td><td><a href="" class="label type-hint type-hint-integer">Integer</a></td><td><div class="onlastline-page"><ul>
+<li>The SID value of the line display to be used. (Optional. If no displaySid is provided, the
+message will be sent to the default line display.)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_onlastline_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="onlastline-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table><h4 id="methods_onlastline_example">Example</h4>
+<div class="example"><div class="onlastline-page"><pre><code class="lang-js">LineDisplay.DisplayMessage.OnLastLine(message, alignment, displaySid);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_onspecificline">OnSpecificLine(lineNumber, message, alignment, displaySid)</h3>
+<div class="onspecificline"><div class="onspecificline-page"><p>Displays a message on the specified line of the selected line display.</p>
+</div><h5 id="methods_onspecificline_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>lineNumber</td><td><a href="" class="label type-hint type-hint-integer">Integer</a></td><td><div class="onspecificline-page"><ul>
+<li>The line number upon which to display the message. If the selected line is not available
+the message will be posted on the last available line. (Required)</li>
+</ul>
+</div></td></tr><tr><td>message</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="onspecificline-page"><ul>
+<li>The message to be displayed. Most displays truncate messages that are too long. (Required)</li>
+</ul>
+</div></td></tr><tr><td>alignment</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="onspecificline-page"><ul>
+<li>The text alignment of the message. Valid values are left, center, and right. (Optional:
+If no alignment is provided the message will be displayed with left alignment.)</li>
+</ul>
+</div></td></tr><tr><td>displaySid</td><td><a href="" class="label type-hint type-hint-integer">Integer</a></td><td><div class="onspecificline-page"><ul>
+<li>The SID value of the line display to be used. (Optional: If no displaySid is provided, the
+message will be sent to the default line display.)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_onspecificline_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="onspecificline-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table><h4 id="methods_onspecificline_example">Example</h4>
+<div class="example"><div class="onspecificline-page"><pre><code class="lang-js">Linedisplay.DisplayMessage.OnSpecificLine(lineNumber, message, alignment, displaySid);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_getdetails">getDetails(displaySid, cols, sort)</h3>
+<div class="getdetails"><div class="getdetails-page"><p>Used to get the details of a specific line display.</p>
+</div><h5 id="methods_getdetails_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>displaySid</td><td><a href="" class="label type-hint type-hint-integer">Integer</a></td><td><div class="getdetails-page"><ul>
+<li>The SID value of the line display to be used.</li>
+</ul>
+</div></td></tr><tr><td>cols</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="getdetails-page"><ul>
+<li>A comma-delimited list of column of data to be returned by the request. (Optional)</li>
+</ul>
+</div></td></tr><tr><td>sort</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="getdetails-page"><ul>
+<li>A pre-configured sort string that is acceptable by the Prism server for direct inclusion into
+the querystring of the request. (Optional)</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_getdetails_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="getdetails-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table><h4 id="methods_getdetails_example">Example</h4>
+<div class="example"><div class="getdetails-page"><pre><code class="lang-js">Linedisplay.getDetails(displaySid, cols, sort);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_getlist">getList()</h3>
+<div class="getlist"><div class="getlist-page"><p>Used to get the list of line displays available to the client. When this method is called,
+the first line display in the list will be set as the default line display that the service
+will use.</p>
+</div><h5 id="methods_getlist_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="getlist-page"><p>Promise object representing the result of the operation</p>
+</div></td></tr></table><h4 id="methods_getlist_example">Example</h4>
+<div class="example"><div class="getlist-page"><pre><code class="lang-js">Linedisplay.getList(params);
+</code></pre>
+</div></div>
+</div>
+</li>
+</ul>
+</div>
+<h2 id="example">Example</h2>
+<div class="example"><div class="prismapp-common-services-linedisplay-page"><h3 id="example_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js">prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;Linedisplay&#39;,
+function($scope, Linedisplay){
+
+}]);
+</code></pre>
+</div></div>
+</div>

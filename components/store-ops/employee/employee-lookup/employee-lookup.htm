@@ -1,0 +1,19 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="row">
+  <div class="col-xs-12">
+    <resource-lookup lookup-title="$ctrl.title" grid-name="'employeeManagement'" end-point="'/api/common/employeelist'" sort="'lastname,asc'" show-active="true" append-filter="$ctrl.appendFilter" on-search-column-selection="$ctrl.prepareColumns" grid-settings="$ctrl.gridOptions" top-include="$ctrl.includeTopFilter" use-cache="true" append-cols="'locked'">
+    </resource-lookup>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <action-button-bar action-bar="$ctrl.buttonBar"></action-button-bar>
+  </div>
+</div>

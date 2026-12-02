@@ -1,0 +1,144 @@
+
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<form novalidate="novalidate" id="xOutForm" name="xOutForm" class="form-horizontal relative" ng-init="initialize()">
+  <nav class="navbar navbar-default navbar-fixed-bottom">
+    <div class="navbar-header navbar-portrait">
+      <div>
+        <div>
+          <div class="row">
+            <div class="btn-group btn-group-sm btn-group-justified">
+              <div class="btn-group">
+                <button event-name="navXOutSave" type="button" class="btn btn-default" ng-click="saveDefaults()"><img src="/images/pos/save_32.png"><span data-translate="953">Save Defaults</span></button>
+              </div>
+              <div class="btn-group">
+                <button event-name="navXOutRevert" type="button" class="btn btn-default" ng-click="revertDefaults()"><img src="/images/pos/reset_32.png"><span data-translate="954">Revert Defaults</span></button>
+              </div>
+            </div>
+          </div>
+         <div class="row">
+            <div class="btn-group btn-group-sm btn-group-justified">
+              <div class="btn-group">
+                <button event-name="navXOutPrint" type="button" class="btn btn-default" ng-click="goToLanding()"><img src="/images/pos/delete.png"><span data-translate="1.2">Cancel</span></button>
+              </div>
+              <div class="btn-group">
+                <button event-name="navXOutPrint" type="button" class="btn btn-default" ng-disabled="disableXoutPrint" ng-click="printDialog()" ng-disabled="!ReportPreview"><img src="/images/pos/print_32.png"><span data-translate="522">Print</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="panel panel-default portrait-panel height95">
+          <div class="panel-heading portrait-panel-header">
+            <h4 class="panel-title" data-translate="1810">Report Filters</h4>
+          </div>
+          <div class="panel-body" style="height:80vh;overflow-y:auto; overflow-x:hidden">
+            <div class="col-md-12">
+              <form>
+                <div class="control-group">
+                  <div class="controls">
+                    <label class="control-label" for="start-date" data-translate="958">Start Date</label>
+                    <p class="input-group" ng-click="openCalendar($event, 'startDate')">
+                      <span class="input-group-btn">
+                        <button type="button" class="btn btn-default">
+                          <i class="glyphicon glyphicon-calendar"></i>
+                        </button>
+                      </span>
+                      <input type="button" class="form-control" datetime-picker="medium" ng-model="startDate.date" value="{{(startDate.date)?(startDate.date | date:'medium'):(startDate.placeholder)}}" is-open="startDate.open" enable-time="true" datepicker-options="startDate.datepickerOptions" timepicker-options="startDate.timepickerOptions" when-closed="startDate.closed()" placeholder="{{startDate.placeholder}}">
+                    </p>
+                  </div>
+                  <div class="controls">
+                    <label class="control-label" for="end-date" data-translate="611">End Date</label>
+                    <p class="input-group" ng-click="openCalendar($event, 'endDate')">
+                      <span class="input-group-btn">
+                        <button type="button" class="btn btn-default">
+                          <i class="glyphicon glyphicon-calendar"></i>
+                        </button>
+                      </span>
+                      <input type="button" class="form-control" datetime-picker="medium" ng-model="endDate.date" value="{{(endDate.date)?(endDate.date | date:'medium'):(endDate.placeholder)}}" is-open="endDate.open" enable-time="true" datepicker-options="endDate.datepickerOptions" timepicker-options="endDate.timepickerOptions" when-closed="endDate.closed()" placeholder="{{endDate.placeholder}}">
+                    </p>
+                  </div>
+
+                  <div class="controls">
+                    <label class="control-label" for="subsidiary" data-translate="562">Subsidiary:</label>
+                    <select id="subsidiary" ng-model="form.subsidiary" ng-disabled="disableFilters" ng-change="onSubsidiaryChange();changeFilter();" class="form-control" ng-options="s.sid as s.subsidiary_number + ' :' + s.subsidiary_name for s in subsidiaries">
+                      <option value="" data-translate="1358">Select...</option>
+                    </select>
+                  </div>
+                  <div class="controls">
+                    <label class="control-label" for="installation" data-translate="957">Installation:</label>
+                    <select id="installation" ng-model="form.installation" ng-change="changeFilter();" ng-disabled="disableFilters" class="form-control" ng-options="c.sid as c.controllerno + ' :' + c.controllername for c in controllers">
+                      <option value="" data-translate="1143">All</option>
+                    </select>
+                  </div>
+                  <div class="controls">
+                    <label class="control-label" for="store" data-translate="683">Store:</label>
+                    <select id="store" ng-model="form.store" ng-disabled="disableFilters" ng-change="onStoreChange();changeFilter();" class="form-control" ng-options="s.sid as s.store_number + ' :' + s.store_name for s in stores">
+                      <option value="" selected="selected" hidden> </option></select>
+                  </div>
+                  <div class="controls">
+                    <label class="control-label" for="workstation" data-translate="809">Workstation:</label>
+                    <select id="workstation" ng-model="form.workstation" ng-change="changeWorkstation(form.workstation,'{{form.workstation}}')" ng-disabled="disableFilters" class="form-control" ng-options="w.sid as w.workstation_number + ' :' + w.workstation_name for w in workstations">
+                      <option value="" data-translate="1143">All</option>
+                    </select>
+                  </div>
+                  <div class="controls">
+                    <label class="control-label" for="drawer" data-translate="662">Drawer:</label>
+                    <select id="drawer" ng-model="form.drawer" ng-change="changeFilter();" ng-disabled="disableFilters" class="form-control">
+                      <option value="" data-translate="1143">All</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                    </select>
+                  </div>
+                  <div class="controls">
+                    <label class="control-label" for="till" data-translate="661">Till:</label>
+                    <select id="till" ng-model="form.till" ng-change="changeFilter();" ng-disabled="disableFilters" class="form-control" ng-options="t.sid as t.till_name for t in tills">
+                      <option value="" data-translate="1143">All</option>
+                    </select>
+                  </div>
+                  <div class="controls">
+                    <label class="control-label" for="cashier" data-translate="622">Cashier:</label>
+                    <select ng-if="employees" id="cashier" ng-change="changeFilter();" ng-disabled="disableFilters" ng-model="form.cashier" class="form-control" ng-options="e.value as e.name for e in employees">
+                      <option value="" data-translate="1143">All</option>
+                    </select>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--<div class="col-md-8">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h1 class="panel-title">
+              Retail Pro Prism - <span data-translate="1811">X Out Report</span>
+            </h1>
+          </div>
+          <div class="panel-body" style="height: 700px;">
+            <iframe
+              id="preview_frame"
+              class="col-md-12"
+              ng-src="{{templates.pos.register.xout_preview()}}"
+              style="height: 100%; border: none;"
+            >
+            </iframe>
+          </div>
+        </div>
+      </div>-->
+    </div>
+  </div>
+</form>
+<!--<button-bar hideRproButton button-view="nav-x-out-buttons-partial.htm"></button-bar>-->

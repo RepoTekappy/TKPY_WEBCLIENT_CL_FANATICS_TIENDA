@@ -1,0 +1,28 @@
+<ng-form name="$ctrl.form">
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h4>Enter Values</h4>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col-xs-12">
+        <label class="control-label">
+          <input type="number" ng-required="true" class="form-control"> days
+        </label>
+      </div>
+    </div>
+    From
+    <div class="row">
+      <div class="col-xs-12">
+        <label class="control-label">
+          <rp-select-date-time format="'mediumDate'" ng-required="true" placeholder="" enable-time="false" show-seconds="false"></rp-select-date-time>
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="panel-footer text-right">
+    <button class="btn btn-default" ng-disabled="!$ctrl.form.$valid" ng-click="$ctrl.close()">OK</button>
+    <button class="btn btn-warning" ng-click="$ctrl.dismiss()">Cancel</button>
+  </div>
+</div>
+</ng-form>

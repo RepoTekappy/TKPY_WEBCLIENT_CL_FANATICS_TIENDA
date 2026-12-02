@@ -1,0 +1,19 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="row">
+  <div class="col-xs-12">
+    <resource-lookup grid-name="'usergroup'" end-point="'/api/common/usergroup'" sort="'usergroupname,asc'" grid-settings="$ctrl.gridOptions" lookup-title="$ctrl.title" append-filter="$ctrl.appendFilter">
+    </resource-lookup>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <action-button-bar action-bar="$ctrl.groupService.buttonBar"></action-button-bar>
+  </div>
+</div>

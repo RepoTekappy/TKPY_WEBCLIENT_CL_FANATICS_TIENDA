@@ -1,0 +1,51 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default">
+    <div class="panel-heading">
+      <h3 data-translate="7510">Error : Referenced return item(s) quantities are not allowed</h3>
+    </div>
+    <div class="panel-body">
+      <h4 data-translate="7511" style="padding: 0em 0.5em">
+        You are returning more quantity than available return quantity for below mentioned referenced return item(s), correct those quantities to proceed further.
+      </h4>
+      <table class="table col-xs-12 table-bordered table-reponsive table-centered">
+        <thead>
+          <tr>
+            <th><strong data-translate="677">UPC</strong></th>
+            <th><strong data-translate="2118">Description 1</strong></th>
+            <th><strong data-translate="2118">Description 1</strong></th>
+            <th><strong data-translate="3333">Attribute</strong></th>
+            <th><strong data-translate="7492">Item size</strong></th>
+            <th><strong data-translate="616">Return Item Qty</strong></th>
+            <th><strong data-translate="7512">Return Available Qty</strong></th>
+            <th><strong data-translate="7513">Item Position</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="returnItem in $ctrl.invalidreturnitems">
+            <td style="padding: 1em">{{returnItem.scan_upc}}</td>
+            <td style="padding: 1em">{{returnItem.item_description1}}</td>
+            <td style="padding: 1em">{{returnItem.item_description2}}</td>
+            <td style="padding: 1em">{{returnItem.attribute}}</td>
+            <td style="padding: 1em">{{returnItem.item_size}}</td>
+            <td style="padding: 1em">{{returnItem.quantity}}</td>
+            <td style="padding: 1em">{{returnItem.qtyavailforreturn}}</td>
+            <td style="padding: 1em">{{returnItem.item_pos}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-footer">
+      <div class="text-right">
+        <button class="btn btn-lg btn-default" style="border-radius: 0.4em" type="button" data-translate="2226" ng-click="$ctrl.dismiss()">
+          OK
+        </button>
+      </div>
+    </div>
+  </div>

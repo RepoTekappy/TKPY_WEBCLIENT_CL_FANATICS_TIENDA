@@ -1,0 +1,109 @@
+<div class="panel panel-default">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+	<div class="panel-heading">
+		<div class="row">
+			<div class="col-xs-12 col-xs-3">
+				<h4 data-translate="961">Currency</h4>
+			</div>
+			<div class="col-xs-12 col-xs-9">
+				<div class="">
+          <div class="row">
+            <div style="width:-webkit-calc(100% - 410px); width:-moz-calc(100% - 410px); width:calc(100% - 410px);padding-right:5px" class="float-left">
+              <input type="text" ng-keydown="listenSearchInput($event)" ng-model="search" class="form-control" placeholder="{{ '4000' | translate }}">
+            </div>
+            <div class="float-left" style="width:35px; margin:0px 5px">
+                <button ng-disabled="search===undefined" type="button" class="btn btn-default" ng-click="clearSearch()" style="padding:3px 6px !important; font-size:14px !important; height:35px;width:35px">
+                  <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+            <div class="float-left" style="width:90px; margin:0px 5px">
+              <button type="button" class="btn btn-default" ng-click="refreshGrid()" style="padding:6px 12px !important; font-size:14px !important; height:35px;width:90px">
+                <span data-translate="630">Search</span>
+              </button>
+            </div>
+            <div class="btn-group float-left" style="width:255px; margin:0px 5px">
+              <div class="btn-group">
+                <button ng-disabled="filter === 'active'" type="button" class="btn btn-default" ng-click="changeFilter('active')" style="padding:6px 12px !important; font-size:14px !important; height:35px;width:90px">
+                  <span data-translate="586">Active</span>
+                </button>
+              </div>
+              <div class="btn-group">
+                <button ng-disabled="filter === 'inactive'" type="button" class="btn btn-default" ng-click="changeFilter('inactive')" style="padding:6px 12px !important; font-size:14px !important; height:35px;width:90px">
+                  <span data-translate="2916">Inactive</span>
+                </button>
+              </div>
+              <div class="btn-group">
+                <button ng-disabled="filter !== 'active' && filter !== 'inactive'" type="button" class="btn btn-default" ng-click="changeFilter()" style="padding:6px 12px !important; font-size:14px !important; height:35px;width:75px">
+                  <span data-translate="1143">All</span>
+                </button>
+              </div>
+            </div>
+          </div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="panel-body" style="overflow-y: scroll; height: 30vh">
+		<div style="width: 100%; height: 100%; text-align: center;" ng-if="loading">
+			<div loader-css="ball-clip-rotate" style="margin-top: 10vh"></div>
+		</div>
+    <div style="width:100%" ng-if="!loading" id="currencyGrid" ui-grid="state.currencyGrid" class="height30 autoOverflow" ui-grid-resize-columns ui-grid-selection>
+    </div>
+		<!--<table class="table col-md-12 table-bordered table-reponsive table-centered">
+			<thead>
+      <tr>
+				<th><strong data-translate="774">Edit</strong></th>
+				<th><strong data-translate="961">Currency</strong></th>
+				<th><strong data-translate="6329">Abbreviation</strong></th>
+				<th><strong data-translate="3695">Discrepancy</strong></th>
+				<th><strong data-translate="1685">Rounding</strong></th>
+				<th><strong data-translate="6327">Decimals</strong></th>
+				<th><strong data-translate="6328">Loyalty Rate</strong></th>
+				<th><strong data-translate="586">Active</strong></th>
+      </tr>
+      </thead>
+			<tbody>
+				<tr ng-repeat="currency in currencies | filter:search" ng-click="setRow(currency)" ng-class="{ 'context-rowtrue' : currency === selected }">
+					<td><button class="btn btn-default btn-icon glyphicon glyphicon-pencil" data-permission="managecurrencies" ng-click="setRow(currency);openEdit()"></button></td>
+					<td>{{ currency.currencyname }}</td>
+					<td>{{ currency.alphabeticcode }}</td>
+					<td>{{ currency.discrepancy }}</td>
+					<td>{{ currency.rounding }}</td>
+					<td>{{ currency.decimals }}</td>
+					<td>{{ currency.ltyrate }}</td>
+					<td><input type="checkbox" ng-model="currency.active" ng-checked="currency.active" disabled></td>
+				</tr>
+			</tbody>
+		</table>-->
+	</div>
+	<div class="panel-footer">
+		<div class="row">
+			<div class="col-xs-12">
+				<div class="pull-right">
+          <button ng-show="isSelected && !selected.active" type="submit" class="btn btn-default" ng-click="activateCurrency()"><span data-translate="2334">Activate</span></button>
+          <button ng-show="isSelected && selected.active" type="submit" class="btn btn-default" ng-click="deactivateCurrency()"><span data-translate="3041">Deactivate</span></button>
+          <button ng-show="filter==='inactive'" type="submit" class="btn btn-default" ng-click="activateAllCurrencies()"><span data-translate="7754">Activate All</span></button>
+          <button ng-show="filter==='active'" type="submit" class="btn btn-default" ng-click="deactivateAllCurrencies()"><span data-translate="7755">Deactivate All</span></button>
+          <button ng-disabled="!isSelected" type="submit" class="btn btn-default" ng-click="openEdit()"><span data-translate="774">Edit</span></button>
+					<button type="submit" class="btn btn-default" ng-click="openCreate()"><span data-translate="6330">New Currency</span></button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div ng-if="isSelected">
+	<denomination currency="selected"></denomination>
+</div>
+
+
+
+

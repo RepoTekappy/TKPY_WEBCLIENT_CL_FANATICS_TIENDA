@@ -1,0 +1,69 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<!-- 0 is button with sub/store name (but no label) and then open form with Sub/Store selection -->
+<div ng-if="asklayout===0">
+  <button type="button" class="btn btn-info col-xs-12" ng-disabled="tfButtonDisable()" ng-click="tfButtonClick()">
+    <span>{{tfButtonText}}  </span>
+    <span class="glyphicon glyphicon-edit"></span>
+  </button>
+</div>
+
+<!-- 1 is button with sub name and then open form with Sub selection only -->
+<!-- 2 is button with sub/store name and then open form with Sub/Store selection -->
+<div ng-if="(asklayout===1) || (asklayout===2)">
+  <div class="row" style="color:white">
+    <div ng-if="asklayout===1" class="col-xs-5 top-margin">
+      <label data-translate="562">Subsidiary</label>
+    </div>
+    <div ng-if="asklayout===2" class="col-xs-5 top-margin">
+      <label><span data-translate="562">Subsidiary</span> / <span data-translate="683">Store</span></label>
+    </div>
+    <div class="col-xs-7 text-left">
+      <button type="button" class="btn btn-info" style="width:100%; border: 1px solid white" ng-disabled="tfButtonDisable()" ng-click="tfButtonClick()">
+        <span>{{tfButtonText}}  </span>
+        <span class="glyphicon glyphicon-edit"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!--  in the Lookup Area --- 3 is drop down list with Sub selection (addition with Store selection if it is flagged) -->
+<div ng-if="(asklayout===3)">
+  <div class="row text-left">
+    <div ng-class="{'col-xs-3 col-xs-offset-5':showStore, 'col-xs-6 col-xs-offset-5':!showStore}">
+      <label data-translate="562">Subsidiary</label>
+      <rp-select-input permissions="[objSubsidiary.permission]" suppress-translate="true" ng-disabled="objSubsidiary.isDisabled" call-back="objSubsidiary.http()" repeater-data="objSubsidiary.listData" value-key="objSubsidiary.valueKey" key-string="objSubsidiary.textKey" filter-string="objSubsidiary.searchString" default-obj="objSubsidiary.defaultObj" ng-model="service.subsidiary" ng-change="onSubsidiaryChange()" ng-required="true">
+      </rp-select-input>
+    </div>
+    <div ng-if="showStore && objStore.listData">
+      <div class="col-xs-3">
+        <label data-translate="683">Store</label>
+        <rp-select-input permissions="[objStore.permission]" suppress-translate="true" ng-disabled="objStore.isDisabled" call-back="objStore.http()" repeater-data="objStore.listData" value-key="objStore.valueKey" key-string="objStore.textKey" filter-string="objStore.searchString" default-obj="objStore.defaultObj" ng-model="service.store" ng-change="onStoreChange()" ng-required="true">
+        </rp-select-input>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- in the Lookup Area --- 4 is button with sub/store name and then open form with Sub/Store selection -->
+<div ng-if="(asklayout===4)">
+  <div class="row">
+    <div class="col-xs-6 col-xs-offset-5 text-left">
+      <label><span data-translate="562">Subsidiary</span> / <span data-translate="683">Store</span></label>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-6 col-xs-offset-5">
+      <button type="button" class="btn btn-info" style="width:100%" ng-disabled="tfButtonDisable()" ng-click="tfButtonClick()">
+        <span>{{tfButtonText}}  </span>
+        <span class="glyphicon glyphicon-edit"></span>
+      </button>
+    </div>
+  </div>
+</div>

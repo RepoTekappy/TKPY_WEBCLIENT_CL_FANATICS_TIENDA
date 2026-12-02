@@ -1,0 +1,20 @@
+<div ng-if="contentReady">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="row form-group">
+      <div class="col-xs-3">
+        <img-btn id="employeeLookup" event-name="employeeLookup" translation-name="emplTitle" img-src="'/images/customer/customer_find_48.png'" click-handler="goToEmployeeSearch" ng-disabled="denyEmployee" button-text="emplTitle"></img-btn>
+      </div>
+      <div class="col-xs-3">
+        <img-btn id="groupLookup" event-name="employeeGroups" translation-name="groupTitle" img-src="'/images/customer/customer_find_48.png'" click-handler="goToEmployeeGroups" ng-disabled="denyEmployee" button-text="groupTitle">
+        </img-btn>
+      </div>
+    </div>
+</div>

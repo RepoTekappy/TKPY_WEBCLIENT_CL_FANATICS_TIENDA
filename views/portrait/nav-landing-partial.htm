@@ -1,0 +1,277 @@
+<!--<div class="row" style="margin-top: 2.5vh; padding-left:10px;padding-right:10px">
+  <div class="col-xs-12 btn-group btn-group-justified" role="group" aria-label="...">
+    <div class="btn-group" ng-show="showPOSArea">
+      <button
+        style="background-color: transparent !important; border-radius:7px 0 0 0"
+        type="button"
+        id="posButtonDis"
+        class="btn btn-outline-info btn-lg portrait-font-small height13"
+        ng-click="changeTabsPortrait(0)"
+      ><img src="/images/pos/pos_64.png" style="width:65px; height:65px" class="center-block" alt="Point of Sale Functions"></button>
+    </div>
+    <div class="btn-group" ng-show="!showPOSArea">
+      <button
+        style="background-color: transparent !important; border-radius:7px 0 0 0"
+        type="button"
+        id="posButton"
+        class="btn btn-outline-info btn-lg portrait-font-small height13"
+        ng-click="changeTabsPortrait(0)"
+      ><img src="/images/pos/pos_64.png" style="width:45px; height:45px" class="center-block" alt="Point of Sale Functions"></button>
+    </div>
+    <div class="btn-group" ng-show="showCustomerArea">
+      <button
+        style="background-color: transparent !important; border-radius:0 0 0 0"
+        type="button"
+        id="customersButtonDis"
+        class="btn btn-outline-info btn-lg portrait-font-small height13"
+        ng-click="changeTabsPortrait(1)"
+      ><img src="/images/customer/cust_64.png"  style="width:65px; height:65px" class="center-block" alt="Customer Management Functions"></button>
+    </div>
+    <div class="btn-group" ng-show="!showCustomerArea">
+      <button
+        style="background-color: transparent !important; border-radius:0 0 0 0"
+        type="button"
+        id="customersButton"
+        class="btn btn-outline-info btn-lg portrait-font-small height13"
+        ng-click="changeTabsPortrait(1)">
+        <img src="/images/customer/cust_64.png" style="width:45px; height:45px" class="center-block" alt="Customer Management Functions">
+      </button>
+    </div>
+    <div class="btn-group" ng-show="showReportArea">
+      <button
+        style="background-color: transparent !important; border-radius:0 0 0 0"
+        type="button"
+        id="reportingButtonDis"
+        class="btn btn-outline-info btn-lg portrait-font-small height13"
+        ng-click="changeTabsPortrait(2)"
+      ><img src="/images/xz_64.png" style="width:65px; height:65px" class="center-block" alt="Report Functions"></button>
+    </div>
+    <div class="btn-group" ng-show="!showReportArea">
+      <button
+        style="background-color: transparent !important; border-radius:0 0 0 0"
+        type="button"
+        id="reportingButton"
+        class="btn btn-outline-info btn-lg portrait-font-small height13"
+        ng-click="changeTabsPortrait(2)"
+      ><img src="/images/xz_64.png" style="width:45px; height:45px" class="center-block" alt="Report Functions">
+      </button>
+    </div>
+    <div class="btn-group" ng-show="showSettings">
+      <button
+        style="background-color: transparent !important; border-radius:0 7px 0 0"
+        type="button"
+        id="settingsButtonDis"
+        class="btn btn-outline-info btn-lg portrait-font-small height13"
+        ng-click="changeTabsPortrait(3)"
+      ><img src="/images/PrismAppIconTrans_Set_PrismAppIconReverse40.png" style="width:65px; height:65px" class="center-block" alt="Report Functions"></button>
+    </div>
+    <div class="btn-group" ng-show="!showSettings">
+      <button
+        style="background-color: transparent !important; border-radius:0 7px 0 0"
+        type="button"
+        id="settingsButton"
+        class="btn btn-outline-info btn-lg portrait-font-small height13"
+        ng-click="changeTabsPortrait(3)"
+      ><img src="/images/PrismAppIconTrans_Set_PrismAppIconReverse40.png" style="width:45px; height:45px" class="center-block" alt="Report Functions">
+      </button>
+    </div>
+  </div>
+</div>-->
+<div class="panel portrait-panel overflow-hidden" style="margin-top: 5vh;margin-left:5vw;margin-right:5vw; margin-bottom:0; max-height: 90vh; border-radius:10px 10px 7px 7px; position: absolute;top:0">
+  <!--
+  ==============================================================================================================
+
+  Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+  This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+  ==============================================================================================================
+  -->
+  <div class="panel-heading portrait-panel-header no-padding" style="border-radius:7px 7px 0 0; border-bottom: 0">
+    <div class="row">
+      <div class="col-xs-12 btn-group btn-group-justified" role="group" aria-label="...">
+        <div class="btn-group" ng-show="showPOSArea">
+          <button style="background-color: transparent !important; border-radius:7px 0 0 0" type="button" id="posButtonDis" class="btn btn-outline-info btn-lg portrait-font-small height13" ng-click="changeTabsPortrait(0)"><img src="/images/pos/pos_64.png" style="width:55px; height:55px" class="center-block" alt="Point of Sale Functions"></button>
+        </div>
+        <div class="btn-group" ng-show="!showPOSArea">
+          <button style="border-radius:7px 0 0 0" type="button" id="posButton" class="btn btn-info btn-lg portrait-font-small height13" ng-click="changeTabsPortrait(0)"><img src="/images/pos/pos_64.png" style="width:45px; height:45px" class="center-block" alt="Point of Sale Functions"></button>
+        </div>
+        <div class="btn-group" ng-show="showCustomerArea">
+          <button style="background-color: transparent !important; border-radius:0 0 0 0" type="button" id="customersButtonDis" class="btn btn-outline-info btn-lg portrait-font-small height13" ng-click="changeTabsPortrait(1)"><img src="/images/customer/cust_64.png" style="width:55px; height:55px" class="center-block" alt="Customer Management Functions"></button>
+        </div>
+        <div class="btn-group" ng-show="!showCustomerArea">
+          <button style="border-radius:0 0 0 0" type="button" id="customersButton" class="btn btn-info btn-lg portrait-font-small height13" ng-click="changeTabsPortrait(1)">
+            <img src="/images/customer/cust_64.png" style="width:45px; height:45px" class="center-block" alt="Customer Management Functions">
+          </button>
+        </div>
+        <div class="btn-group" ng-show="showReportArea">
+          <button style="background-color: transparent !important; border-radius:0 0 0 0" type="button" id="reportingButtonDis" class="btn btn-outline-info btn-lg portrait-font-small height13" ng-click="changeTabsPortrait(2)"><img src="/images/xz_64.png" style="width:55px; height:55px" class="center-block" alt="Report Functions"></button>
+        </div>
+        <div class="btn-group" ng-show="!showReportArea">
+          <button style="border-radius:0 0 0 0" type="button" id="reportingButton" class="btn btn-info btn-lg portrait-font-small height13" ng-click="changeTabsPortrait(2)"><img src="/images/xz_64.png" style="width:45px; height:45px" class="center-block" alt="Report Functions">
+          </button>
+        </div>
+        <div class="btn-group" ng-show="showSettings">
+          <button style="background-color: transparent !important; border-radius:0 7px 0 0" type="button" id="settingsButtonDis" class="btn btn-outline-info btn-lg portrait-font-small height13" ng-click="changeTabsPortrait(3)"><img src="/images/PrismAppIconTrans_Set_PrismAppIconReverse40.png" style="width:55px; height:55px" class="center-block" alt="Report Functions"></button>
+        </div>
+        <div class="btn-group" ng-show="!showSettings">
+          <button style="border-radius:0 7px 0 0" type="button" id="settingsButton" class="btn btn-info btn-lg portrait-font-small height13" ng-click="changeTabsPortrait(3)"><img src="/images/PrismAppIconTrans_Set_PrismAppIconReverse40.png" style="width:45px; height:45px" class="center-block" alt="Report Functions">
+          </button>
+        </div>
+      </div>
+    </div>
+    <h4 class="padding-10 top-margin" ng-if="showPOSArea" data-translate="500">Point of Sale</h4>
+    <h4 class="padding-10 top-margin" ng-if="showCustomerArea" data-translate="515">Customers</h4>
+    <h4 class="padding-10 top-margin" ng-if="showReportArea" data-translate="507">Z-Out</h4> <!--data-translate="2316">X/Z-Out-->
+    <h4 class="padding-10 top-margin" ng-if="showSettings" data-translate="3255">Prism menu</h4>
+  </div>
+  <div ng-show="showPOSArea" class="row" id="pos">
+    <div class="col-xs-12">
+      <div>
+        <div class="panel-body height65">
+          <div class="row top-margin">
+            <button event-name="navLandingNewTransaction" tabindex="3" type="button" id="newTransactionButton" ng-click="newTransaction()" data-permission="CreatePOSTransaction" class="btn btn-primary btn-md btn-portrait-nav">
+              <img class="pull-left portrait-btn-img" src="/images/pos/pos_new_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="502">New Transaction</span>
+            </button>
+          </div>
+          <div class="row top-margin">
+            <button event-name="navLandingTransactionLookup" tabindex="4" type="button" id="transactionLookupButton" ng-click="transactionLookup()" data-permission="posaccesstransactionlookup" class="btn btn-primary btn-md btn-portrait-nav">
+              <img class="pull-left portrait-btn-img" src="/images/pos/trans_lookup_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="503">Transaction Lookup</span>
+            </button>
+          </div>
+          <div class="row top-margin">
+            <button event-name="navLandingPendingTransactions" tabindex="5" type="button" id="pendingTransactionsButton" ng-click="pendingTransactions()" data-permission="posaccesspendingtransactions" class="btn btn-primary btn-md btn-portrait-nav">
+              <img class="pull-left portrait-btn-img" src="/images/pos/document_pending_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="504">Pending Transactions</span>
+            </button>
+          </div>
+          <div class="row top-margin">
+            <button event-name="navLandingCheckIn" ng-click="checkInOut('in')" tabindex="6" type="button" id="checkInButton" class="btn btn-primary btn-md btn-portrait-nav" data-permission="timeclockcheckinout">
+              <img class="pull-left portrait-btn-img" src="/images/pos/check_in_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="511">Check In</span>
+            </button>
+          </div>
+          <div class="row top-margin">
+            <button event-name="navLandingCheckOut" ng-click="checkInOut('out')" tabindex="7" type="button" id="checkOutButton" class="btn btn-primary btn-md btn-portrait-nav" data-permission="timeclockcheckinout">
+              <img class="pull-left portrait-btn-img" src="/images/pos/check_out_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="512">Check Out</span>
+            </button>
+          </div>
+          <div class="row top-margin">
+            <button data-permission="editemployeecheckinout" event-name="navLandingTimeClock" ng-click="goToTimeClock()" tabindex="8" type="button" id="timeClockButton" class="btn btn-primary btn-md btn-portrait-nav">
+              <img class="pull-left portrait-btn-img" src="/images/pos/check_out_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="3213">Time Clock</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div ng-show="showCustomerArea" class="row top-margin" id="customers">
+    <div class="col-xs-12">
+      <div>
+        <div class="panel-body height65">
+          <div class="row top-margin">
+            <button event-name="navLandingNewCustomer" id="newCustomerButton" tabindex="3" data-permission="CustomersCreateCustomer" type="button" ng-click="newCustomer()" class="btn btn-primary btn-md btn-portrait-nav">
+              <img class="pull-left portrait-btn-img" src="/images/customer/create_customer_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="516">New Customer</span>
+            </button>
+          </div>
+          <div class="row top-margin">
+            <button event-name="navLandingCustomerLookup" id="customerLookupButton" tabindex="4" type="button" ng-click="customerLookup()" class="btn btn-primary btn-md btn-portrait-nav">
+              <img class="pull-left portrait-btn-img" src="/images/customer/customer_find_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="517">Customer Lookup</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div ng-show="showReportArea" class="row top-margin" id="Reporting">
+    <div class="col-xs-12">
+      <div>
+        <div class="panel-body height65">
+          <div class="row top-margin">
+            <button ng-disabled="allowXout" event-name="navLandingXOut" id="xOutButton" tabindex="3" type="button" ng-click="goToXOut()" class="btn btn-primary btn-md btn-portrait-nav">
+              <img class="pull-left portrait-btn-img" style="margin-left: 2em;" src="/images/pos/Xout_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="506">X-Out</span>
+            </button>
+          </div>
+          <div class="row top-margin">
+            <button event-name="navLandingZOut" id="zOutButton" tabindex="3" type="button" ng-click="goToZOut()" class="btn btn-primary btn-md btn-portrait-nav">
+              <img class="pull-left portrait-btn-img" src="/images/pos/Zout_Closed_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="507">Z-Out</span>
+            </button>
+            <!--
+            Removed Button until functionality is ready to be implemented
+            <button event-name="navLandingZOutLookup" id="zOutLookupButton" tabindex="3" type="button" ng-click="zoutLookup()" class="btn btn-primary btn-lg btn-block">
+              <img class="pull-left" style="margin-left: 2em;" src="/images/pos/former_z_out_48.png" height="32" width="32" />
+              <span class="text-left" data-translate="508">Z-Out Lookup</span>
+            </button>-->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div ng-show="showSettings" class="row top-margin" id="Settings">
+    <div class="col-xs-12">
+      <div ng-controller="rpmenuController">
+        <div class="panel-body height65">
+          <div ng-controller="sideButtonsCtrl">
+            <div ng-if="storeActive">
+              <div ng-repeat="button in sideButtons" class="row top-margin">
+                <button event-name="sideButtonsCSBO" id="sideButton" tabindex="3" type="button" ng-click="executeHandler(button.handler)" class="btn btn-primary btn-md btn-portrait-nav">
+                  <img class="pull-left portrait-btn-img ng-hide" src="{{button.icon}}" height="32" width="32">
+                  <span class="portrait-font-nav">{{button.label | translate}}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="row top-margin" ng-show="displayLangugeButton">
+            <button event-name="sideButtonsLanguage" id="LanguageButton" tabindex="3" type="button" ng-disabled="disableLanguageButton" ng-click="showLanguages()" class="btn btn-primary btn-md btn-portrait-nav">
+              <img class="pull-left portrait-btn-img ng-hide" src="/images/pos/Zout_Closed_48.png" height="32" width="32">
+              <span class="portrait-font-nav" data-translate="14">Language</span>
+            </button>
+          </div>
+          <div id="LanguageButtons" class="row top-margin" ng-hide="hideLanguages">
+            <div class="col-xs-12">
+              <div class="height40 noOverflow" touch-scroll touch-scroll-show="true">
+                <div class="row top-margin" ng-repeat="language in installedLanguages">
+                  <div class="col-xs-12">
+                    <button event-name="sideButtonInstalledLanguage" id="language{{language.value}}" type="button" class="btn btn-default RPOptionButton leftalign col-xs-12" ng-click="changeLanguage(language.value)">
+                      <span ng-bind-html="language.utrn | translate"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div ng-show="hideLanguages">
+            <div class="row top-margin">
+              <button event-name="sideButtonAbout" id="helpAboutButton" tabindex="3" type="button" ng-disabled="disableLanguageButton" ng-click="helpAbout()" class="btn btn-primary btn-md btn-portrait-nav">
+                <img class="pull-left portrait-btn-img ng-hide" src="/images/pos/Zout_Closed_48.png" height="32" width="32">
+                <span class="portrait-font-nav" data-translate="43">About</span>
+              </button>
+            </div>
+            <div class="row top-margin">
+              <reset-password-menu-button logout="releaseSeat" close="$hide"></reset-password-menu-button>
+            </div>
+
+            <div class="row top-margin">
+              <button event-name="navLandingExit" tabindex="9" id="exitButton" type="button" class="btn btn-primary btn-md btn-portrait-nav" ng-click="releaseSeatPortrait();">
+                <img class="pull-left portrait-btn-img ng-hide" src="/images/USERLOGOUT.png" height="32" width="32">
+                <span class="portrait-font-nav" data-translate="32">Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /container -->
+
+

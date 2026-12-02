@@ -1,0 +1,51 @@
+<div class="modalouter">
+  <ng-form name="myForm">
+  <div class="modal-header">
+    <h4><span data-translate="765">Item Details</span> - {{$ctrl.item[$ctrl.fields[1].field]}}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row well well-sm">
+      <div ng-repeat="x in $ctrl.fields" class="col-xs-4" ng-if="x.field.indexOf('description') === -1 &&
+      $ctrl.item[x.field] && x.field !== 'ordqty'">
+        <label>{{x.name | translate}}</label>
+        <span>
+          {{$ctrl.formatValue($ctrl.item[x.field],x.cellFilter)}}
+        </span>
+      </div>
+    </div>
+    <br>
+    <div class="row form-group">
+      <div class="col-xs-6">
+        <label class="control-label" data-translate="837">
+          Doc Qty
+        </label>
+      </div>
+      <div class="col-xs-6">
+        <input type="number" name="qty" style="width:75px;float:right;clear:right" class="form-control" min="0" required ng-model="$ctrl.item.ordqty" onfocus="this.select()" ng-blur="$ctrl.doQtyUpdate()">
+      </div>
+    </div>
+    <div class="row form-group" ng-repeat="s in $ctrl.stores">
+      <div class="col-xs-6">
+        <label class="control-label">
+          {{s.store_name}}
+        </label>
+      </div>
+      <div class="col-xs-6 text-right">
+        <input type="number" class="form-control" style="width:75px;float:right;clear:right" min="0" required ng-model="s.qty" ng-focus="$ctrl.cacheValue(s)" ng-blur="$ctrl.doAssignAllocation(s)">
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <div class="row">
+      <div class="col-xs-8 col-xs-offset-2 text-center">
+        <button class="btn btn-default" ng-disabled="$ctrl.beginning()||!myForm.$valid;" ng-click="$ctrl.previousItem()"><span data-translate="840">Previous Item</span></button>
+        <button class="btn btn-default" ng-disabled="$ctrl.end()||!myForm.$valid;" ng-click="$ctrl.nextItem()"><span data-translate="839">Next Item</span></button>
+      </div>
+      <div class="col-xs-2 text-right">
+        <button class="btn btn-default" ng-disabled="!myForm.$valid" ng-click="$ctrl.close()"><span data-translate="583">Close</span></button>
+      </div>
+    </div>
+  </div>
+  </ng-form>
+</div>
+

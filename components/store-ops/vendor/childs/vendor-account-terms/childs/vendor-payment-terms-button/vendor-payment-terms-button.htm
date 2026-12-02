@@ -1,0 +1,19 @@
+<div>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <button type="button" class="btn btn-info full" ng-click="button.action()">
+        <span data-translate="4966" ng-if="!button.showBody">Open Payment Terms</span>
+        <span data-translate="4967" ng-if="button.showBody">Close Payment Terms</span>
+    </button>
+    <div class="row row-container" ng-if="vendor&&button.showBody">
+        <payment-terms on-payment-term-changes="button.onPaymentTermsChanges" manual-mode-terms="terms" manual-save-mode="manualSaveMode" parent="vendor.sid" ng-disabled="button.disable()" parent-name="'vendsid'" resource="'VendorsTerm'"></payment-terms>
+        <hr>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="modalouter">
+  <div class="modal-header">
+    <h4>File Download</h4>
+
+  </div>
+  <div class="modal-body text-center">
+    <div ng-repeat="path in $ctrl.paths">
+    <a href="{{path}}" target="_newPrism">{{path}}</a>
+      <br>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-default" ng-click="$ctrl.close()">Done</button>
+  </div>
+</div>

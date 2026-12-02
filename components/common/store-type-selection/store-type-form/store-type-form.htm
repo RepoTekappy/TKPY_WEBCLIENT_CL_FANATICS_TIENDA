@@ -1,0 +1,26 @@
+<ng-form name="$ctrl.myForm">
+<div class="modalouter">
+  <div class="modal-header">
+    <h3><span data-translate="1.8" ng-if="$ctrl.add">Add</span><span data-translate="774" ng-if="!$ctrl.add">Edit</span> <span data-translate="7692">Store Type</span></h3>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-xs-12">
+        <label class="control-label" data-translate="7692">Store Type</label>
+        <input type="text" ng-required="true" class="form-control" ng-model="$ctrl.ST.active.storetype">
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <div class="row">
+      <div class="col-xs-6 text-left">
+        <button class="btn btn-default" ng-if="!$ctrl.add" ng-click="$ctrl.delete()" data-translate="544">Delete</button>
+      </div>
+      <div class="col-xs-6 text-right">
+        <button class="btn btn-default" ng-disabled="!$ctrl.myForm.$valid||!$ctrl.myForm.$dirty" ng-click="$ctrl.save()" data-translate="547">Save</button>
+        <button class="btn btn-default" ng-click="$ctrl.close()" data-translate="1.2">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+</ng-form>

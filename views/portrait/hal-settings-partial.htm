@@ -1,0 +1,331 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="hal-tab-container" ng-controller="HALSettings">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="row">
+              <div class="col-xs-3">
+                <div class="modal-content">
+                  <div class="modal-body">
+                    <div class="row">
+                      <div class="col-xs-9">
+                        <select ng-change="getProxy()" ng-model="activeProxy" ng-options="s.sid as s.workstation_name + ' | ' + (s.active?'Active':'Inactive') for s in proxies" class="form-control hal_select">
+                          <option style="display:none" value="" data-translate="2215">Select HAL...</option>
+                        </select>
+                      </div>
+                      <div class="col-xs-3">
+                        <input type="checkbox" ng-change="changeFilterProxy()" ng-model="filterProxy.active">
+                        <label class="control-label" data-translate="7460">Show Active</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <ul ng-show="activeProxy!='0'" class="nav nav-tabs col-xs-9 hal-buttons">
+                <li ng-class="hal_settings_t"><a href="javascript:void(0);" ng-click="setHALTab('hal_settings_t','updateProxy')" data-translate="1200">HAL Settings</a></li>
+                <li ng-class="line_display_t"><a href="javascript:void(0);" ng-click="setHALTab('line_display_t','saveLineDisplay')" data-translate="3305">Shopper Display</a></li>
+                <li ng-class="cashdrawers_t"><a href="javascript:void(0);" ng-click="setHALTab('cashdrawers_t','saveCashDrawers')" data-translate="1202">Cash Drawers</a></li>
+                <li ng-class="genius_t"><a href="javascript:void(0);" ng-click="setHALTab('genius_t','saveCEDs')" data-translate="1203">Genius Device</a></li>
+                <li ng-class="printer_t"><a href="javascript:void(0);" ng-click="setHALTab('printer_t','savePrinters')" data-translate="1204">Printer</a></li>
+                <li ng-class="cust_t"><a href="javascript:void(0);" ng-click="setHALTab('cust_t')">Customizations {{cust_t}}</a></li>
+              </ul>
+            </div>
+            <ng-form name="halsettings" ng-show="activeProxy!='0'">
+                <div class="hal-tab" ng-show="HALTab=='hal_settings_t'">
+                    <div class="panel panel-default">
+                        <div class="panel-heading" data-translate="1929">
+                            General Settings
+                        </div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-xs-2">
+                                    <label class="control-label" data-translate="50.3">
+                                        Port:
+                                    </label>
+                                </div>
+                                <div class="col-xs-3">
+                                    <label class="control-label" data-translate="1205">
+                                        Log Level:
+                                    </label>
+                                </div>
+                                <div class="col-xs-7"> </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-2">
+                                    <input type="text" class="form-control" ng-model="proxy.local_port" ng-disabled="activeProxy=='0'">
+                                </div>
+                                <div class="col-xs-3">
+                                    <select class="form-control" ng-disabled="activeProxy=='0'" ng-model="proxy.config.proxylog.loglevel" ng-options="s.val as s.text | translate for s in loglevels">
+                                    </select>
+                                </div>
+                                <div class="col-xs-7">
+                                    <input type="checkbox" ng-disabled="activeProxy=='0'" ng-model="proxy.config.proxylog.livelogging" ng-checked="toBoolean(proxy.config.proxylog.livelogging)">
+                                    <label class="control-label" data-translate="1206">Live Logging</label>
+                                    <input style="margin-left:10px;" type="checkbox" ng-disabled="activeProxy=='0'" ng-model="proxy.config.proxylog.codesiteactive" ng-checked="toBoolean(proxy.config.proxylog.codesiteactive)">
+                                    <label class="control-label" data-translate="1207">CodeSite</label>
+                                    <input style="margin-left:10px;" type="checkbox" ng-disabled="activeProxy=='0'" ng-model="proxy.config.proxylog.debugstacktraceactive" ng-checked="toBoolean(proxy.config.proxylog.debugstacktraceactive)">
+                                    <label class="control-label" data-translate="1208">Stack Trace</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading" data-translate="1930">
+                            Email Settings
+                        </div>
+                        <div class="panel-body">
+                            <div class="row margintop">
+                                <div class="col-xs-6">
+                                    <label class="control-label" data-translate="1209">
+                                        Email Host Name:
+                                    </label>
+                                </div>
+                                <div class="col-xs-6">
+                                    <label class="control-label" data-translate="1210">
+                                        SMTP Port:
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-6">
+                                    <input class="form-control" ng-model="proxy.config.proxyemail.hostname" type="text">
+                                </div>
+                                <div class="col-xs-6">
+                                    <input class="form-control" ng-model="proxy.config.proxyemail.smtpport" type="text">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-6">
+                                    <label class="control-label" data-translate="1211">
+                                        User Name:
+                                    </label>
+                                </div>
+                                <div class="col-xs-6">
+                                    <label class="control-label" data-translate="1212">
+                                        Password:
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-6">
+                                    <input class="form-control" ng-model="proxy.config.proxyemail.username" type="text">
+                                </div>
+                                <div class="col-xs-6">
+                                    <input class="form-control" ng-model="proxy.config.proxyemail.password" type="password">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <label class="control-label" data-translate="1213">
+                                        Sender:
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-6">
+                                    <input class="form-control" ng-model="proxy.config.proxyemail.sender" type="text">
+                                </div>
+                                <div class="col-xs-6">
+                                    <input type="checkbox" ng-disabled="activeProxy=='0'" ng-model="proxy.config.proxyemail.usessl" ng-checked="toBoolean(proxy.config.proxyemail.usessl)">
+                                    <label class="control-label" data-translate="1214">Secure Socket Layer</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 pull-right margintop modal-footer">
+                        <button class="btn btn-default" value="Save" ng-disabled="!halsettings.$dirty" ng-click="updateProxy()" type="button"><span data-translate="547">Save</span></button>
+                        <button class="btn btn-default" ng-click="$close()" type="button"><span data-translate="0.1">Exit</span></button>
+                    </div>
+                </div>
+                <div class="hal-tab" ng-show="lineDisplays.length==undefined&&HALTab=='line_display_t'">
+                    <div class="row">
+                        <div class="col-xs-12 pull-right modal-footer">
+                            <button type="button" class="btn btn-default" ng-click="$close()"><span data-translate="0.1">Exit</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hal-tab" ng-show="lineDisplays.length>0&&HALTab=='line_display_t'">
+                    <div class="row">
+                        <div>
+                            <table class="table table-responsive table-bordered table-striped">
+                                <thead>
+                                <tr>
+                                    <th data-translate="544">Delete</th>
+                                    <th data-translate="1215">LDN:</th>
+                                    <th data-translate="1216">Claim Time Out</th>
+                                    <th data-translate="1217">CharSet</th>
+                                    <th data-translate="586">Active</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="s in lineDisplays">
+                                    <td class="center">
+                                        <button ng-show="$index!=0" class="btn btn-icon" ng-click="deleteHardware(s);lineDisplays.splice($index,1);" title="{{ '1227' | translate }} " type="button">
+                                            <span class="glyphicon glyphicon-remove"></span>
+                                        </button>
+                                    </td>
+                                    <td>{{s.config.opos.ldn}}</td>
+                                    <td class="center"><input ng-show="$index!=0" class="form-control" ng-disabled="activeLineDisplay.ld1!=s.sid" type="number" ng-model="s.config.opos.claimtimeout"></td>
+                                    <td class="center"><input ng-show="$index!=0" class="form-control" ng-disabled="activeLineDisplay.ld1!=s.sid" type="text" ng-model="s.config.opos.charset"></td>
+                                    <td class="center"><input type="radio" ng-model="activeLineDisplay.ld1" ng-value="s.sid" name="ld1"></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <div class="col-xs-12 pull-right modal-footer">
+                                <span ng-show="lineDisplayValid()" class="red" data-translate="1218">The line display is disabled for this workstation.</span>
+                                <button class="btn btn-default" ng-disabled="!halsettings.$dirty" ng-click="saveLineDisplay()" type="button"><span data-translate="547">Save</span></button>
+                                <button class="btn btn-default" ng-click="$close()" type="button"><span data-translate="1.2">Exit</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hal-tab" ng-show="HALTab=='genius_t'">
+                    <div class="row">
+                        <a href="javascript:void(0)" ng-click="addCED()"><span data-translate="1219">+ Add Genius Device</span></a>
+                        <table class="table table-responsive table-bordered table-striped col-xs-12" ng-show="CEDs.length>0||mode==='add'">
+                            <thead>
+                                <tr>
+                                    <th data-translate="544" style="width:50px;">Delete</th>
+                                    <th data-translate="1215">LDN</th>
+                                    <th data-translate="1220">IP Address</th>
+                                    <th data-translate="1221">Port</th>
+                                    <th style="width:110px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody ng-show="mode==='add'">
+                                <tr>
+                                    <td class="center">
+                                    </td>
+                                    <td class="center">
+                                        <input class="form-control" type="text" ng-model="blankCED.hardware_id">
+                                    </td>
+                                    <td class="center">
+                                        <input class="form-control" type="text" ng-model="blankCED.config.ip.ipaddr">
+                                    </td>
+                                    <td class="center">
+                                        <input class="form-control" type="number" ng-model="blankCED.config.ip.port">
+                                    </td>
+                                    <td class="text-right">
+                                        <button class="btn btn-icon" ng-click="insertCED()" type="button">
+                                            <span class="glyphicon glyphicon-ok"></span>
+                                        </button>
+                                        <button class="btn btn-icon" ng-click="cancelCED()" title="{{ '1.2' | translate }} " type="button">
+                                            <span class="glyphicon glyphicon-ban-circle"></span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr ng-repeat="s in CEDs">
+                                    <td class="center">
+                                        <button class="btn btn-icon" ng-click="s.remove({'proxy_sid':activeProxy});CEDs.splice($index,1)" title="{{ '1225' | translate }} " type="button">
+                                            <span class="glyphicon glyphicon-remove"></span>
+                                        </button>
+                                    </td>
+                                    <td class="center">
+                                        <input ng-show="activeCED==s" class="form-control" type="text" ng-model="s.hardware_id">
+                                        <span ng-show="(activeCED!=s||activeCED=='')&&s.sid!=undefined">{{s.hardware_id}}</span>
+                                    </td>
+                                    <td class="center">
+                                        <input ng-show="activeCED==s" class="form-control" type="text" ng-model="s.config.ip.ipaddr">
+                                        <span ng-show="(activeCED!=s)">{{s.config.ip.ipaddr}}</span>
+                                    </td>
+                                    <td class="center">
+                                        <input ng-show="activeCED==s" class="form-control" type="number" ng-model="s.config.ip.port">
+                                        <span ng-show="(activeCED!=s)">{{s.config.ip.port}}</span>
+                                    </td>
+                                    <td>
+                                        <button ng-show="activeCED!=''" class="btn btn-icon" ng-click="saveCEDs(s)" type="button">
+                                            <span class="glyphicon glyphicon-ok"></span>
+                                        </button>
+                                        <button ng-show="activeCED==''" class="btn btn-icon" ng-click="editCED(s)" type="button">
+                                            <span class="glyphicon glyphicon-pencil"></span>
+                                        </button>
+                                        <button ng-show="activeCED!=''" class="btn btn-icon" ng-click="cancelCEDEdit()" title="{{ '1.2' | translate }} " type="button">
+                                            <span class="glyphicon glyphicon-ban-circle"></span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="col-xs-12 pull-right margintop modal-footer">
+                            <button type="button" class="btn btn-default" ng-click="$close()"><span data-translate="0.1">Exit</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hal-tab" ng-show="cashDrawers.length==undefined&&HALTab=='cashdrawers_t'">
+                    <div class="row">
+                        <div class="col-xs-12 pull-right margintop modal-footer">
+                            <button type="button" class="btn btn-default" ng-click="$close()"><span data-translate="0.1">Exit</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hal-tab" ng-show="cashDrawers.length>0&&HALTab=='cashdrawers_t'">
+                    <div class="row">
+                        <table class="table table-responsive table-bordered table-striped col-xs-12">
+                            <thead>
+                            <tr>
+                                <th data-translate="544">Delete</th>
+                                <th data-translate="1215">LDN:</th>
+                                <th data-translate="1216">Claim Time Out</th>
+                                <th data-translate="1222">Drawer 1</th>
+                                <th data-translate="1223">Drawer 2</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="s in cashDrawers">
+                                <td class="center">
+                                    <button ng-show="$index!=0" class="btn btn-icon" ng-click="deleteHardware(s);cashDrawers.splice($index,1);" title="{{ '1226' | translate }} " type="button">
+                                        <span class="glyphicon glyphicon-remove"></span>
+                                    </button>
+                                </td>
+                                <td>{{s.config.opos.ldn}}</td>
+                                <td class="center"><input ng-show="$index!=0" class="form-control" ng-disabled="activeDrawers.drawer1!=s.sid&&activeDrawers.drawer2!=s.sid" type="number" ng-model="s.config.opos.claimtimeout"></td>
+                                <td class="center"><input type="radio" ng-model="activeDrawers.drawer1" ng-value="s.sid" name="cd1"></td>
+                                <td class="center"><input type="radio" ng-model="activeDrawers.drawer2" ng-value="s.sid" name="cd2"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <div class="col-xs-12 pull-right margintop modal-footer">
+                            <span ng-show="!drawersValid()||drawer_flg===1" class="red" data-translate="{{drawer_msg}}">{{drawer_msg}}</span>
+                            <button class="btn btn-default" value="Save" ng-disabled="!halsettings.$dirty||!drawersValid()" ng-click="saveCashDrawers()" type="button"><span data-translate="547">Save</span></button>
+                            <button class="btn btn-default closeModal" ng-click="$close()" type="button"><span data-translate="0.1">Exit</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hal-tab" ng-show="printers.length>0&&HALTab=='printer_t'">
+                    <div class="row">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                              <span data-translate="1931">Print Settings</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="col-xs-4">
+                                    <label class="control-label" data-translate="1224">Default Printer:</label>
+                                    <select class="form-control" ng-change="setPrinters()" ng-model="activePrinter" ng-options="s.sid as s.hardware_id for s in printers">
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 pull-right margintop modal-footer">
+                        <button class="btn btn-default" value="Save" ng-disabled="!halsettings.$dirty" ng-click="savePrinters()" type="button"><span data-translate="547">Save</span></button>
+                        <button class="btn btn-default closeModal" ng-click="$close()" type="button"><span data-translate="0.1">Exit</span></button>
+                    </div>
+                </div>
+                <div class="hal-tab" ng-if="HALTab=='cust_t'">
+                    <div ng-include="" src="'views/hal-customizations-partial.htm'"></div>
+                </div>
+            </ng-form>
+        </div>
+        <div class="text-right modal-footer" ng-show="activeProxy=='0'||HALTab=='cust_t'">
+            <button type="button" class="btn btn-default closeModal" ng-click="$close()"><span data-translate="0.1">Exit</span></button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+<div class="panel">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="panel-heading">
+    <h4><span data-translate="1.8">Add</span> <span data-translate="3925">Item</span> <span data-translate="1500">Vendor</span></h4>
+  </div>
+  <div class="panel-body">
+
+    <div class="row">
+      <div class="cols-xs-12 padding-15">
+        <label class="control-label ng-scope" data-translate="1500">Vendor</label>
+        <rp-select-alt-vendor required ng-model="vendRef" ng-disabled="item.disableOnReadOnlyMode()" ng-change="updateVendRef(vendRef)" ng-required="true"></rp-select-alt-vendor>
+      </div>
+    </div>
+    <div ng-show="vendRef.sid">
+      <div class="row">
+        <div class="cols-xs-12 padding-15">
+          <label class="control-label ng-scope" data-translate="841">Alu</label>
+          <input type="text" class="form-control" ng-model="newAltVendor.alu" maxlength="11">
+        </div>
+      </div>
+      <div class="row">
+        <div class="cols-xs-12 padding-15">
+          <label class="control-label ng-scope" data-translate="677">Upc</label>
+          <input pattern="[0-9]*" maxlength="18" format-upc ng-blur="onUpcBlur($event)" type="text" class="form-control" ng-model="newAltVendor.upc" id="imi-upc">
+        </div>
+      </div>
+      <div class="row">
+        <div class="cols-xs-12 padding-15">
+          <label class="control-label ng-scope" data-translate="2494">Cost</label>
+          <input type="tel" numberonly="" data-currency-formatter="price" class="form-control" ng-model="newAltVendor.lastrcvdcost" ng-required="true">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-footer text-right" ng-class="{'top-margin15':!vendRef.sid}">
+    <button type="button" data-translate="547" ng-disabled="!vendRef.sid || !newAltVendor.lastrcvdcost || newAltVendor.lastrcvdcost===''" ng-click="addVendor()" class="btn btn-primary">Save</button>
+    <button type="button" data-translate="1.2" ng-click="cancelAdd()" class="btn btn-primary">Cancel</button>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="modalouter">
+  <div class="modal-header">
+    <div class="row">
+      <div class="col-sm-12">
+        <h4 data-translate="4800">Warning!</h4>
+      </div>
+    </div>
+  </div>
+  <div class="modal-body text-center">
+      <span data-translate="7552">
+        Register over/short is outside the allowed variance.
+      </span>
+  </div>
+  <div class="modal-footer">
+    <div class="row text-right">
+      <button class="btn btn-default" event-name="confirmDrawerReconcile" ng-disabled="$ctrl.remaining<=0" ng-click="$ctrl.close(true)"><span data-translate="1850">Recount</span> (<i>{{$ctrl.remaining}}</i> <i data-translate="7554">remaining</i>)</button>
+      <button class="btn btn-default" event-name="cancelDrawerReconcile" ng-click="$ctrl.close(false)" data-translate="3724">Continue</button>
+    </div>
+  </div>
+</div>

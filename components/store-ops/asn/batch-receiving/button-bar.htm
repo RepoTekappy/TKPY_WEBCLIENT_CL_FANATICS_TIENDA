@@ -1,0 +1,14 @@
+<div class="btn-group btn-group-lg btn-group-justified" id="rpButtons">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div ng-if="actionButtons.length > 0" ng-repeat="button in actionButtons" class="btn-group">
+        <span ng-if="button.template" ng-include="button.template"></span>
+    </div>
+</div>

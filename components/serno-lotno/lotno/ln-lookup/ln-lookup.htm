@@ -1,0 +1,101 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <div class="row">
+      <div class="col-xs-7">
+        <h4 data-translate="5600">Lot Number Lookup</h4>
+      </div>
+      <div class="col-xs-5" ng-if="isSublocationEnabled">
+        <label class="col-xs-3" data-translate="7481">Sublocation</label>
+        <div class="col-xs-9">
+          <sublocation-combobox sublocation-id="sublocid" on-change="onSublocationChange(value)" ng-disabled="isSublocationSelectionDisabled"></sublocation-combobox>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-body no-padding" style="margin-left:7px">
+    <div class="row form-group">
+      <div class="col-xs-4" ng-show="showFilters">
+        <div class="panel panel-default search-panel">
+          <div class="panel-heading">
+            <div class="row">
+              <div class="col-xs-6">
+                <h4 class="search-filter-title" data-translate="826">Filters</h4>
+              </div>
+              <div class="col-xs-6 text-right">
+                <button class="btn btn-default search-filter-toggle" ng-click="toggleShowFilters()">
+                  <span class="glyphicon glyphicon-chevron-left"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-body" style="overflow:hidden !important; height:47vh">
+            <advanced-search-filter params="filterSettings"></advanced-search-filter>
+          </div>
+          <!-- advanced-search-filters has buttons that use absolute position, so they sit in this footer -->
+          <div class="panel-footer"><div style="height:42px"></div></div>
+        </div>
+      </div>
+      <div ng-class="{'col-xs-8':showFilters,'col-xs-12':!showFilters}" ui-i18n="{{lang}}">
+        <div class="panel panel-default search-panel">
+          <div class="panel-heading">
+            <div class="row">
+              <div class="col-xs-8">
+                <button class="btn btn-default search-filter-toggle" ng-if="!showFilters" ng-click="toggleShowFilters()">
+                  Filter <span class="glyphicon glyphicon-chevron-right"></span>
+                </button>
+                <h4 class="search-result-title-on" style="display: inline-block !important; max-width:30%" data-translate="6335">Results</h4>
+              </div>
+              <div class="col-xs-4 text-right" ng-if="lnGridOptions.data">
+                <div ng-if="lnGridOptions.data.length>0" class="badge-info badge record-count">{{gridApi.selection.getSelectedRows().length}} <span data-translate="3332">Selected</span> <span data-translate="4746">of</span> {{totalRecords}} <span data-translate="2789">Total Records</span></div>
+              </div>
+              <div class="col-xs-4 text-right" ng-if="lnGridOptions.data.length===0">
+                <div class="badge-info badge record-count"><span data-translate="2894">No records found.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-body advanced-search-panel" style="height:53.4vh">
+            <div id="grid1" style="height:52vh !important" class="grid" ui-grid="lnGridOptions" ui-grid-resize-columns ui-grid-cellnav ui-grid-edit ui-grid-selection ui-grid-pinning>
+              <prism-ajax-loader ng-if="state.gridLoadMsg.showLoader" loader-title="state.gridLoadMsg.title" loader-message="state.gridLoadMsg.message"></prism-ajax-loader>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-offset-4 col-xs-8 text-center">
+        <paging-control ng-if="showPaging()" grid-reference="gridApi" total-records="totalRecords" results-per-page="pageSize" call-back="getData"></paging-control>
+      </div>
+    </div>
+  </div>
+  <div class="panel-footer text-right">
+    <button event-name="invnLnNewSerNo" type="button" id="invnLnNewSerNo" name="invnLnNewSerNo" class="btn btn-default" data-permission="inventoryitemalloweditserialandlotnumber" data-permission-disabled="!allowEdit" ng-click="newLotNo()">
+      <span data-translate="581">New</span>
+    </button>
+    <button event-name="invnLnEditSerNo" type="button" id="invnLnEditSerNo" name="invnLnEditSerNo" class="btn btn-default" data-permission="inventoryitemalloweditserialandlotnumber" data-permission-disabled="!allowEdit||gridApi.selection.getSelectedRows().length===0" ng-click="editLotNo()">
+      <span data-translate="774">Edit</span>
+    </button>
+    <!-- <button event-name="lnLookupSelectItem"i
+               type="button"
+               id="lnLookupSelectItem"
+               name="lnLookupSelectItem"
+               class="btn btn-info"
+               ng-disabled="allowEdit||gridApi.selection.getSelectedRows().length===0"
+               ng-click="selectLnItem()">
+               <span data-translate="1416">Select Item</span>
+       </button>-->
+    <button class="btn btn-default" type="button" id="invnLnSaveBtn" ng-click="saveLnLookup()">
+      <span data-translate="547">Save</span>
+    </button>
+    <button class="btn btn-default" type="button" id="invnLnCloseBtn" ng-click="closeLnLookup()">
+      <span data-translate="583">Close</span>
+    </button>
+  </div>
+</div>

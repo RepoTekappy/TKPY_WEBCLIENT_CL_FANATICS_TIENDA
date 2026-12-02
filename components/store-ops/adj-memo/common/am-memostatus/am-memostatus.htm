@@ -1,0 +1,18 @@
+<div class="row top-margin">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="col-xs-{{labelWidth}} text-left">
+        <label class="control-label" data-translate="4718">Memo Status</label>
+    </div>
+    <div class="col-xs-{{fieldWidth}}">
+        <span ng-if="adjMemo.dispStatus">{{adjMemo.dispStatus}}</span>
+        <span ng-if="!adjMemo.dispStatus">{{adjMemo.memo.status | memoStatus}}</span>
+    </div>
+</div>

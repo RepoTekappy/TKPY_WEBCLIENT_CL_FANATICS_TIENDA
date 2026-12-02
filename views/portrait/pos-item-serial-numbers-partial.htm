@@ -1,0 +1,58 @@
+<ng-form action="noAction" name="SerialNumbersForm" id="SerialNumbersForm" class="form-horizontal" novalidate="novalidate">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 data-translate="3380">Serial Number Required</h4>
+    </div>
+    <div class="modal-body">
+      <div id="snitemlist" class="container-fluid modal-maxHeight autoOverflow">
+        <div class="row list-group-item" ng-repeat="thisItem in promptSerItems track by $index">
+          <div class="row top-margin10">
+            <div class="control-group">
+              <div class="col-xs-12 valign-middle portrait-font-small">
+                <strong data-translate="3111">Desc 1</strong> {{ thisItem.item_description1 }}
+              </div>
+            </div>
+          </div>
+          <div class="row top-margin">
+            <div class="control-group">
+              <div class="col-xs-8 valign-middle portrait-font-small">
+                <strong data-translate="677">UPC</strong> {{ thisItem.scan_upc|padUPC }}
+              </div>
+              <div class="col-xs-4 valign-middle portrait-font-small" ng-if="thisItem.item_type">
+                <strong data-translate="542">Type:</strong> {{ thisItem.item_type|itemTypeName : thisItem.order_type | translate }}
+              </div>
+            </div>
+          </div>
+          <div class="row top-margin">
+            <div class="form-group has-feedback" ng-class="((thisItem.serial_type === 2)&&(!thisItem.serial_number)) ? 'has-error' : (!thisItem.serial_number) ? 'has-warning' : 'has-success'">
+              <ng-form name="serNoForm">
+                <div class="col-xs-12" ng-class="{ 'has-error' : serNoForm.itemSerialNumber.$invalid }">
+                  <input type="text" tabindex="{{1000 + $index}}" maxlength="50" id="itemSerialNumber{{$index}}" name="itemSerialNumber" class="form-control uppercase" ng-model="thisItem.serial_number" enter-blur ng-blur="validateSerNo(thisItem,serNoForm)" ng-change="serNoChange(thisItem,serNoForm)" unique>
+                  <i class="glyphicon glyphicon-search form-control-feedback" id="serNoLookupIcon" ng-click="serNoLookup(thisItem)"></i>
+                </div>
+                <div class="error" ng-if="serNoForm.itemSerialNumber.$error.unique">
+                  <span class="text-danger" data-translate="3381">Duplicate</span>
+                </div>
+              </ng-form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="pull-right">
+        <button type="button" event-name="submitSerNoForm" id="submitButton" ng-click="serNoClose($event)" class="btn btn-info btn-default" ng-disabled="(!okToClose) || SerialNumbersForm.$dirty && SerialNumbersForm.$invalid"><span data-translate="2226">Ok</span></button>
+      </div>
+    </div>
+  </div>
+</ng-form>
+

@@ -1,0 +1,14 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="$ctrl.minMaxConfig.form">
+  <div ng-if="$ctrl.resourceLock.runMinMaxValue" class="text-center well well-sm" style="background-color:#f5cb42">
+    <span data-translate="7682">Calculate Min/Max</span> <img src="images/three-dots-loader.svg"><span data-translate="3055">Running</span>
+  </div>
+  <split-panel-ui config="$ctrl.config" ng-if="$ctrl.config&&$ctrl.ready"></split-panel-ui>
+</ng-form>

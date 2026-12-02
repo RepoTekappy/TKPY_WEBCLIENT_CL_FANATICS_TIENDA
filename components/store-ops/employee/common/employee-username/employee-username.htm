@@ -1,0 +1,11 @@
+<label class="control-label" data-translate="1011">Username</label>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<input type="text" autocomplete="off" class="form-control" ng-maxlength="30" maxlength="30" ng-change="$ctrl.service.active.username=$ctrl.service.active.username.toUpperCase()" ng-class="{'ng-invalid':$ctrl.valid===false}" ng-blur="$ctrl.validateUserName()" ng-disabled="$ctrl.sp.mode==='edit'" ng-required="true" ng-model="$ctrl.service.active.username">

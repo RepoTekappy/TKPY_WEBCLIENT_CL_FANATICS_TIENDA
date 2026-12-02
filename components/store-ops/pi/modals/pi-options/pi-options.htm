@@ -1,0 +1,17 @@
+<!--
+    ==============================================================================================================
+
+    Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+    This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+    ==============================================================================================================
+    -->
+<div>
+  <div class="row top-margin" ng-repeat="piOptionBtn in externalScope.piOptionsButtons">
+    <div class="col-xs-12">
+      <button type="button" class="btn btn-info btn-block" ng-disabled="piOptionBtn.disabled()" event-name="{{piOptionBtn.event}}" permission="{{piOptionBtn.permissions()}}" ng-click="piOptionBtn.click()">
+        {{piOptionBtn.transid | translate}}
+      </button>
+    </div>
+  </div>
+</div>

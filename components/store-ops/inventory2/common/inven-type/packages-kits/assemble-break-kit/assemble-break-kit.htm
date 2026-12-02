@@ -1,0 +1,58 @@
+<ng-form name="$ctrl.form">
+<div class="modal-content">
+  <div class="modal-header">
+    <h4 data-translate="7784" ng-if="$ctrl.action===1">Break Kit</h4>
+    <h4 data-translate="7785" ng-if="$ctrl.action===0">Assemble Kit</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row form-group">
+      <div class="col-xs-6">
+        <label class="control-label" data-translate="683">Store</label>
+        <select-store-sbs on-change="$ctrl.changeStore()" store-model="$ctrl.store" subsidiary-sid="$ctrl.sbs"></select-store-sbs>
+      </div>
+      <div class="col-xs-6" ng-if="$ctrl.isLoc">
+        <label class="control-label" data-translate="7481">Sublocation</label>
+        <select class="form-control" ng-model="$ctrl.subloc" ng-change="$ctrl.getQty()" ng-options="subloc.sublocid as subloc.sublocdesc for subloc in $ctrl.subLocList">
+        </select>
+      </div>
+    </div>
+    <div class="row form-group">
+      <div class="col-xs-4 col-xs-offset-4" style="border:solid 1px;border-radius:5px;">
+        <div class="row">
+          <div class="col-xs-12 text-center">
+            <span data-translate="7786" ng-if="$ctrl.action===1">Assembled</span>
+            <span data-translate="3667" ng-if="$ctrl.action===0">Available</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xs-12 text-center">
+            <h3 ng-class="{'red':($ctrl.kitCount<1 && !$ctrl.allowNegative)}">{{$ctrl.kitCount}}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row form-group">
+      <div class="col-xs-6">
+        <label class="control-label" data-translate="7307">Adjustment Reason</label>
+        <rp-select-reason ng-required="$ctrl.reqReason && ($ctrl.kitCount > 0 || $ctrl.allowNegative)" ng-disabled="$ctrl.kitCount<1 && !$ctrl.allowNegative" ng-model="$ctrl.reasonsid"></rp-select-reason>
+      </div>
+      <div class="col-xs-6">
+        <label class="control-label" data-translate="772">Quantity</label>
+        <input type="text" ng-if="!$ctrl.allowNegative" ng-disabled="$ctrl.kitCount<1 && !$ctrl.allowNegative" numberonly="true" decimals="0" ng-required="$ctrl.kitCount > 0" ng-model="$ctrl.qty" min="{{$ctrl.kitCount > 0 ? 1 : 0}}" max="{{$ctrl.kitCount}}" class="form-control">
+        <input type="text" ng-if="$ctrl.allowNegative" numberonly="true" decimals="0" ng-required="true" ng-model="$ctrl.qty" min="1" max="9999999" class="form-control">
+      </div>
+    </div>
+    <div class="row form-group">
+      <div class="col-xs-12">
+        <label class="control-label" data-translate="7832">Adjustment Comment</label>
+        <textarea class="form-control" ng-disabled="$ctrl.kitCount < 0 && !$ctrl.allowNegative" ng-required="$ctrl.reqComment && (($ctrl.kitCount > 0 && !$ctrl.allowNegative) || $ctrl.allowNegative)" ng-model="$ctrl.comment"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer text-right">
+    <button class="btn btn-success" data-translate="7787" ng-disabled="!$ctrl.form.$valid || ($ctrl.kitCount < 1 && !$ctrl.allowNegative)" ng-if="$ctrl.action===1" ng-click="$ctrl.assBreak()">Break Kits</button>
+    <button class="btn btn-success" data-translate="7788" ng-disabled="!$ctrl.form.$valid || ($ctrl.kitCount < 1 && !$ctrl.allowNegative)" ng-if="$ctrl.action===0" ng-click="$ctrl.assBreak()">Assemble Kits</button>
+    <button class="btn btn-default" data-translate="583" ng-click="$ctrl.close()">Close</button>
+  </div>
+</div>
+</ng-form>

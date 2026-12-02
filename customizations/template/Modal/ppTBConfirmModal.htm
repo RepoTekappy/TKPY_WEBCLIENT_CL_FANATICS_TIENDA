@@ -1,0 +1,74 @@
+<form name="pPTBConfirmModal" id="pPTBConfirmModal" autocomplete="off" class="form-horizontal">
+  <div class="modal-content" style="width: inherit;">
+    <div class="modal-header" style="width: inherit;">
+      <div class="row">
+        <div class="col-xs-12">
+          <h4>{{modalOptions.headerText}}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body" style="width: fit-content; display: flex; margin: 0 auto;">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="panel-body">
+            <div class="row top-margin" style="display: flex; margin: 0 auto;">              
+              <select required="required" class="form-control" id="pptipoProcesamientoAn" name="pptipoProcesamientoAn" ng-model="pptipoProcesamientoAn" onchange="pagoOnChangeAn(this)">
+                <option value = "IntegradoAn">Integrado</option>
+                <option value = "ManualAn" selected >Manual</option>
+             </select>
+            </div>
+          </div>
+        </div>
+        <div class="row" id="data_AnIntegrado" style="display: none">
+          <div class="col-xs-16">
+            <div class="panel panel-info">
+              <div class="panel-heading">
+                <span>Número de operación</span>
+              </div>
+              <div class="panel-body">
+                <div class="row top-margin" style="display: flex; margin: 0 auto;">
+                  <div class="col-xs-8" style="display: flex;margin: 0px auto;justify-content: center;">
+                    <input type="text" autocomplete="new-password" id="ppNumeroOperacion"
+                      ng-model="ppNumeroOperacion" class="form-control"
+                      style="margin: 0 auto; display: flex; justify-content: center;" ng-required={{modalOptions.numOperReq}}
+                      />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="width: inherit;">     
+      <div class="row">
+        <button id="okButton" type="button" class="btn btn-lg btn-default" data-translate="547"
+          data-ng-click="modalOptions.ok(pptipoProcesamientoAn, ppNumeroOperacion);">
+          {{modalOptions.actionButtonText}}
+        </button>
+
+        <button id="cancelButton" type="button" class="btn btn-lg btn-default" data-translate="1.2"
+          data-ng-click="modalOptions.close()">
+          {{modalOptions.closeButtonText}}
+        </button>
+      </div>
+    </div>
+  </div>
+</form>
+
+<script type="text/javascript">
+  function pagoOnChangeAn(sel) {
+      var op = sel.value;      
+      switch (op) {
+          case "IntegradoAn":
+              $("#data_AnIntegrado").show();
+              break;
+          case "ManualAn":
+              $("#data_AnIntegrado").hide();
+              break;
+      }
+
+
+  }
+</script>
+

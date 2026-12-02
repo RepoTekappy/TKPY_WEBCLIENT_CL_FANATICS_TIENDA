@@ -1,0 +1,15 @@
+<span>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<button class="btn btn-lg btn-default" ng-disabled="sharedData.disableUpdate||!disbursement.form.$valid||(disbursements.active.event_type!==4&&(!disbursements.active.currency_total || disbursements.active.currency_total===0))" ng-click="printDisbursement();" type="button">
+  <span data-translate="653" ng-if="disbursements.isEdit">Print\Update</span>
+  <span data-translate="522" ng-if="!disbursements.isEdit">Print</span>
+</button>
+</span>

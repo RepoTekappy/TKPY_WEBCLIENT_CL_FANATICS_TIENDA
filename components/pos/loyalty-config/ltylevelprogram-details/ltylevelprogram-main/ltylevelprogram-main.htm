@@ -1,0 +1,100 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<form>
+  <fieldset style="padding: 20px;">
+    <div class="row form-group">
+      <div class="col-xs-12 text-left">
+
+        <div class="row form-group">
+          <div class="col-xs-9 text-left">
+            <label class="control-label" data-translate="5190">Loyalty Program Name</label>
+            <input id="program_name" name="program_name" ng-required="true" ng-maxlength="30" ng-disabled="service.saving" type="text" class="form-control" ng-model="service.active.ltypgmname">
+          </div>
+        </div>
+
+        <div class="row form-group">
+          <div class="col-xs-8 text-left">
+            <label class="control-label" data-translate="1084">Loyalty Level</label>
+          </div>
+          <div class="col-xs-9 text-left">
+            <div class="row">
+              <div class="col-xs-8">
+                <select-ltylevel ng-disabled="service.saving" ng-model="service.active.ltylvlsid" ng-required="true">
+                </select-ltylevel>
+              </div>
+              <div class="col-xs-4">
+                <button event-name="openCreateLtylevel" type="button" ng-disabled="service.saving" class="btn btn-info btn-block" ng-click="createNewLtyLevel()">
+                  <span data-translate="1516">Create New</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row form-group">
+          <div class="col-xs-9 text-left">
+            <label class="control-label" data-translate="958">Start Date</label>
+            <p class="input-group {{fieldClass}}" ng-click="openCalendar($event, 'startDate')">
+              <span class="input-group-btn">
+                <button type="button" class="btn btn-default" ng-disabled="service.saving"><i class="glyphicon glyphicon-calendar"></i></button>
+              </span>
+              <input type="button" class="form-control" ng-disabled="service.saving" datetime-picker="mediumDate" datepicker-options="startDate.datepickerOptions" ng-model="startDate.date" value="{{(startDate.date)?(startDate.date | date:'mediumDate'):(startDate.placeholder)}}" is-open="startDate.open" button-bar="startDate.buttonBar" enable-time="false" close-on-date-selection="true" when-closed="startDate.closed()">
+            </p>
+          </div>
+        </div>
+
+        <div class="row form-group">
+          <div class="col-xs-9 text-left">
+            <label class="control-label" data-translate="611">End Date</label>
+            <p class="input-group {{fieldClass}}" ng-click="openCalendar($event, 'endDate')">
+              <span class="input-group-btn">
+                <button type="button" class="btn btn-default" ng-disabled="service.saving"><i class="glyphicon glyphicon-calendar"></i></button>
+              </span>
+              <input type="button" class="form-control" ng-disabled="service.saving" datetime-picker="mediumDate" datepicker-options="endDate.datepickerOptions" ng-model="endDate.date" value="{{(endDate.date)?(endDate.date | date:'mediumDate'):(endDate.placeholder)}}" is-open="endDate.open" button-bar="endDate.buttonBar" enable-time="false" close-on-date-selection="true" when-closed="endDate.closed()">
+            </p>
+          </div>
+        </div>
+
+        <div class="row form-group">
+          <div class="col-xs-6 text-left">
+            <label class="control-label" data-translate="5191">Earn Type</label>
+            <select class="form-control" ng-disabled="service.saving || disable_earntype" ng-required="required_earntype" ng-model="service.active.earntype" ng-change="changeValue()" ng-options="lst.value as lst.name for lst in service.ltyEarnTypesList">
+              <option value="" data-translate="1358">Select</option>
+            </select>
+          </div>
+          <div class="col-xs-6 text-left">
+            <label class="control-label" data-translate="4635">Earn Multiplier</label>
+            <input id="earn_multiplier" name="earn_multiplier" class="form-control" type="text" numberonly="" ng-disabled="service.saving || disable_earnmultiplier" ng-required="required_earnmultipler" ng-model="service.active.earnmultiplier">
+          </div>
+        </div>
+
+        <div class="row form-group">
+          <div class="col-xs-6 text-left">
+            <label class="control-label" data-translate="5192">Redeem Type</label>
+            <select class="form-control" ng-disabled="service.saving || disable_redeemtype" ng-required="true" ng-model="service.active.redeemtype" ng-change="changeValue()" ng-options="lst.value as lst.name for lst in service.ltyRedeemTypesList">
+              <option value="" data-translate="1358">Select</option>
+            </select>
+          </div>
+          <div class="col-xs-6 text-left">
+            <label class="control-label" data-translate="4638">Redeem Multiplier</label>
+            <input id="redeem_multiplier" name="earn_multiplier" class="form-control" type="text" numberonly="" ng-disabled="service.saving || disable_redeemmultiplier" ng-required="required_redeemmultipler" ng-model="service.active.redeemmultiplier">
+          </div>
+        </div>
+
+        <div class="row form-group">
+          <div class="col-xs-6 text-left">
+            <label class="control-label" data-translate="4640">Percent Reward</label>
+            <input id="discperc" name="discperc" class="form-control" type="text" numberonly="" ng-disabled="service.saving || disable_discperc" ng-required="required_discperc" ng-model="service.active.discperc">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </fieldset>
+</form>

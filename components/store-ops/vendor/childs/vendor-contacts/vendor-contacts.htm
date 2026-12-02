@@ -1,0 +1,50 @@
+<div class="vendor-contact-information">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="col-xs-12 no-padding">
+        <div class="row row-container mobile-screen-title md">
+            <div class="col-xs-4">
+                <div class="text-with-elipsis">
+                    <span data-translate="4985">More Contacts</span>
+                </div>
+            </div>
+            <div class="col-xs-8 align-right">
+                <div class="btn-group" role="group">
+                    <vendor-new-contact-button disable="state.disableNewButton" on-contact-created="state.addToContactList"></vendor-new-contact-button>
+                    <vendor-remove-contact-button disable="state.disableRemoveButton" on-contact-removed="state.removeSelectedContact"></vendor-remove-contact-button>
+                    <vendor-make-primary-contact-button disable="state.disableSetPrimaryButton" on-button-click="state.setContactAsPrimary"></vendor-make-primary-contact-button>
+                </div>
+            </div>
+        </div>
+        <div class="row row-container vendor-tab-content">
+            <div class="col-xs-12 padding-20">
+                <uib-accordion close-others="true">
+                    <div uib-accordion-group ng-repeat="contact in state.contactsList | filter:{primaryflag:false} | filter:{toRemove:false} | filter:{active:true}" is-open="contact.action.open" ng-disabled="state.newContactActive">
+                        <uib-accordion-heading>
+                            <h4 class="panel-title">
+                                <div class="row no-margin no-padding">
+                                    <div class="col-xs-1 center-block">
+                                        <input type="checkbox" ng-disabled="state.disableOnReadOnlyMode()" ng-model="contact.action.selected" ng-if="!contact.isNew">
+                                    </div>
+                                    <div class="col-xs-11" ng-click="contact.action.toggleOpen()">
+                                        <a class="accordion-toggle"> {{state.getContactFullName(contact)}} <span class="label label-success" ng-if="contact.primaryflag" data-translate="537">Primary</span></a>
+                                        <i class="pull-right glyphicon" ng-class="{'glyphicon-chevron-down': contact.action.open, 'glyphicon-chevron-right': !contact.action.open}"></i>
+                                    </div>
+                                </div>
+                            </h4>
+                        </uib-accordion-heading>
+                        <vendor-contact-card mode="mode" contact="contact" types="types" on-add-button-click="state.refreshContactList" on-cancel-button-click="state.clearLastContact"></vendor-contact-card>
+                    </div>
+                </uib-accordion>
+                <p ng-if="state.showEmptyMessage()"><em data-translate="4986">There are no records of contacts for this vendor, press the Add New Contact button to create a new one.</em></p>
+            </div>
+        </div>
+    </div>
+</div>

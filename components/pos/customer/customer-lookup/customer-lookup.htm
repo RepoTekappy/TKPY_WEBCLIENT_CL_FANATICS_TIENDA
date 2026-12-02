@@ -1,0 +1,19 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="row">
+  <div class="col-xs-12">
+    <resource-lookup lookup-title="$ctrl.title" auto-init="$ctrl.autoInit" grid-name="'customerlist'" end-point="'/api/common/customer'" grid-settings="$ctrl.gridOptions" append-header="$ctrl.header" append-filter="$ctrl.gridFilter" append-cols="'fullname,active,fromcentrals,custphone.*,custaddress.*,custemail.*'" on-search-column-selection="$ctrl.prepareColumns" after-search="$ctrl.afterSearch" show-active="true" filter-required="false" sort="'lastname,asc'" top-include="$ctrl.includeTopFilter" external-bindings="$ctrl.externalBindings">
+    </resource-lookup>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <action-button-bar action-bar="$ctrl.buttonBar"></action-button-bar>
+  </div>
+</div>

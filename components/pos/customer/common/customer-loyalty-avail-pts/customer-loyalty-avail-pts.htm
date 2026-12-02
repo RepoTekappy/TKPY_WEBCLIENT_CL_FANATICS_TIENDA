@@ -1,0 +1,32 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="row">
+  <div class="col-xs-12">
+    <div class="row">
+      <div class="col-xs-4 text-left">
+        <strong data-translate="6592">Avail Pts</strong>
+      </div>
+      <div class="col-xs-8">
+        <input ng-if="!field.customerPayment.perm2seeloyaltypoints" class="form-control" type="text" value="***" disabled="disabled">
+        <button ng-if="field.customerPayment.perm2seeloyaltypoints==='OVERRIDE'" class="form-control btn btn-info" ng-disabled="field.ngDisabled" ng-click="field.customerPayment.seePoints()">
+          <span data-translate="4875">See points</span>
+        </button>
+        <div class="input-group" ng-if="field.customerPayment.perm2seeloyaltypoints==='ALLOW'">
+          <input type="tel" class="form-control" ng-if="!field.customerPayment.perm2editloyaltypoints" ng-model="field.customerPayment.loyaltyFields.balance" decimals="{{field.ltyDecimals}}" data-format-decimal="{{field.ltyDecimals}}" ng-disabled="true">
+          <button ng-if="field.customerPayment.perm2editloyaltypoints==='OVERRIDE'" type="tel" class="form-control btn btn-info" ng-disabled="field.ngDisabled" ng-click="field.customerPayment.editPoints()">
+            <span>{{field.customerPayment.loyaltyFields.balance}}</span>
+          </button>
+          <input type="tel" class="form-control" ng-if="field.customerPayment.perm2editloyaltypoints==='ALLOW'" ng-blur="field.validate()" ng-model="field.customerPayment.loyaltyFields.balance" decimals="{{field.ltyDecimals}}" data-format-decimal="{{field.ltyDecimals}}" ng-focus="field.setCurrentBalance()" ng-disabled="field.ngDisabled || !field.customerPayment.loyaltyFields.optin">
+
+          <div class="input-group-addon"><span class="glyphicon glyphicon-star" aria-hidden="true"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,93 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="form">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4>{{title}}</h4>
+    </div>
+
+    <div class="modal-body" style="overflow: visible;">
+      <div class="row form-group">
+        <div class="col-xs-4">
+          <label class="control-label" data-translate="7577">Set ID Number</label>
+        </div>
+        <div class="col-xs-8">
+          <input type="text" class="form-control" ng-model="service.coupon.setid" readonly="readonly">
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-4">
+          <label class="control-label" data-translate="6360">Set Name</label>
+        </div>
+        <div class="col-xs-8">
+          <input type="text" class="form-control" ng-model="service.coupon.setname" readonly="readonly">
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-4">
+          <label class="control-label" data-translate="6374">Import File</label>
+        </div>
+        <div class="col-xs-8">
+          <input type="file" class="form-control" input-file ng-model="import.file" required accept=".csv">
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-4">
+          <label class="control-label" data-translate="3033">Issued</label>
+        </div>
+        <div class="col-xs-8">
+          <input type="checkbox" class="" ng-model="service.coupon.issuedstatus" ng-checked="service.coupon.issuedstatus===1" ng-true-value="1" ng-false-value="2">
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-4">
+          <label class="control-label" data-translate="6375">File Format</label>&nbsp;
+        </div>
+        <div class="col-xs-8">
+          <select class="form-control" ng-model="import.format">
+            <option value="" disabled="disabled" hidden>Select</option>
+            <option value="1" selected="selected">CSV</option>
+          </select>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-4">
+          &nbsp;<label class="control-label" data-translate="958">Start Date</label>
+        </div>
+        <div class="col-xs-8">
+          <p class="input-group" ng-click="openCalendar($event, 'startDate')">
+            <span class="input-group-btn">
+              <button type="button" class="btn btn-default"><i class="glyphicon glyphicon-calendar"></i></button>
+            </span>
+            <input type="button" class="form-control" datetime-picker="mediumDate" ng-model="startDate.date" value="{{(startDate.date)?(startDate.date | date:'mediumDate'):(startDate.placeholder)}}" is-open="startDate.open" enable-time="false" datepicker-options="startDate.datepickerOptions" when-closed="startDate.closed()" placeholder="{{startDate.placeholder}}">
+          </p>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-4">
+          &nbsp;<label class="control-label" data-translate="611">End Date</label>
+        </div>
+        <div class="col-xs-8">
+          <p class="input-group" ng-click="openCalendar($event, 'endDate')">
+            <span class="input-group-btn">
+              <button type="button" class="btn btn-default"><i class="glyphicon glyphicon-calendar"></i></button>
+            </span>
+            <input type="button" class="form-control" datetime-picker="mediumDate" ng-model="endDate.date" value="{{(endDate.date)?(endDate.date | date:'mediumDate'):(endDate.placeholder)}}" is-open="endDate.open" enable-time="false" datepicker-options="endDate.datepickerOptions" when-closed="endDate.closed()" placeholder="{{endDate.placeholder}}">
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer right">
+      <button class="btn btn-default" data-translate="1.1" ng-click="importCoupon()" ng-disabled="!form.$valid" event-name="importCouponSetOK" id="importCouponSetOKButton">OK</button>
+      <button class="btn btn-default" data-translate="1.2" ng-click="cancel()" event-name="importCouponSetCancel" id="importCouponSetCancelButton">Cancel</button>
+    </div>
+
+  </div>
+</ng-form>

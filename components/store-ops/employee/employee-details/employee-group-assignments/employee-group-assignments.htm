@@ -1,0 +1,56 @@
+<fieldset ng-disabled="groups.viewOnly">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<div class="row form-group" ng-if="groups.service.active.usergroupuser">
+  <div class="col-xs-12">
+    <div class="input-group">
+      <rp-select-input pre-addons="groups.permissionModalButton" ng-model="groups.activegroup" key-string="'usergroupname'" repeater-data="groups.availableGroups">
+      </rp-select-input>
+      <span class="input-group-btn">
+            <button class="btn btn-success" ng-disabled="!groups.activegroup" ng-click="groups.addGroup(groups.activegroup);">
+              <span class="glyphicon glyphicon-check"></span>
+              <span data-translate="6477">Assign Group</span>
+            </button>
+          </span>
+    </div>
+  </div>
+  <div class="col-xs-4">
+
+  </div>
+</div>
+<div class="row form-group">
+  <div class="col-xs-12">
+    <h4 style="margin-bottom:0px;padding:0px;" data-translate="6487">Groups</h4>
+    <hr style="margin:2px;padding:0">
+    <div class="well well-sm" ng-if="groups.service.active.usergroupuser.length===0">
+      <em data-translate="6478">This user is not assigned to any groups.</em>
+    </div>
+    <div class="well well-sm" ng-repeat="s in groups.usergroupuser" ng-if="groups.usergroupuser.length>0">
+      <div class="row">
+        <div class="col-xs-6">
+          <strong>{{s.usergroupname}}</strong> - {{s.description}}
+        </div>
+        <div class="col-xs-6 text-right">
+          <button class="btn btn-default" ng-click="groups.permissionModal(s)">
+            <span class="glyphicon glyphicon-info-sign"></span>
+            <span data-translate="2018">Permissions</span>
+          </button>
+          <button class="btn btn-default" ng-click="groups.removeGroup($index)">
+            <span class="glyphicon glyphicon-ban-circle"></span>
+            <span data-translate="1523">Remove</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</fieldset>

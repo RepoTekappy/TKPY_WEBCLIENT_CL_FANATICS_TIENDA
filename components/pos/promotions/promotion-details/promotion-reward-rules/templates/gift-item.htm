@@ -1,0 +1,79 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div>
+  <div class="row">
+    <div class="col-xs-6">
+      <div class="row col-xs-12">
+        <label class="control-label" data-translate="1561">Search By</label>
+      </div>
+      <div class="row col-xs-12">
+        <rp-select-input suppress-translate="true" repeater-data="objSearchBy.listData" value-key="objSearchBy.valueKey" key-string="objSearchBy.textKey" filter-string="objSearchBy.searchString" default-obj="objSearchBy.defaultObj" ng-model="formData.searchField" ng-required="true">
+        </rp-select-input>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="7718">Search Value</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="input-group">
+            <input type="text" class="form-control" style="margin-left:5px;" ng-disabled="service.saving" ng-model="formData.inventoryItem" placeholder="{{ '1998' | translate }} " bar-code ng-keydown="findItem($event)">
+            <span class="input-group-btn">
+              <button type="button" class="btn btn-info glyphicon glyphicon-search" style="margin-left:15px; margin-right:15px;padding:9px;position:relative;top:0px;" ng-click="findItem($event)"></button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xs-6">
+      <table class="table table-striped table-bordered table-condensed" style="margin-top: 25px;">
+        <tbody>
+        <tr>
+          <td class="col-xs-3" data-translate="681">DCS:</td>
+          <td class="col-xs-9" ng-bind="selectedInventoryItem.dcscode"></td>
+        </tr>
+        <tr>
+          <td class="col-xs-3" data-translate="3533">Vendor Code:</td>
+          <td class="col-xs-9" ng-bind="selectedInventoryItem.vendorcode"></td>
+        </tr>
+        <tr>
+          <td class="col-xs-3" data-translate="675">Desc 1:</td>
+          <td class="col-xs-9" ng-bind="selectedInventoryItem.description1"></td>
+        </tr>
+        <tr>
+          <td class="col-xs-3" data-translate="676">Desc 2:</td>
+          <td class="col-xs-9" ng-bind="selectedInventoryItem.description2"></td>
+        </tr>
+        <tr>
+          <td class="col-xs-3" data-translate="1501">Desc 3:</td>
+          <td class="col-xs-9" ng-bind="selectedInventoryItem.description3"></td>
+        </tr>
+        <tr>
+          <td class="col-xs-3" data-translate="679">Size:</td>
+          <td class="col-xs-9" ng-bind="selectedInventoryItem.itemsize"></td>
+        </tr>
+        <tr>
+          <td class="col-xs-3" data-translate="678">Attr:</td>
+          <td class="col-xs-9" ng-bind="selectedInventoryItem.attribute"></td>
+        </tr>
+        <tr>
+          <td class="col-xs-3" data-translate="841">ALU:</td>
+          <td class="col-xs-9" ng-bind="selectedInventoryItem.alu"></td>
+        </tr>
+        <tr>
+          <td class="col-xs-3" data-translate="677">UPC:</td>
+          <td class="col-xs-9">{{selectedInventoryItem.upc|padUPC}}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

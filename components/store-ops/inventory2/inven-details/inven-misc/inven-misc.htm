@@ -1,0 +1,279 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<div class="col-xs-12 height75 padding-20">
+  <div class="row form-group">
+    <div class="col-xs-4">
+      <label data-translate="7435">Long Description</label>
+    </div>
+    <div class="col-xs-8">
+      <textarea ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.longdescription" class="form-control" rows="3" maxlength="2000" style="resize: vertical !important;"></textarea>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-4">
+      <label data-translate="873">SPIF</label>
+    </div>
+    <div class="col-xs-8">
+      <input ng-disabled="$ctrl.service.disableOnReadOnlyMode()" type="tel" numberonly data-currency-formatter="currency" ng-model="$ctrl.service.item.spif" class="form-control" id="ifpc-spif">
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-4">
+      <label data-translate="2764">Sellable Date</label>
+    </div>
+    <div class="col-xs-8">
+      <p class="input-group" ng-click="$ctrl.openCalendar($event, 'sellableDt')">
+        <span class="input-group-btn">
+          <button type="button" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" class="btn btn-default">
+            <i class="glyphicon glyphicon-calendar"></i>
+          </button>
+        </span>
+        <input type="button" class="form-control" datetime-picker="mediumDate" datepicker-options="$ctrl.sellableDt.datepickerOptions" ng-model="$ctrl.sellableDt.date" value="{{
+            $ctrl.sellableDt.date
+              ? ($ctrl.sellableDt.date | date: 'mediumDate')
+              : $ctrl.sellableDt.placeholder
+          }}" is-open="$ctrl.sellableDt.open" enable-time="false" when-closed="$ctrl.sellableDt.closed()" ng-disabled="$ctrl.service.disableOnReadOnlyMode()">
+      </p>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-4">
+      <label data-translate="2888">Created Date</label>
+    </div>
+    <div class="col-xs-8">
+      <div class="well well-sm">
+        {{ $ctrl.service.item.createddatetime | cleanDate }}
+      </div>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-4">
+      <label data-translate="2885">Modified Date</label>
+    </div>
+    <div class="col-xs-8">
+      <div class="well well-sm">
+        {{ $ctrl.service.item.modifieddatetime | cleanDate }}
+      </div>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-4">
+      <label data-translate="6952">Last Sold</label>
+    </div>
+    <div class="col-xs-8">
+      <div class="well well-sm">
+        {{ $ctrl.service.item.lastsolddate | dateOnly }}
+      </div>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-4">
+      <label data-translate="6953">First Received</label>
+    </div>
+    <div class="col-xs-8">
+      <div class="well well-sm">
+        {{ $ctrl.service.item.firstrcvddate | dateOnly }}
+      </div>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-4">
+      <label data-translate="6954">Last Received</label>
+    </div>
+    <div class="col-xs-8">
+      <div class="well well-sm">
+        {{ $ctrl.service.item.lastrcvddate | dateOnly }}
+      </div>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-4">
+    </div>
+    <div class="col-xs-8">
+      <label for="itemSpecOrder">
+        <input name="itemSpecOrder" id="itemSpecOrder" tabindex="18" type="checkbox" ng-disabled="$ctrl.service.disableOnReadOnlyMode()||$ctrl.denySpecOrderFlagChange()" class="checkbox-inline" ng-change="$ctrl.changeSpecialOrderFlag();" ng-model="$ctrl.service.item.specialorder">
+        <span data-translate="894">Special Order</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Text: Section Start-->
+  <div class="row top-margin20">
+    <div class="panel">
+      <div class="panel-heading">
+        <h3 class="panel-title" data-translate="7445">Text</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7446">Text 1</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text1">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7448">Text 2</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text2">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7449">Text 3</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text3">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7450">Text 4</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text4">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7451">Text 5</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text5">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7452">Text 6</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text6">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7453">Text 7</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text7">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7454">Text 8</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text8">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7455">Text 9</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text9">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="7456">Text 10</label>
+          </div>
+          <div class="col-xs-8">
+            <input class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.text10">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Text: Section End-->
+
+  <!-- Dimension: Section Start-->
+  <div class="row top-margin20">
+    <div class="panel">
+      <div class="panel-heading">
+        <h3 class="panel-title" data-translate="7447">Dimensions</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="3396">Length</label>
+          </div>
+          <div class="col-xs-4">
+            <input class="form-control" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" type="text" numberonly data-format-decimal="2" decimals="2" ng-blur="$ctrl.service.onDimensionsBlur($event, 'length')" ng-model="$ctrl.service.item.length">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="1511">Width</label>
+          </div>
+          <div class="col-xs-4">
+            <input class="form-control" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" type="text" numberonly data-format-decimal="2" decimals="2" ng-blur="$ctrl.service.onDimensionsBlur($event, 'width')" ng-model="$ctrl.service.item.width">
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-4">
+            <label data-translate="1510">Height</label>
+          </div>
+          <div class="col-xs-4">
+            <input class="form-control" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" type="text" numberonly data-format-decimal="2" decimals="2" ng-blur="$ctrl.service.onDimensionsBlur($event, 'height')" ng-model="$ctrl.service.item.height">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Dimension: Section End-->
+
+  <!-- Loyalty: Section Start-->
+  <div class="row top-margin20">
+    <div class="panel">
+      <div class="panel-heading">
+        <h3 class="panel-title" data-translate="4618">Loyalty</h3>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-xs-4">
+            <div class="row">
+              <div class="col-xs-12">
+                <label class="control-label inline-block" data-translate="5124">Price in Points</label>
+                <input class="form-control" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.ltypriceinpoints" numberonly>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-12">
+                <label class="control-label inline-block" data-translate="5125">Points Earned</label>
+                <input class="form-control" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" ng-model="$ctrl.service.item.ltypointsearned" numberonly>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-8">
+            <div class="panel panel-default">
+              <div class="panel-heading">
+                <span class="ng-scope" data-translate="5317">Item Loyalty Info</span>
+              </div>
+              <div class="form-group">
+                <div ui-grid-resize-columns id="grid1" ui-grid-cellnav ui-grid-edit ui-grid-selection ui-grid="$ctrl.gridOptions"></div>
+              </div>
+              <div class="text-right">
+                <div class="col-xs-3" ng-if="$ctrl.gridOptions.data.length">
+                  <div class="badge-info badge record-count"><span data-translate="2789">Total Records</span> {{$ctrl.gridOptions.data.length}}</div>
+                </div>
+                <button class="btn btn-info btn-lrg" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" type="button" ng-click="$ctrl.addLoyalty()"><span data-translate="1.8">Add</span></button>
+                <button class="btn btn-info btn-lrg" ng-disabled="$ctrl.service.disableOnReadOnlyMode() || $ctrl.activeItem.length===0" type="button" ng-click="$ctrl.removeLoyalty()"><span data-translate="1523">Remove</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Loyalty: Section End-->
+</div>

@@ -1,0 +1,27 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="rec_form">
+  <div class="row">
+    <div class="col-xs-12">
+      <div class="row">
+        <div class="col-xs-12">
+          <receiving-info ng-if="voucherReady()"></receiving-info>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <receiving-main ng-if="voucherReady()"></receiving-main>
+        </div>
+      </div>
+      <div class="row">
+        <button-bar view-path="components/store-ops/receiving/receiving-button-bar.htm"></button-bar>
+      </div>
+    </div>
+  </div>
+</ng-form>

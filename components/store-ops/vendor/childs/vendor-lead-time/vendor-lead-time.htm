@@ -1,0 +1,26 @@
+<div class="vendor-contact-information">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="col-xs-12 no-padding">
+        <div class="row row-container mobile-screen-title md">
+            <div class="col-xs-12">
+                <span data-translate="3197">Lead Time</span>
+            </div>
+        </div>
+        <div class="row row-container vendor-tab-content">
+            <div class="col-xs-12 padding-20">
+                <div class="form-group" ng-repeat="obj in state.leadTimes">
+                    <label>{{obj.title | translate}}</label>
+                    <input ng-disabled="state.disableOnReadOnlyMode()" type="text" class="form-control" id="udf_{{$index}}" ng-model="obj.model">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

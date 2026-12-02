@@ -1,0 +1,52 @@
+<div class="row">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+	<div class="form-group">
+	    <input numberonly="undefined" type="text" placeholder="{{ '3940' | translate }}" class="form-control" ng-model="search.sequence_no">
+	</div>
+</div>
+<div class="row">
+
+  <div class="form-group col-xs-12">
+    <label data-translate="683">Store</label>
+    <select name="store_uid" class="form-control" ng-disabled="false" ng-model="search.store_sid" ng-options="s.sid as s.store_code   + ' - ' + s.store_name for s in storesList">
+      <option value="" data-translate="1143">All</option>
+    </select>
+  </div>
+  <div class="form-group col-xs-12">
+    <label for="workstation" data-translate="809">Workstation:</label>
+    <select id="workstation" tabindex="4" ng-model="search.workstation_name" class="form-control" ng-options="w.workstation_name as w.workstation_name for w in workstationList">
+      <option value="" data-translate="1143">All</option>
+    </select>
+  </div>
+
+	<div class="form-group col-xs-12">
+		<label data-translate="622">Cashier</label>
+	    <select-associate storesid="search.store_sid" ng-model="search.cashier_sid"></select-associate>
+	</div>
+</div>
+<div class="row">
+	<div class="form-group col-xs-12">
+	    <label data-translate="669">Disbursement Type</label>
+	    <select-disbursement-type subject="search.event_type" ng-disabled="false"></select-disbursement-type>
+	</div>
+</div>
+<div class="row">
+  <div class="form-group col-xs-6">
+    <label data-translate="634">Sort By</label>
+    <disbursement-sort-by subject="search.sort_by" disable="false"></disbursement-sort-by>
+  </div>
+  <div class="form-group col-xs-6">
+    <label data-translate="908">Sort Order</label>
+    <disbursement-sort-order subject="search.sort_order" disable="false"></disbursement-sort-order>
+  </div>
+</div>
+
+</div>

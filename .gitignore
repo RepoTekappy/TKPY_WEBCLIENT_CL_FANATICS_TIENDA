@@ -1,0 +1,17 @@
+# Logs y temporales generados en ejecución
+**/Log/
+**/Logs/
+**/logs/
+**/Temporal/
+*.log
+
+# Archivos subidos/generados en el servidor
+Inventario/
+
+# Dependencias
+node_modules/
+
+# Comprimidos
+*.7z
+*.rar
+*.zip

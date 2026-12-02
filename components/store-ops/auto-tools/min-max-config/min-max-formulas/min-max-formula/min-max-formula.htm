@@ -1,0 +1,103 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="$ctrl.form">
+  <div class="modal-outer">
+    <div class="modal-header">
+      <h4 data-translate="7656">Add/Edit Formula</h4>
+    </div>
+    <div class="modal-body" style="overflow:auto;max-height:70vh">
+      <fieldset ng-disabled="$ctrl.readonly">
+      <div class="row form-group">
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="1113">Name</label>
+          <input type="text" ng-required="true" class="form-control" ng-model="$ctrl.formula.formulaname">
+        </div>
+      </div>
+      <strong class="top-margin10" data-translate="7657">Minimum Quantity</strong>
+      <hr>
+      <div class="row form-group">
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="7658">Formula Type</label>
+          <br>
+          <rp-select-input ng-if="$ctrl.minformulatype!==undefined" ng-disabled="$ctrl.readonly" default-obj="$ctrl.minformulatype" repeater-data="$ctrl.formulaTypes" key-string="'name'" value-key="'value'" ng-model="$ctrl.formula.minformulatype"></rp-select-input>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-4">
+          <label class="control-label" data-translate="7659">Condition</label>
+          <br>
+          <rp-select-input ng-if="$ctrl.minconditiontype!==undefined" ng-disabled="$ctrl.readonly" default-obj="$ctrl.minconditiontype" repeater-data="$ctrl.conditions" key-string="'name'" value-key="'value'" ng-model="$ctrl.formula.minconditiontype"></rp-select-input>
+        </div>
+        <div class="col-xs-2" ng-if="$ctrl.formula.minformulatype===0">
+          <label class="control-label" data-translate="7660">Days Supply</label>
+          <input type="number" ng-required="true" min="0" class="form-control" ng-model="$ctrl.formula.mindos">
+        </div>
+        <div class="col-xs-2" ng-if="$ctrl.formula.minformulatype===1">
+          <label class="control-label" data-translate="6099">Percentage</label>
+          <input type="number" ng-required="true" min="0" class="form-control" ng-model="$ctrl.formula.mindos">
+        </div>
+        <div class="col-xs-2">
+          <label class="control-label" data-translate="764">Qty</label>
+          <input type="number" ng-required="true" class="form-control" ng-model="$ctrl.formula.mindosqty">
+        </div>
+        <div class="col-xs-4">
+          <label class="control-label">
+            <input type="checkbox" ng-model="$ctrl.formula.minincludeoos"> <span data-translate="7661">Include Out of Stock</span>
+          </label>
+        </div>
+      </div>
+      <strong data-translate="7752">Maximum Quantity</strong>
+      <hr>
+      <div class="row form-group">
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="7658">Formula Type</label>
+          <br>
+          <rp-select-input ng-if="$ctrl.maxformulatype!==undefined" ng-disabled="$ctrl.readonly" default-obj="$ctrl.maxformulatype" repeater-data="$ctrl.formulaTypes" key-string="'name'" value-key="'value'" ng-model="$ctrl.formula.maxformulatype"></rp-select-input>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-4">
+          <label class="control-label" data-translate="7659">Condition</label>
+          <br>
+          <rp-select-input ng-if="$ctrl.maxconditiontype!==undefined" ng-disabled="$ctrl.readonly" default-obj="$ctrl.maxconditiontype" repeater-data="$ctrl.conditions" key-string="'name'" value-key="'value'" ng-model="$ctrl.formula.maxconditiontype"></rp-select-input>
+        </div>
+        <div class="col-xs-2" ng-if="$ctrl.formula.maxformulatype===0">
+          <label class="control-label" data-translate="7660">Days Supply</label>
+          <input type="number" ng-required="true" min="0" class="form-control" ng-model="$ctrl.formula.maxdos">
+        </div>
+        <div class="col-xs-2" ng-if="$ctrl.formula.maxformulatype===1">
+          <label class="control-label" data-translate="6099">Percentage</label>
+          <input type="number" ng-required="true" min="0" class="form-control" ng-model="$ctrl.formula.maxdos">
+        </div>
+        <div class="col-xs-2">
+          <label class="control-label" data-translate="764">Qty</label>
+          <input type="number" ng-required="true" class="form-control" ng-model="$ctrl.formula.maxdosqty">
+        </div>
+        <div class="col-xs-4">
+          <label class="control-label">
+            <input type="checkbox" ng-model="$ctrl.formula.maxincludeoos"> <span data-translate="7661">Include Out of Stock</span>
+          </label>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="4352">
+            Item Filter
+          </label>
+          <filter-builder end-point="'api/backoffice/inventory'" exclude="$ctrl.excludeColumns" ng-model="$ctrl.formula.filter"></filter-builder>
+        </div>
+      </div>
+      </fieldset>
+    </div>
+    <div class="modal-footer text-right">
+      <button class="btn btn-default" ng-disabled="!$ctrl.form.$valid||$ctrl.readonly" ng-click="$ctrl.done()" data-translate="1.4">Done</button>
+      <button class="btn btn-default" ng-click="$ctrl.cancel()" data-translate="1.2">Cancel</button>
+    </div>
+  </div>
+</ng-form>

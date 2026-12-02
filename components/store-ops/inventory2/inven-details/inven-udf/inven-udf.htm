@@ -1,0 +1,40 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<fieldset>
+  <div class="col-xs-12 padding-20">
+    <div class="row padding-5" ng-repeat="udf in $ctrl.state.udfReference" ng-if="udf.name">
+      <div class="col-xs-3 no-left-padding">
+        <label class="text-with-elipsis">{{ udf.name }}</label>
+      </div>
+      <div class="col-xs-2">
+        <button class="btn btn-default" ng-if="!$ctrl.state.udfFields[$index].isDate" ng-click="$ctrl.toggleTextInput($index,udf)" data-permission="inventoryallowmanualentryofudfvalues" data-permission-disabled="$ctrl.service.disableOnReadOnlyMode()">
+          <span ng-if="!$ctrl.textInput[$index]" class="glyphicon glyphicon-pencil"></span>
+          <span ng-if="$ctrl.textInput[$index]" class="glyphicon glyphicon-ban-circle"></span>
+        </button>
+      </div>
+      <div class="col-xs-7">
+        <input type="text" class="form-control" ng-change="$ctrl.onUdfOptionChange(udf.model,$index)" ng-if="$ctrl.textInput[$index]" ng-model="udf.model">
+        <rp-select-input ng-if="udf.dropdownConfig.selectType&&!$ctrl.state.udfFields[$index].isDate&&!$ctrl.textInput[$index]" repeater-data="udf.dropdownConfig.listData" ng-model="udf.model" call-back="udf.dropdownConfig.http()" suppress-translate="udf.dropdownConfig.suppressTranslate" ng-change="$ctrl.onUdfOptionChange(udf.model,$index)" default-obj="udf.dropdownConfig.defaultObj" is-last-page="udf.dropdownConfig.isLastPage" key-string="udf.dropdownConfig.textKey" value-key="'udfoption'" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" page="udf.dropdownConfig.page" filter-string="udf.dropdownConfig.searchString">
+        </rp-select-input>
+        <p class="input-group" ng-show="$ctrl.state.udfFields[0].isDate&&$index===0" ng-click="$ctrl.openCalendar($event, 'udfFieldDt1')">
+          <span class="input-group-btn">
+            <button type="button" class="btn btn-default" ng-disabled="$ctrl.service.disableOnReadOnlyMode()">
+              <i class="glyphicon glyphicon-calendar"></i>
+            </button>
+          </span>
+          <input type="button" class="form-control" datetime-picker="mediumDate" datepicker-options="$ctrl.udfFieldDt1.datepickerOptions" ng-model="$ctrl.udfFieldDt1.date" value="{{
+              $ctrl.udfFieldDt1.date
+                ? ($ctrl.udfFieldDt1.date | date: 'mediumDate')
+                : $ctrl.udfFieldDt1.placeholder
+            }}" is-open="$ctrl.udfFieldDt1.open" enable-time="false" when-closed="$ctrl.udfFieldDt1.closed()" position-left="true" ng-disabled="$ctrl.service.disableOnReadOnlyMode()">
+        </p>
+      </div>
+    </div>
+  </div>
+</fieldset>

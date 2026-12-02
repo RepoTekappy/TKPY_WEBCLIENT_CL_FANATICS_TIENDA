@@ -1,0 +1,56 @@
+<div class="vendor-contact-information">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="col-xs-12 no-padding">
+        <div class="row row-container mobile-screen-title md">
+            <div class="col-xs-12">
+                <span data-translate="4995">UDF & Info Fields</span>
+            </div>
+        </div>
+        <div class="row row-container vendor-tab-content">
+            <div class="col-xs-12 padding-20">
+                <div class="row padding-5" ng-repeat="udf in state.udfFields">
+                    <div class="col-xs-3 no-left-padding">
+                        <label class="text-with-elipsis">{{udf.name}}</label>
+                    </div>
+                   <div class="col-xs-9">
+                      <div ng-if="!udf.isDate" class="btn-group col-xs-8">
+                        <div class="" style="width:100%;text-align:left;overflow:hidden;white-space: nowrap;">
+                          <input class="form-control noWrap" data-permission="vendorallowmanualentryofudfvalues" data-permission-disabled="state.disableOnReadOnlyMode()" type="text" id="udf_{{$index}}" ng-model="udf.model" ng-change="udf.onChange()">
+                        </div>
+                        <div class="" uib-dropdown is-open="udf.dropdown.isOpen" style="position:absolute;top:0;right:0;">
+                          <button class="btn btn-default" uib-dropdown-toggle type="button" ng-disabled="state.disableOnReadOnlyMode()">
+                            Select <span class="caret"></span>
+                          </button>
+                          <ul class="dropdown-menu col-xs-12" style="width:200px; right: 0px;" uib-dropdown-menu role="menu">
+                            <li ng-repeat="opt in state.udfReference[udf.index].options">
+                              <a href="" ng-click="udf.onUdfOptionChange(opt.udfoption)">{{opt.udfoption}}</a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                      <date-input ng-if="udf.isDate" ng-model="udf.model" disabled-when="!state.disableOnReadOnlyMode()" empty-message="973" allow-null="true" on-date-change-scope="udf" on-date-change="udf.onChange"></date-input>
+                  </div>
+                    <!--<div ng-if="!udf.isDate" class="col-xs-4 no-right-padding">
+                        <select ng-disabled="state.disableOnReadOnlyMode()" ng-change="udf.onUdfOptionChange()" ng-model="udf.option" ng-options="opt.udfoption as opt.udfoption for " class="form-control"></select>
+                    </div>-->
+                </div>
+                <div class="row padding-5" ng-repeat="info in state.infoFields">
+                    <div class="col-xs-3 no-left-padding">
+                        <label>{{info.name}}</label>
+                    </div>
+                    <div class="col-xs-9 no-right-padding">
+                        <input ng-disabled="state.disableOnReadOnlyMode()" maxlength="20" type="text" class="form-control" id="udf_{{$index}}" ng-model="info.model" ng-change="info.onChange()">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

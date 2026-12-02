@@ -1,0 +1,74 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div ng-if="gridReady" class="panel panel-default">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-xs-5">
+                <div class="row top-margin">
+                    <item-search ng-disabled="{{(adjMemo.memo.status!==3)||(!adjMemo.isEdit)||(adjMemo.saving)||(adjMemo.memo.creatingdoctype === 9)}}" autofocus></item-search>
+                </div>
+            </div>
+            <div class="col-xs-7">
+                <am-value-entry-cbx></am-value-entry-cbx>
+                <am-adv-item-lookup-button memo-sid="stateParams.sid" parent-grid-options="gridOptions"></am-adv-item-lookup-button>
+                <am-memo-details-button></am-memo-details-button>
+                <am-remove-item-button></am-remove-item-button>
+                <am-item-details-button></am-item-details-button>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="am-items-list">
+                    <div class="row" ng-if="!isSublocationEnabledAndQtyMemo">
+                        <div ng-if="adjMemo.isEdit" ui-grid-resize-columns ui-grid-cellnav ui-grid-edit ui-grid-selection ui-grid="gridOptions" external-scopes="gridHandlers" class="grid slips-item-grid"></div>
+                        <div ng-if="(!adjMemo.isEdit)" ui-grid-resize-columns ui-grid-selection ui-grid="gridOptions" external-scopes="gridHandlers" class="grid slips-item-grid"></div>
+                    </div>
+                    <!--Below grid has smaller height when sublocations are enabled-->
+                    <div class="row" ng-if="isSublocationEnabledAndQtyMemo">
+                        <div ng-if="adjMemo.isEdit" ui-grid-resize-columns ui-grid-cellnav ui-grid-edit ui-grid-selection ui-grid="gridOptions" external-scopes="gridHandlers" style="height: 250px;overflow: auto;"></div>
+                        <div ng-if="(!adjMemo.isEdit)" ui-grid-resize-columns ui-grid-selection ui-grid="gridOptions" external-scopes="gridHandlers" style="height: 250px;overflow: auto;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-if="adjMemo.pageSize < adjMemo.itemCount" class="row">
+          <div class="col-xs-2"></div>
+          <div class="col-xs-8 text-center" style="margin-top:0.5em; margin-bottom:0.5em">
+            <paging-control ng-if="resTotalRecords>0" total-records="resTotalRecords" results-per-page="pageSize" grid-reference="gridApi" call-back="getPage" init-page="page"></paging-control>
+          </div>
+          <div class="col-xs-2">
+            <span class="pull-right padding-10">
+              <span data-translate="5623">Showing Items</span> {{((page - 1) * pageSize)+1}}-{{checkUpperBound((page * pageSize))}} <span data-translate="4746">of</span> {{resTotalRecords}}
+            </span>
+          </div>
+        </div>
+        <div ng-if="isSublocationEnabledAndQtyMemo">
+            <div class="row panel-heading">
+                <strong data-translate="7749">Sublocation Quantity</strong>
+            </div>
+            <div class="row" ng-if="adjMemo.isEdit">
+                <div ui-grid="adjSlQtyGrid" ui-grid-cellnav ui-grid-edit style="height: 150px;overflow: auto;"></div>
+            </div>
+            <div class="row" ng-if="!adjMemo.isEdit">
+                <div ui-grid="adjSlQtyGrid" ui-grid-cellnav style="height: 150px;overflow: auto;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="row" style="width:99.8%;" ng-class="{'margin-bottom50':isSublocationEnabledAndQtyMemo}">
+                    <am-summary></am-summary>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

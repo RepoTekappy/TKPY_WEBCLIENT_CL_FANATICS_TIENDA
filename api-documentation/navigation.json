@@ -1,0 +1,380 @@
+
+[
+   {
+      "name":"Overview",
+      "active":true,
+      "markdown":"markdown/overview.md",
+      "links":[
+         {
+            "name":"Summary",
+            "href":"summary"
+         },
+         {
+            "name":"Custom Server Modules",
+            "href":"custom-server-modules"
+         },
+         {
+            "name":"REST API",
+            "href":"rest-api"
+         },
+         {
+            "name":"Communications API (Proxy)",
+            "href":"communications-api-proxy-"
+         },
+         {
+            "name":"Client UI",
+            "href":"client-ui"
+         }
+      ]
+   },
+   {
+      "name":"Server Modules",
+      "active":true,
+      "markdown":"markdown/servermodules.md",
+      "links":[
+         {
+            "name":"Server Module Customization API",
+            "href":"server-module-customization-api"
+         },
+         {
+            "name":"Discover",
+            "href":"discover"
+         },
+         {
+            "name":"Prepare",
+            "href":"prepare"
+         },
+         {
+            "name":"Configure",
+            "href":"configure"
+         },
+         {
+            "name":"DispatchREST",
+            "href":"dispatchrest"
+         },
+         {
+            "name":"DispatchRPC",
+            "href":"dispatchrpc"
+         },
+         {
+            "name":"Cleanup",
+            "href":"cleanup"
+         },
+         {
+            "name":"Describe",
+            "href":"describe"
+         }
+      ]
+   },
+   {
+      "name":"REST",
+      "active":true,
+      "isCollapsed":true,
+      "markdown":"markdown/rest.md",
+      "links":[
+         {
+            "name":"REST Customization API",
+            "href":"rest-customization-api"
+         },
+         {
+            "name":"Authentication",
+            "href":"authentication"
+         },
+         {
+            "name":"URL Components",
+            "href":"url-components"
+         },
+         {
+            "name":"Resource Identifiers",
+            "href":"resource-identifiers"
+         },
+         {
+            "name":"Cols Parameter",
+            "href":"cols-parameter"
+         },
+         {
+            "name":"Filter Parameter",
+            "href":"filter-parameter"
+         },
+         {
+            "name":"Sort Parameter",
+            "href":"sort-parameter"
+         },
+         {
+            "name":"HTTP Methods",
+            "href":"http-methods"
+         },
+         {
+            "name":"HTTP Headers",
+            "href":"http-headers"
+         },
+         {
+            "name":"Payload Samples",
+            "href":"payload-samples"
+         }
+      ],
+      "children":[
+         {
+            "name":"XML Samples",
+            "markdown":"markdown/xmlsamples.md",
+            "links":[
+               {
+                  "name":"GET Customer",
+                  "href":"get-customer"
+               },
+               {
+                  "name":"POST Customer",
+                  "href":"post-customer"
+               },
+               {
+                  "name":"PUT Customer",
+                  "href":"put-customer"
+               }
+            ]
+         },
+         {
+            "name":"JSON Samples",
+            "markdown":"markdown/jsonsamples.md",
+            "links":[
+               {
+                  "name":"GET Customer",
+                  "href":"get-customer"
+               },
+               {
+                  "name":"POST Customer",
+                  "href":"post-customer"
+               },
+               {
+                  "name":"PUT Customer",
+                  "href":"put-customer"
+               }
+            ]
+         }
+      ]
+   },
+   {
+      "name":"Communications API (Proxy)",
+      "active":true,
+      "markdown":"markdown/proxy.md",
+      "links":[
+         {
+            "name":"Get Info",
+            "href":"get-info"
+         },
+         {
+            "name":"Set Config Info",
+            "href":"set-config-info"
+         },
+         {
+            "name":"Get Subscriptions",
+            "href":"get-subscriptions"
+         },
+         {
+            "name":"Event Notification",
+            "href":"event-notification"
+         },
+         {
+            "name":"Set User Token",
+            "href":"set-user-token"
+         }
+      ]
+   },
+   {
+      "name":"Client Customizations",
+      "active":true,
+      "markdown":"markdown/clientcustomizations.md",
+      "isCollapsed":true,
+      "links":null,
+      "children":[
+         {
+            "name":"UI Themes",
+            "markdown":"markdown/uithemes.md",
+            "links":[
+               {
+                  "name":"customer.css",
+                  "href":"customer.css"
+               },
+               {
+                  "name":"Changing the background",
+                  "href":"changing-the-background"
+               },
+               {
+                  "name":"Replacing Images",
+                  "href":"replacing-images"
+               },
+               {
+                  "name":"Button Colors",
+                  "href":"button-colors"
+               },
+               {
+                  "name":"Hiding Elements",
+                  "href":"hiding-elements"
+               }
+            ]
+         },
+         {
+            "name":"UI Side Buttons",
+            "markdown":"markdown/uisidebuttons.md"
+         },
+         {
+            "name":"UI Button Hooks",
+            "markdown":"markdown/uibuttonhooks.md"
+         },
+         {
+            "name":"UI Configurations",
+            "markdown":"markdown/uiconfigurations.md"
+         }
+      ]
+   },
+  {
+    "name":"Prism Plugin Examples",
+    "active":true,
+    "markdown":"markdown/pluginexamples.md",
+    "isCollapsed":true,
+    "links":null,
+    "children":[
+      {
+        "name":"EFTMW Cayan Plugin",
+        "markdown":"markdown/eftmwplugin.md"
+      }
+    ]
+  },
+   {
+      "name":"Client Model Objects",
+      "active":true,
+      "markdown":"markdown/clientmodelobjects.md",
+      "isCollapsed":true,
+      "links":[
+         {
+            "name":"Client Model Objects",
+            "href":"client-model-objects"
+         },
+         {
+            "name":"Dependency Injection or Inversion of Control",
+            "href":"dependency-injection-or-inversion-of-control"
+         },
+         {
+            "name":"Using Prism Model Objects",
+            "href":"using-prism-model-objects"
+         },
+         {
+            "name":"Listening for Events with ModelEvent",
+            "href":"listening-for-events-with-modelevent-"
+         }
+      ],
+      "children":[
+         {
+            "name":"Client API Documentaion",
+            "external":true,
+            "href":"../docs"
+         }
+      ]
+   },
+   {
+      "name":"REST Explorer",
+      "active":true,
+      "markdown":"markdown/restexplorer.md",
+      "links":[
+         {
+            "name":"Services",
+            "href":"services"
+         },
+         {
+            "name":"RPC Method Introspection",
+            "href":"rpc-method-introspection"
+         },
+         {
+            "name":"REST Resource Metadata",
+            "href":"rest-resource-metadata"
+         },
+         {
+            "name":"REST Get",
+            "href":"rest-get"
+         },
+         {
+            "name":"REST Put",
+            "href":"rest-put"
+         },
+         {
+            "name":"REST Post",
+            "href":"rest-post"
+         },
+         {
+            "name":"REST Delete",
+            "href":"rest-delete"
+         }
+      ]
+   },
+   {
+      "name":"Hands On",
+      "active":true,
+      "markdown":"markdown/handson.md",
+      "isCollapsed":true,
+      "links":[
+         {
+            "name":"UI Themes",
+            "href":"client-model-objects"
+         },
+         {
+            "name":"Dependency Injection or Inversion of Control",
+            "href":"dependency-injection-or-inversion-of-control"
+         },
+         {
+            "name":"Using Prism Model Objects",
+            "href":"using-prism-model-objects"
+         },
+         {
+            "name":"Listening for Events with ModelEvent",
+            "href":"listening-for-events-with-modelevent-"
+         }
+      ],
+      "children":[
+         {
+            "name":"UI Themes - Hands On 1",
+            "markdown":"markdown/uithemes-lesson1.md",
+            "links":[
+               {
+                  "name":"Summary",
+                  "href":"summary"
+               },
+               {
+                  "name":"customer.css",
+                  "href":"customer-css"
+               },
+               {
+                  "name":"Backgrounds",
+                  "href":"backgrounds"
+               },
+               {
+                  "name":"Logo",
+                  "href":"logo"
+               },
+               {
+                  "name":"Changing Title Colors",
+                  "href":"changing-title-colors"
+               },
+               {
+                  "name":"Menu Screens",
+                  "href":"menu-screens"
+               },
+               {
+                  "name":"Hiding Elements",
+                  "href":"hiding-elements"
+               },
+               {
+                  "name":"Button Colors",
+                  "href":"button-colors"
+               },
+               {
+                  "name":"Spacing",
+                  "href":"spacing"
+               },
+               {
+                  "name":"Appendix A: Capturing a CSS Selector",
+                  "href":"appendix-a--capturing-a-css-selector"
+               }
+            ]
+         }
+      ]
+   }
+]

@@ -1,0 +1,88 @@
+<div class="panel panel-default" style="margin-bottom: 0">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <!-- Default panel contents -->
+  <div class="panel-heading">
+    <h4 data-translate="6331">Edit Currency</h4>
+  </div>
+  <div class="panel-body" style="padding: 1em;">
+    <form name="currencyeditform">
+      <div class="row form-group">
+        <div class="col-xs-3">
+            <label for="name" data-translate="1636">Name</label>
+        </div>
+        <div class="col-xs-9">
+            <input type="text" id="name" maxlength="30" class="form-control" ng-model="currency.currencyname">
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-3">
+            <label for="abbreviation" data-translate="6326">Abbreviation (3 Char MAX, Required)</label>
+        </div>
+        <div class="col-xs-9">
+            <input type="text" id="abbreviation" required class="form-control" ng-model="currency.alphabeticcode" ng-disabled="currency.internalflag">
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-3">
+            <label for="discrepancy" data-translate="3695">Discrepancy</label>
+        </div>
+        <div class="col-xs-9">
+            <input type="number" decimal-precision nums="12,4" mymodel="currency.discrepancy" maxlength="17" id="discrepancy" class="form-control" ng-model="currency.discrepancy">
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-3">
+            <label for="rounding" data-translate="1685">Rounding</label>
+        </div>
+        <div class="col-xs-9">
+            <rp-select-input name="rounding" id="rounding" ng-model="currency.rounding" key-string="'name'" value-key="'value'" repeater-data="roundings">
+              </rp-select-input>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-3">
+            <label for="decimals" data-translate="6327">Decimals</label>
+        </div>
+        <div class="col-xs-9">
+            <rp-select-input name="decimals" id="decimals" ng-model="currency.decimals" key-string="'name'" value-key="'value'" repeater-data="decimals">
+              </rp-select-input>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-3">
+            <label for="loyaltyrate" data-translate="6328">Loyalty Rate</label>
+        </div>
+        <div class="col-xs-9">
+            <input type="number" decimal-precision nums="12,4" mymodel="currency.ltyrate" maxlength="17" id="loyaltyrate" class="form-control" ng-model="currency.ltyrate">
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-3">
+            <label data-translate="586">Active</label>
+        </div>
+        <div class="col-xs-9">
+            <input type="checkbox" class="large-input-field" ng-model="currency.active" ng-checked="currency.active">
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel-footer">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="pull-right">
+          <button type="button" class="btn btn-default" ng-disabled="currencyeditform.$invalid" ng-click="update()"><span data-translate="1514">Save & Exit</span></button>
+          <button type="button" class="btn btn-default" ng-click="close()"><span data-translate="0.1">Exit</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

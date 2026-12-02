@@ -1,0 +1,59 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<form name="form.name" id="giftReceiptForm" class="form-horizontal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <div class="row">
+        <div class="col-xs-12">
+          <h4 data-translate="3340">Gift Receipt Items</h4>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="container-fluid">
+        <div class="row top-margin">
+          <div class="col-xs-6 text-left">
+            <span data-translate="3341">Select one or more items for a gift receipt.</span>
+          </div>
+          <div class="col-xs-6 text-right" ng-show="total_gift_quantity===0">
+            <button type="button" class="btn btn-sm btn-default" data-translate="971" ng-click="selectAllItems(true)">
+              Select All
+            </button>
+          </div>
+          <div class="col-xs-6 text-right" ng-hide="total_gift_quantity===0">
+            <button type="button" class="btn btn-sm btn-default" data-translate="6771" ng-click="selectAllItems(false)">
+              Unselect All
+            </button>
+          </div>
+        </div>
+
+        <div class="row top-margin">
+          <div class="col-xs-12">
+            <div id="transactionItems" class="MediumResultsPane autoOverflow height63">
+              <div class="list-group col-xs-12">
+                <documentitem template="gift-receipt-template.htm"></documentitem>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="container-fluid">
+        <div class="row">
+          <gift-receipt1to1-button></gift-receipt1to1-button>
+          <gift-receipt-all-button></gift-receipt-all-button>
+          <gift-receipt-selected-button></gift-receipt-selected-button>
+          <gift-receipt-cancel-button></gift-receipt-cancel-button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>iosModalFix();</script>
+</form>

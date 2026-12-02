@@ -1,0 +1,20 @@
+<div class="row padding-5">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="col-xs-12">
+        <div class="row">
+            <select class="form-control" ng-disabled="paymentTerms.disable()" ng-change="paymentTerms.onPaymentTermChange($event)" ng-model="paymentTerms.selected" ng-options="term as term.name for term in paymentTerms.list"></select>
+        </div>
+        <br>
+        <div class="row padding-5" ng-if="paymentTerms.selected.childTemplate && paymentTerms.selected.contentReady">
+            <div ng-include="paymentTerms.selected.childTemplate"></div>
+        </div>
+    </div>
+</div>

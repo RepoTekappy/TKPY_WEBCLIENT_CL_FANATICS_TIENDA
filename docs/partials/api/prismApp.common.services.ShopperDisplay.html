@@ -1,0 +1,47 @@
+<h1><code ng:non-bindable="">ShopperDisplay</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-shopperdisplay-page"><p>Handles sending data to the shopper display associated with the current workstation.</p>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_clear">Clear()</h3>
+<div class="clear"><div class="prismapp-common-services-shopperdisplay-clear-page"><p>Clears all of the messages on the selected shopper display.<br /></p>
+<pre><code class="lang-js">ShopperDisplay.Clear();
+</code></pre>
+</div><h5 id="methods_clear_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="prismapp-common-services-shopperdisplay-clear-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_exists">Exists()</h3>
+<div class="exists"><div class="prismapp-common-services-shopperdisplay-exists-page"><p>Checks if the sessionsStorage value for isShopperDisplay is set and returns its value.  If the value
+is not set, it contacts /v1/rest/shopperdisplay to see if the hardware has been registered with the proxy
+and sets the isShopperDisplay sessionStorage value based on the result.</p>
+</div><h5 id="methods_exists_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="prismapp-common-services-shopperdisplay-exists-page"><p>Promise object representing the result of the check</p>
+</div></td></tr></table><h4 id="methods_exists_example">Example</h4>
+<div class="example"><div class="prismapp-common-services-shopperdisplay-exists-page"><pre><code class="lang-js">ShopperDisplay.Exists();
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_redraw">Redraw()</h3>
+<div class="redraw"><div class="prismapp-common-services-shopperdisplay-redraw-page"><p>Redraws the shopper display</p>
+</div><h5 id="methods_redraw_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="prismapp-common-services-shopperdisplay-redraw-page"><p>Promise object representing the result of the notification</p>
+</div></td></tr></table><h4 id="methods_redraw_example">Example</h4>
+<div class="example"><div class="prismapp-common-services-shopperdisplay-redraw-page"><pre><code class="lang-js">ShopperDisplay.Redraw();
+</code></pre>
+</div></div>
+</div>
+</li>
+</ul>
+</div>
+<h2 id="example">Example</h2>
+<div class="example"><div class="prismapp-common-services-shopperdisplay-page"><h3 id="example_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js">prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;ShopperDisplay&#39;,
+ function($scope, ShopperDisplay){
+
+}]);
+</code></pre>
+</div></div>
+</div>

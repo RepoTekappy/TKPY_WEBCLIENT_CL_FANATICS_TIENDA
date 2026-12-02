@@ -1,0 +1,23 @@
+<div>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="row">
+        <div class="col-xs-12">
+            <resource-lookup action="$ctrl.actionObj" append-filter="$ctrl.appendFilter" end-point="'/api/backoffice/inventory'" external-bindings="$ctrl.resourceData" grid-name="'inventory'" grid-settings="$ctrl.gridOptions" sort="'description1,asc'" lookup-title="$ctrl.resourceTitle" on-search-column-selection="$ctrl.prepareColumns" show-active="true" top-include="'<inv-top-filters></inv-top-filters>'" append-cols="'active,invnquantity.sid,invnquantity.qty'">
+            </resource-lookup>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <action-button-bar action-bar="$ctrl.buttonBar"></action-button-bar>
+        </div>
+    </div>
+    <prism-ajax-loader loader-title="$ctrl.prismAjaxLoader.title" loader-message="$ctrl.prismAjaxLoader.message" ng-show="$ctrl.prismAjaxLoader.handler"></prism-ajax-loader>
+</div>

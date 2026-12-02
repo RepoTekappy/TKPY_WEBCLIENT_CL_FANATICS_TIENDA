@@ -1,0 +1,73 @@
+
+<div class="row">
+    <div class="col-xs-12">
+      <div class="well well-sm">
+        <div class="row">
+          <div class="col-xs-6">
+            <label class="control-label" data-translate="562">Subsidiary</label>
+            <rp-select-subsidiary ng-disabled="$ctrl.mode!=='read'" ng-model="$ctrl.mmc.sbssid" ng-change="$ctrl.changeSbs()"></rp-select-subsidiary>
+          </div>
+          <div class="col-xs-6">
+            <label class="control-label">
+              <span data-translate="7638">Load Configuration</span>
+            </label>
+              <rp-select-input ng-model="$ctrl.mmc" disable="$ctrl.mode!=='read'" required="true" ng-change="$ctrl.loadConfig()" default-obj="$ctrl.defaultConfig" repeater-data="$ctrl.MM.configList" key-string="'configname'"></rp-select-input>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+<div class="well well-sm text-center" ng-if="!$ctrl.sp.sid&&$ctrl.mode!=='new'">
+  <span class="glyphicon glyphicon-arrow-up"></span> <span data-translate="7737">Select a configuration, or create one with the "New" button below.</span><span class="glyphicon glyphicon-arrow-down"></span>
+</div>
+<div ng-if="$ctrl.sp.sid||$ctrl.mode==='new'">
+<fieldset ng-disabled="$ctrl.mode==='read'">
+<div class="row top-margin10">
+  <div class="col-xs-12">
+    <label class="control-label" data-translate="1113">Name</label>
+    <input type="text" class="form-control" ng-required="true" ng-model="$ctrl.mmc.configname">
+  </div>
+</div>
+<div class="row top-margin10">
+  <div class="col-xs-12">
+    <div class="row">
+      <div class="col-xs-8">
+        <label class="control-label" data-translate="7655">
+          Analysis Date Range
+        </label>
+      </div>
+      <div class="col-xs-4 text-right">
+        <button class="btn btn-success" ng-click="$ctrl.addDate()"><span class="glyphicon glyphicon-plus"></span></button>
+      </div>
+    </div>
+    <hr>
+    <div class="well well-sm text-center" ng-if="!$ctrl.mmc.autoconfigdates||$ctrl.mmc.autoconfigdates.length===0">
+      <em><span data-translate="7649">Add a date range by clicking the</span> <span class="glyphicon glyphicon-plus"></span> <span data-translate="6809">button above.</span></em>
+    </div>
+    <div class="well well-sm" ng-repeat="dt in $ctrl.mmc.autoconfigdates track by $index" ng-if="$ctrl.mmc.autoconfigdates&&$ctrl.mmc.autoconfigdates.length>0">
+      <div class="row form-group">
+        <div class="col-xs-10">
+          <rp-dynamic-date-picker form="$ctrl.MM.form" ng-disabled="$ctrl.mode==='read'" ng-required="true" number1="dt.number1" number2="dt.number2" date1="dt.date1" date2="dt.date2" date-type="dt.rangetype"></rp-dynamic-date-picker>
+        </div>
+        <div class="col-xs-2 text-right">
+          <button class="btn btn-danger" ng-click="$ctrl.removeDate($index);"><span class="glyphicon glyphicon-remove"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row top-margin10">
+  <div class="col-xs-6">
+    <label class="control-label" data-translate="4426">Stores</label>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <div ng-class="{'red-border':!$ctrl.MM.selectedSbs[0].accessallstores&&!$ctrl.MM.selectedStores.length}">
+    <sbs-store-list-selection form="$ctrl.MM.form" single-sbs="$ctrl.mmc.sbssid" store-model="$ctrl.MM.selectedStores" sbs-model="$ctrl.MM.selectedSbs" store-bindings="{sid:'storesid',subsidiary_sid:'sbssid'}" sbs-bindings="{sid:'sbssid'}" ng-if="!$ctrl.sbsChange&&$ctrl.MM.ready">
+    </sbs-store-list-selection>
+    </div>
+  </div>
+</div>
+</fieldset>
+</div>

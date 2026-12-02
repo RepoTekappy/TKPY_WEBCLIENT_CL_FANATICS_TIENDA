@@ -1,0 +1,132 @@
+<div class="panel panel-default content-panel to-panel" style="margin: 0px 0px 0px 0px;">
+  <div class="panel-heading">
+    <div class="row">
+      <div class="col-xs-2">
+        <h4 data-translate="5271">Transfer Order</h4>
+      </div>
+      <div class="col-xs-2">
+        <top-filter-change-button asklayout="2" ng-disabled=" $ctrl.doDisableTFButton()" on-close="$ctrl.updateTopFilter">
+        </top-filter-change-button>
+      </div>
+      <div class="col-xs-8">
+        <div class="row">
+          <div class="col-xs-4" ng-if="$ctrl.toActivateDate">
+            <label class="control-label" data-translate="5240">Active Date</label>
+            <!-- <date-input need to fix display></date-input> -->
+            <p class="input-group" ng-click="$ctrl.openCalendar($event)">
+                      <span class="input-group-btn">
+                          <button ng-disabled="$ctrl.disabled()" type="button" class="btn btn-default"><i class="glyphicon glyphicon-calendar"></i></button>
+                      </span>
+              <input type="button" class="form-control" datetime-picker="mediumDate" datepicker-options="$ctrl.toActivateDate.datepickerOptions" ng-model="$ctrl.toService.active.activatedate" value="{{($ctrl.toService.active.activatedate)?($ctrl.toService.active.activatedate | date:'mediumDate'):('973' | translate)}}" is-open="$ctrl.toActivateDate.open" enable-time="false" ng-disabled="$ctrl.disabled()">
+            </p>
+          </div>
+          <div class="col-xs-4">
+            <label class="control-label" data-translate="533">Created Date</label>
+            <div ng-disabled="$ctrl.disabled()" class="form-control">
+              {{($ctrl.toService.active.createddatetime)?($ctrl.toService.active.createddatetime | date:'medium'):'6264' | translate}}
+            </div>
+          </div>
+          <div class="col-xs-4">
+            <label class="control-label" data-translate="534">Last Edit Date</label>
+            <div ng-disabled="$ctrl.disabled()" class="form-control">
+              {{($ctrl.toService.active.modifieddatetime)?($ctrl.toService.active.modifieddatetime | date:'medium'):'6264' | translate}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col-xs-2">
+        <label data-translate="5243">TO Number</label>
+        <input ng-disabled="$ctrl.disabled()" type="text" ng-model="$ctrl.toService.active.tono" class="form-control">
+      </div>
+      <div class="col-xs-2">
+        <label data-translate="699">Associate</label>
+        <select-associate is-disabled="$ctrl.disabled()" ng-model="$ctrl.toService.active.clerksid"></select-associate>
+      </div>
+      <div class="col-xs-2">
+        <label data-translate="4160">From Store</label>:
+        <select-store is-disabled="true" store="$ctrl.toService.active.storesid" on-change="onStoreChangeEvent"></select-store>
+      </div>
+      <div class="col-xs-2" ng-hide="$ctrl.toService.active.refdoctype === 7">
+        <label data-translate="5244" style="width: 100%;padding-left: 5px;">PO#</label>
+        <div class="col-xs-9">
+          <input type="text" ng-disabled="$ctrl.disabled()" ng-blur="$ctrl.searchPO('blur', $event)" enter-blur ng-model="$ctrl.toService.active.refdocno" class="form-control">
+        </div>
+        <div class="col-xs-2">
+          <reference-po-button source="'TransferOrder'" disable="$ctrl.disabled()" on-resolve="$ctrl.handleOnPoLookupComplete"></reference-po-button>
+        </div>
+      </div>
+      <div class="col-xs-2" ng-show="$ctrl.toService.active.refdoctype === 7">
+        <label data-translate="7779" style="width: 100%;padding-left: 5px;">Voucher#</label>
+        <div class="col-xs-11">
+          <input type="text" ng-disabled="true" ng-blur="$ctrl.searchPO('blur', $event)" enter-blur ng-model="$ctrl.toService.active.refdocno" class="form-control">
+        </div>
+      </div>
+      <div class="col-xs-4">
+        <div class="row">
+          <div class="col-xs-6">
+            <ul class="list-group transfer-order-header">
+              <li class="list-group-item small">
+                <span class="badge">{{$ctrl.toService.active.totalassignqty}}</span>
+                <span data-translate="5245">Total Assigned</span>
+              </li>
+              <li class="list-group-item small">
+                <span class="badge">{{$ctrl.toService.active.totalsentqty}}</span>
+                <span data-translate="5246">Quantity Sent</span>
+              </li>
+            </ul>
+          </div>
+          <div class="col-xs-6">
+            <ul class="list-group transfer-order-header">
+              <li class="list-group-item small">
+                <span class="badge">{{$ctrl.toService.active.totalassignqty - $ctrl.toService.active.totalsentqty}}</span>
+                <span data-translate="5247">Total Due</span>
+              </li>
+              <li class="list-group-item small">
+                <span class="badge">{{$ctrl.toService.active.unfilledpctg}}</span>
+                <span data-translate="4022">Unfilled %</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row blue-bar form-group" style="margin-top:10px;padding:5px;">
+      <div class="col-xs-6">
+        <item-search ng-disabled="{{$ctrl.disabled()}}" ng-required="true"></item-search>
+      </div>
+      <div class="col-xs-6">
+        <to-advanced-item-lookup></to-advanced-item-lookup>
+        <!-- <advanced-item-lookup-button disable="!disable()" document-items="transferOrderItems.onDocument" editable-cells="true" items="state.advancedItemLookup.items" multiple-search="false" ></advanced-item-lookup-button> -->
+        <to-detail-button disable="$ctrl.disabled()" transfer-order="$ctrl.toService.active" on-close-event="onDetailsClosed"></to-detail-button>
+        <button type="button" class="btn btn-info" ng-disabled="$ctrl.mode!=='edit'||$ctrl.toService.selectedDocItems.length === 0" ng-click="$ctrl.removeItem()" data-translate="767">Remove Item</button>
+        <button class="btn btn-info" type="button" ng-disabled="$ctrl.toService.selectedDocItems.length!==1||$ctrl.mode!=='edit'" ng-click="$ctrl.itemDetails()">Item Details</button>
+        <button class="btn btn-info" type="button" ng-disabled="$ctrl.mode!=='edit'" ng-click="$ctrl.transferSlips()">Slips</button>
+        <!--<to-po-items-button disable="disable" transfer-order="transferOrder" on-close-event=""></to-po-items-button>-->
+      </div>
+      <div class="col-xs-3">
+      </div>
+    </div>
+    <div class="to-grid-container" style="padding-bottom:2px;padding-top:1px;background-color:#F0F0EE">
+      <div class="grid1-container" id="grid1_container">
+        <div ui-grid-resize-columns ui-grid-auto-resize ng-if="$ctrl.itemGridOptions" id="grid1" class="to-items-grid" ui-grid-cellnav ui-grid-pagination ui-grid-edit ui-grid-pinning ui-grid-selection ui-grid="$ctrl.itemGridOptions" external-scopes="gridHandlers"></div>
+      </div>
+      <div class="grid2-container" style="padding-left:30px;padding-bottom:2px;padding-top:1px;background-color:#F0F0EE;margin-top:10px;">
+        <div ui-grid-resize-columns ui-grid-auto-resize ng-if="$ctrl.allocationGridOptions" id="grid2" class="form-group" ui-grid-cellnav ui-grid-edit ui-grid-pinning ui-grid="$ctrl.allocationGridOptions" external-scopes="gridHandlers"></div>
+      </div>
+      <div class="text-center padding-10" style="background-color:#F0F0EE;">
+        <div class="well well-sm" ng-if="$ctrl.toService.numItemsLoading" style="padding-top:6px;padding-bottom:6px;margin:0;">
+          <span data-translate="3733">Processing Items</span> {{$ctrl.toService.numItemsLoading}} <span data-translate="2994">Remaining</span>
+        </div>
+        <paging-control ng-if="$ctrl.toService.active.torditem.length&&!$ctrl.resizing&&!$ctrl.toService.numItemsLoading" results-per-page="$ctrl.toService.getPageSize()" grid-reference="$ctrl.itemGridApi" call-back="$ctrl.changePage" total-records="$ctrl.toService.active.lineitems"></paging-control>
+      </div>
+    </div>
+  </div>
+</div>
+  <div class="row hidden-xs">
+    <to-button-bar ng-if="$ctrl.toService.active"></to-button-bar>
+  </div>
+  <prism-ajax-loader ng-if="state.prismAjaxLoader.handler" loader-title="state.prismAjaxLoader.title" loader-message="state.prismAjaxLoader.message"></prism-ajax-loader>

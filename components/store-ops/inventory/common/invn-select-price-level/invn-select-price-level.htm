@@ -1,0 +1,11 @@
+
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<rp-select-input suppress-translate="true" ng-if="$ctrl.priceLevels" ng-required="true" repeater-data="$ctrl.priceLevels" key-string="'pricelvlname'" default-obj="$ctrl.defaultObj" value-key="'sid'" form="$ctrl.form" ng-model="$ctrl.priceLevel" ng-change="$ctrl.OnChange()" ng-disabled="(!$ctrl.subsidiary || $ctrl.disable)" ng-blur="$ctrl.onBlur()">
+</rp-select-input>

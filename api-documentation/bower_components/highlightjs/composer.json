@@ -1,0 +1,35 @@
+/*
+==============================================================================================================
+
+Copyright © 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+*/
+
+{
+    "name": "components/highlightjs",
+    "description": "Highlight.js highlights syntax in code examples on blogs, forums and in fact on any web pages.",
+    "type": "component",
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Ivan Sagalaev",
+            "email": "maniac@softwaremaniacs.org",
+            "homepage": "http://softwaremaniacs.org"
+        }
+    ],
+    "extra": {
+        "component": {
+            "scripts": [
+                "highlight.pack.js"
+            ],
+            "files": [
+                "styles/*"
+            ],
+            "shim": {
+                "exports": "hljs"
+            }
+        }
+    }
+}

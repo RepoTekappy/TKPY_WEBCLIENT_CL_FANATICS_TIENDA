@@ -1,0 +1,96 @@
+<h1><code ng:non-bindable="">SideButtonsManager</code>
+<div><span class="hint">service in module <code ng:non-bindable="">Customizations</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="customizations-sidebuttonsmanager-page"><p>SideButtonsManager handles the registration of custom buttons that load within the sidebar when the Retail Pro button is clicked. This allows third party developers to add custom actions that can be performed in addition to the default actions provided by Prism.</p>
+<h3 id="description_usage">Usage</h3>
+<pre><code class="lang-js">SideButtonsManager.addButton({
+    label: &#39;Button 1&#39;,
+    icon: &#39;images/checked_32.png&#39;,
+    sections: [&#39;register&#39;, &#39;transactionRoot&#39;, &#39;transactionEdit&#39;],
+    handler:  function(NotificationService){
+        NotificationService.addAlert(&#39;This is a hello world message&#39;, &#39;HELLO WORLD!&#39;);
+    }
+});
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_addbutton">addButton(config)</h3>
+<div class="addbutton"><div class="sidebuttonsmanager-addbutton-page"><p>Registers a button to be rendered in the sidebar when the Retail Pro button is clicked.</p>
+</div><h5 id="methods_addbutton_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>config</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="sidebuttonsmanager-addbutton-page"><p>Object literal of configuration options for the button. Options are as follows:</p>
+<ul>
+<li><code>label</code> - {string} The text to use as the button label OR assign translation ID.</li>
+<li><code>icon</code> - {string} Optional icon path to use for the button. This path should be relative.</li>
+<li><code>sections</code> - {array} An array of sections that the button should be rendered to. Valid sections are:<ul>
+<li><code>register</code> - The home screen.</li>
+<li><code>customer</code> - The default screen used to view customer info.</li>
+<li><code>customer.edit</code> - The screen used to edit customer info.</li>
+<li><code>transactionRoot</code> - The screen used when no POS transaction is loaded.</li>
+<li><code>transactionView</code> - The screen used when viewing POS transaction.</li>
+<li><code>transactionEdit</code> - The screen used when editing POS transaction.</li>
+<li><code>transactionReturns</code> - The screen used when returning an item.</li>
+<li><code>transactionEditTender</code> - The screen used when tendering a POS transaction.</li>
+<li><code>transactionEditTenderMWTenderStatus</code> - The screen used when tendering a POS transaction using MerchantWarehouse.</li>
+<li><code>xout</code> - The screen used when running an xout report.</li>
+<li><code>zout</code> - The screen used when running non-structured zout.</li>
+<li><code>zoutopen</code> - The screen used when opening a register in structured zout.</li>
+<li><code>zoutclose</code> - The screen used when closing a register in structured zout.</li>
+<li><code>store-ops.home</code> - The screen used when viewing the Store Operations main page</li>
+<li><code>inventory2.lookup</code> - The screen used when viewing the Inventory Lookup screen</li>
+<li><code>inventory2.item</code> - The screen used when viewing an Inventory Item</li>
+<li><code>store-ops.po</code> - The screen used when viewing a new Purchase Order</li>
+<li><code>store-ops.receiving.new</code> - The screen used when creating a new Voucher</li>
+<li><code>store-ops.receiving.edit</code> - The screen used when editing an existing Voucher</li>
+<li><code>store-ops.receiving-batch</code> - The screen used when viewing Batch Receiving</li>
+<li><code>store-ops.vendor-invoices</code> - The screen used when viewing Vendor Invoices</li>
+<li><code>store-ops.pi</code> - The screen used when viewing the Physical Inventory</li>
+<li><code>store-ops.pisheet</code> - The screen used when viewing a PI Sheet</li>
+<li><code>store-ops.zones</code> - The screen used when viewing PI Zones</li>
+<li><code>store-ops.zone-sheet</code> - The screen used when viewing a PI Zone Sheet</li>
+<li><code>store-ops.transfers</code> - The screen used when creating a new Transfer Slip</li>
+<li><code>store-ops.adjmemo</code> - The screen used when creating a new Adjustment Memo</li>
+<li><code>promotions</code> - The screen used when viewing Promotions</li>
+<li><code>promotions.priorities</code> - The screen used when viewing Promotions Priorities</li>
+<li><code>promotions.general-details</code> - The screen used when viewing Promotions General Details</li>
+<li><code>promotions.activation-details</code> - The screen used when viewing Promotions Activation Details</li>
+<li><code>promotions.validation-rules</code> - The screen used when viewing Promotions Validation Rules</li>
+<li><code>promotions.reward-rules</code> - The screen used when when viewing Promotions Reward Rules</li>
+<li><code>vendor2.lookup</code> - The screen used when when viewing the Vendor Lookup screen</li>
+<li><code>vendor2.details</code> - The screen used when when viewing a Vendor</li>
+<li><code>dcs.lookup</code> - The screen used when viewing the Department Lookup screen</li>
+<li><code>dcs.details</code> - The screen used when viewing a Department</li>
+<li><code>transferorders</code> - The screen used when viewing the Transfer Order Lookup screen</li>
+<li><code>transferorder</code> - The screen used when viewing a Transfer Order</li>
+</ul>
+</li>
+<li><code>handler</code> - {function|array} Handler function or array annotation that will be invoked when the button is clicked.</li>
+</ul>
+<p><strong>valid handler formats:</strong></p>
+<p><strong>note:</strong> <em>the second or third option must be used if the code will be minified.</em></p>
+<pre><code class="lang-js">var myHandler = function(dependency_1, dependency_2, dependency_3){
+    //...
+};
+</code></pre>
+<pre><code class="lang-js">var myHandler = [&#39;dependency_1&#39;, &#39;dependency_2&#39;, &#39;dependency_3&#39;,
+    function(dependency_1, dependency_2, dependency_3) {
+        //...
+    }
+];
+</code></pre>
+<pre><code class="lang-js">var handlers = function(dependency_1, dependency_2, dependency_3) {
+    //...
+};
+
+handler.$inject = [
+    &#39;dependency_1&#39;,
+    &#39;dependency_2&#39;,
+    &#39;dependency_3&#39;
+];
+</code></pre>
+</div></td></tr></tbody></table></div>
+</li>
+</ul>
+</div>
+</div>

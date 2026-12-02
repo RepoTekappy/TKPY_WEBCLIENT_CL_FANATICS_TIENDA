@@ -1,0 +1,292 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div ng-controller="ACStoreController">
+  <ng-form name="ac_edit" style="background-color:none;" id="ac_edit" novalidate="novalidate">
+    <div class="modalouter">
+      <div class="modal-header">
+        <h3>Edit Store</h3>
+      </div>
+      <div class="modal-body form-group">
+        <uib-tabset>
+          <uib-tab ng-click="activeTabButton.name='General'" heading="{{'685' | translate}}">
+            <div class="row">
+              <div class="col-xs-6">
+                <div class="panel panel-default">
+                  <div class="panel-heading" data-translate="561">
+                    Store Information
+                  </div>
+                  <div class="panel-body">
+                    <div class="row">
+                      <div class="col-xs-2">
+                        <label for="storeNumber" class="control-label" data-translate="1635">Number:</label>
+                      </div>
+                      <div class="col-xs-6">
+                        <label for="storeName" class="control-label" data-translate="1636">Name:</label>
+                      </div>
+                      <div class="col-xs-4">
+                        <label for="storeActive" class="control-label" data-translate="586">Active"</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-2">
+                        <input class="form-control" id="storeNumber" readonly="readonly" numberonly="numberonly" maxlength="3" required="required" ng-model="activeStore.store_number" type="text">
+                      </div>
+                      <div class="col-xs-6">
+                        <input class="form-control" maxlength="40" id="storeName" required="required" ng-model="activeStore.store_name" type="text">
+                      </div>
+                      <div class="col-xs-4">
+                        <input id="storeActive" type="checkbox" ng-model="activeStore.active">
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <label for="storeCode" class="control-label" data-translate="563">Store Code:</label>
+                      </div>
+                      <div class="col-xs-6">
+                        <label for="storeCode" class="control-label" data-translate="4491">Global Store Code:</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <input id="storeCode" maxlength="4" class="form-control" required="required" ng-model="activeStore.store_code" type="text">
+                      </div>
+                      <div class="col-xs-6">
+                        <input id="globalStoreCode" maxlength="10" class="form-control" ng-model="activeStore.global_store_code" type="text">
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <label for="address1" class="control-label" data-translate="536">Address 1:</label>
+                      </div>
+                      <div class="col-xs-6">
+                        <label for="address4" class="control-label" data-translate="1637">Address 4:</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <input class="form-control" maxlength="40" type="text" ng-model="activeStore.address1" id="address1">
+                      </div>
+                      <div class="col-xs-6">
+                        <input class="form-control" maxlength="40" type="text" ng-model="activeStore.address4" id="address4">
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <label for="address2" class="control-label" data-translate="538">Address 2:</label>
+                      </div>
+                      <div class="col-xs-6">
+                        <label for="address5" class="control-label" data-translate="1638">Address 5:</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <input class="form-control" maxlength="40" type="text" ng-model="activeStore.address2" id="address2">
+                      </div>
+                      <div class="col-xs-6">
+                        <input class="form-control" maxlength="40" type="text" ng-model="activeStore.address5" id="address5">
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <label for="address3" class="control-label" data-translate="540">Address 3:</label>
+                      </div>
+                      <div class="col-xs-6">
+                        <label for="address6" class="control-label" data-translate="2082">Address 6:</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <input class="form-control" type="text" maxlength="40" ng-model="activeStore.address3" id="address3">
+                      </div>
+                      <div class="col-xs-6">
+                        <input class="form-control" maxlength="40" type="text" ng-model="activeStore.address6" id="address6">
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <label for="address3" class="control-label" data-translate="7406">Fiscal Code:</label>
+                      </div>
+                      <div class="col-xs-6">
+                        <label for="address3" class="control-label"><span data-translate="7692">Store Type</span>:</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <input id="fiscalcode" class="form-control" type="text" maxlength="40" ng-model="activeStore.fiscal_code">
+                      </div>
+                      <div class="col-xs-6">
+                        <store-type-selection sbssid="activeStore.subsidiary_sid" ng-model="activeStore.store_type_sid" originalsid="originaltype"></store-type-selection>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-4">
+                        <label for="postalCode" class="control-label" data-translate="541">Postal Code:</label>
+                        <input type="text" class="form-control" maxlength="10" ng-model="activeStore.zip" id="postalCode">
+                      </div>
+                      <div class="col-sm-4">
+                        <label for="phone1" class="control-label" data-translate="1640">Phone 1:</label>
+                        <input class="form-control" maxlength="15" type="text" ng-model="activeStore.phone1" id="phone1">
+                      </div>
+                      <div class="col-sm-4">
+                        <label for="phone2" class="control-label" data-translate="1641">Phone 2</label>
+                        <input class="form-control" maxlength="15" type="text" ng-model="activeStore.phone2" id="phone2">
+                      </div>
+                    </div>
+                    <div class="row form-group">
+                      <div class="col-sm-12">
+                        <label for="serverAddress" class="control-label" data-translate="1021">Server Address</label>:
+                        <input type="text" class="form-control" ng-model="activeStore.server_address" id="serverAddress">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-sm-4">
+
+                  </div>
+                  <div class="col-sm-4">
+
+                  </div>
+                  <div class="col-sm-4">
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xs-6">
+                <div class="panel panel-default">
+                  <div class="panel-heading" data-translate="1646">
+                    Override Global Settings
+                  </div>
+                  <div class="panel-body">
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <label for="subsidiary" class="control-label" data-translate="562">Subsidiary:</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <select id="subsidiary" class="form-control" required="required" ng-change="changeSubsidiary();" disabled="disabled" ng-model="activeStore.subsidiary_sid" ng-options="s.sid as s.subsidiary_name for s in subsidiaries">
+                          <!--option value=""></option-->
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <label for="tax_area_1" class="control-label" data-translate="1642">Tax Area 1</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <select id="tax_area_1" ng-model="activeStore.tax_area_sid" ng-options="s.sid as s.tax_area_name for s in TaxAreas" class="form-control">
+                          <option style="display:none" value data-translate="1643">Select a Tax Area...</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <label for="tax_area_2" class="control-label" data-translate="1644">Tax Area 2</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <select id="tax_area_2" class="form-control" ng-model="activeStore.tax_area2_sid" ng-options="s.sid as s.tax_area_name for s in TaxAreas">
+                          <option style="display:none" value data-translate="1643">Select a Tax Area...</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <label for="price_level" class="control-label" data-translate="1645">Price Level</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <select id="price_level" ng-model="activeStore.active_price_level_sid" ng-options="s.sid as s.pricelvlname for s in PriceLevels" class="form-control">
+                          <option style="display:none" value data-translate="1643">Select a Price Level...</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xs-6">
+                <div class="panel panel-default">
+                  <div class="panel-heading" data-translate="4961"> UDF Fields </div>
+                  <div class="panel-body">
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <label for="udf1" class="control-label" data-translate="567">UDF 1:</label>
+                      </div>
+                      <div class="col-xs-6">
+                        <label for="udf4" class="control-label" data-translate="1097">UDF 4:</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <input id="udf1" class="form-control" maxlength="50" type="text" ng-model="activeStore.udf1_string">
+                      </div>
+                      <div class="col-xs-6">
+                        <input id="udf4" class="form-control" maxlength="50" type="text" ng-model="activeStore.udf4_string">
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <label for="udf2" class="control-label" data-translate="568">UDF 2:</label>
+                      </div>
+                      <div class="col-xs-6">
+                        <label for="udf5" class="control-label" data-translate="3170">UDF 5:</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <input id="udf2" class="form-control" maxlength="50" type="text" ng-model="activeStore.udf2_string">
+                      </div>
+                      <div class="col-xs-6">
+                        <input id="udf5" class="form-control" maxlength="50" type="text" ng-model="activeStore.udf5_string">
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <label for="udf3" class="control-label" data-translate="569">UDF 3:</label>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <input id="udf3" class="form-control" type="text" maxlength="50" ng-model="activeStore.udf3_string">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </uib-tab>
+          <uib-tab ng-click="activeTabButton.name='Sequencing'" heading="{{'2465' | translate}}">
+            <div ng-include="viewPath + 'ac-sequence-edit-partial.htm'"></div>
+          </uib-tab>
+        </uib-tabset>
+      </div>
+      <div class="row">
+        <div class="row-md-12"> </div>
+      </div>
+      <div ng-show="activeTabButton.name==='General'" class="modal-footer">
+        <div class="row">
+          <div class="col-xs-8">
+             
+          </div>
+          <div class="col-xs-4">
+            <button type="button" class="btn btn-default" ng-disabled="!ac_edit.$valid" ng-click="saveStore();$close();"><span data-translate="1514">Save &amp; Exit</span></button>
+            <button type="button" class="btn btn-default" ng-click="closeOnly();"><span data-translate="0.1">Exit</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-form>
+</div>

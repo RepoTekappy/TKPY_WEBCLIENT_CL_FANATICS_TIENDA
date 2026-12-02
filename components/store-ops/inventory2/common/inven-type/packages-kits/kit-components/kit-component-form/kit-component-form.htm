@@ -1,0 +1,21 @@
+<ng-form name="$ctrl.form">
+<div class="modal-content">
+  <div class="modal-header">
+    <h3 data-translate="7789">Packages & Kits</h3>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-xs-12">
+        <label class="control-label" data-translate="7022">
+          Component Name
+        </label>
+        <input type="text" max-length="30" ng-required="true" class="form-control" ng-model="$ctrl.component.cmpntname">
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer text-right">
+    <button class="btn btn-default" ng-disabled="!$ctrl.form.$valid" ng-click="$ctrl.save()" data-translate="547">Save</button>
+    <button class="btn btn-default" ng-click="$ctrl.close()" data-translate="583">Close</button>
+  </div>
+</div>
+</ng-form>

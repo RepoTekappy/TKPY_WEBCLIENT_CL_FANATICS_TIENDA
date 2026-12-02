@@ -1,0 +1,89 @@
+<h1><code ng:non-bindable="">CashDrawer</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-cashdrawer-page"><p>Service that handles Cash Drawer operations.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;CashDrawer&#39;,
+ function($scope, CashDrawer){
+
+}]);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_getdrawers">getDrawers(params)</h3>
+<div class="getdrawers"><div class="cashdrawer-getdrawers-page"><p>Gets a list of the cash drawers associated with the current workstation.</p>
+</div><h5 id="methods_getdrawers_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="cashdrawer-getdrawers-page"><p>object literal of parameters <code>{ filter: &#39;sid,eq,123&#39;,cols:&#39;*&#39;,sort:&#39;field1,field2&#39;}</code>  (optional)</p>
+</div></td></tr></tbody></table><h5 id="methods_getdrawers_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="cashdrawer-getdrawers-page"><p>Promise object representing the result of the operation.</p>
+</div></td></tr></table><h4 id="methods_getdrawers_example">Example</h4>
+<div class="example"><div class="cashdrawer-getdrawers-page"><h5 id="methods_getdrawers_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       CashDrawer.getDrawers(params);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_getsingledrawer">getSingleDrawer(drawerSid, columns)</h3>
+<div class="getsingledrawer"><div class="cashdrawer-getsingledrawer-page"><p>Gets the properties of a specific cash drawer. Generates an HTTP GET request to the endpoint /cashdrawer/:sid</p>
+</div><h5 id="methods_getsingledrawer_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>drawerSid</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="cashdrawer-getsingledrawer-page"><ul>
+<li>String containing the sid of the drawer to retrieve.</li>
+</ul>
+</div></td></tr><tr><td>columns</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="cashdrawer-getsingledrawer-page"><ul>
+<li>Comma separated list of columns to retrieve .</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_getsingledrawer_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="cashdrawer-getsingledrawer-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table><h4 id="methods_getsingledrawer_example">Example</h4>
+<div class="example"><div class="cashdrawer-getsingledrawer-page"><h5 id="methods_getsingledrawer_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       CashDrawer.getSingleDrawer(drawerSid,columns);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_isdraweropen">isDrawerOpen(drawerSid)</h3>
+<div class="isdraweropen"><div class="cashdrawer-isdraweropen-page"><p>Issues a query to get the isOpen property of the specified cash drawer. Generates an HTTP GET request to the endpoint /cashdrawer/:sid</p>
+</div><h5 id="methods_isdraweropen_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>drawerSid</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="cashdrawer-isdraweropen-page"><ul>
+<li>String containing the sid of the drawer to check.</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_isdraweropen_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="cashdrawer-isdraweropen-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table><h4 id="methods_isdraweropen_example">Example</h4>
+<div class="example"><div class="cashdrawer-isdraweropen-page"><h5 id="methods_isdraweropen_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       CashDrawer.isDrawerOpen(drawerSid);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_exists">Exists(drawerSid)</h3>
+<div class="exists"><div class="exists-page"><p>Checks sessionStorage to see if entry for isCashDrawer exists, if not calls v1/rest/cashdrawer
+to check if the hardware is registered with the proxy, then sets the sessionStorage entry for
+isCashDrawer with the response;</p>
+</div><h5 id="methods_exists_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>drawerSid</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="exists-page"><ul>
+<li>String containing the sid of the drawer to check.</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_exists_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="exists-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table><h4 id="methods_exists_example">Example</h4>
+<div class="example"><div class="exists-page"><h5 id="methods_exists_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       CashDrawer.popDrawer(drawerSid);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_popdrawer">PopDrawer(drawerSid)</h3>
+<div class="popdrawer"><div class="popdrawer-page"><p>Issues a request to open the primary cash drawer. Generates an HTTP PUT request to the
+endpoint /cashdrawer/:sid. Initiates a recurring check to see if the drawer is still open
+and displays an alert if it is. The initial check runs after 20 seconds and then repeats
+every 16 seconds thereafter until the drawer is closed.</p>
+</div><h5 id="methods_popdrawer_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>drawerSid</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="popdrawer-page"><ul>
+<li>String containing the sid of the drawer to check.</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_popdrawer_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="popdrawer-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table><h4 id="methods_popdrawer_example">Example</h4>
+<div class="example"><div class="popdrawer-page"><h5 id="methods_popdrawer_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       CashDrawer.popDrawer(drawerSid);
+</code></pre>
+</div></div>
+</div>
+</li>
+</ul>
+</div>
+</div>

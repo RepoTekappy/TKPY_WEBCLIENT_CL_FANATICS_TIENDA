@@ -1,0 +1,81 @@
+<h1><code ng:non-bindable="">ReceivingVoucherTools</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-receivingvouchertools-page"><p>Service that handles Receiving and Voucher operations.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;ReceivingVoucherTools&#39;,
+ function($scope, ReceivingVoucherTools){
+
+}]);
+</code></pre>
+</div></div>
+<h2 id="dependencies">Dependencies</h2>
+<ul class="dependencies"><li><code ng:non-bindable=""><a href="#/api/ng.$q">$q</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$http">$http</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$translate">$translate</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.SharedData">SharedData</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.ResourceNotification">ResourceNotification</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.ModelService">ModelService</a></code>
+</li>
+</ul>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_generatetofromvoucher">generateToFromVoucher(voucher)</h3>
+<div class="generatetofromvoucher"><div class="receivingvouchertools-generatetofromvoucher-page"><p>Generates a Transfer Order from the specified Voucher<br /></p>
+<h4 id="methods_generatetofromvoucher_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       ReceivingVoucherTools.generateToFromVoucher(voucher);
+</code></pre>
+</div><h5 id="methods_generatetofromvoucher_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>voucher</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="receivingvouchertools-generatetofromvoucher-page"><p>specified voucher object</p>
+</div></td></tr></tbody></table><h5 id="methods_generatetofromvoucher_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="receivingvouchertools-generatetofromvoucher-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_incrementitemqty">incrementItemQty(item, qty)</h3>
+<div class="incrementitemqty"><div class="receivingvouchertools-incrementitemqty-page"><p>Increases the quantity of the specified voucher item by the amount included<br /></p>
+<h4 id="methods_incrementitemqty_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       ReceivingVoucherTools.incrementItemQty(item,qty);
+</code></pre>
+</div><h5 id="methods_incrementitemqty_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="receivingvouchertools-incrementitemqty-page"><p>specified item object</p>
+</div></td></tr><tr><td>qty</td><td><a href="" class="label type-hint type-hint-integer">integer</a></td><td><div class="receivingvouchertools-incrementitemqty-page"><p>amount to increase qty by</p>
+</div></td></tr></tbody></table><h5 id="methods_incrementitemqty_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="receivingvouchertools-incrementitemqty-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_reduceitemqty">reduceItemQty(item, qty)</h3>
+<div class="reduceitemqty"><div class="receivingvouchertools-reduceitemqty-page"><p>Decreases the quantity of the specified voucher item by the amount included<br /></p>
+<h4 id="methods_reduceitemqty_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       ReceivingVoucherTools.reduceItemQty(item,qty);
+</code></pre>
+</div><h5 id="methods_reduceitemqty_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="receivingvouchertools-reduceitemqty-page"><p>specified item object</p>
+</div></td></tr><tr><td>qty</td><td><a href="" class="label type-hint type-hint-integer">integer</a></td><td><div class="receivingvouchertools-reduceitemqty-page"><p>amount to reduce qty by</p>
+</div></td></tr></tbody></table><h5 id="methods_reduceitemqty_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="receivingvouchertools-reduceitemqty-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_removeitemfromvoucher">removeItemFromVoucher(item)</h3>
+<div class="removeitemfromvoucher"><div class="receivingvouchertools-removeitemfromvoucher-page"><p>Removes the specified item from its voucher<br /></p>
+<h4 id="methods_removeitemfromvoucher_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       ReceivingVoucherTools.removeItemFromVoucher(item);
+</code></pre>
+</div><h5 id="methods_removeitemfromvoucher_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="receivingvouchertools-removeitemfromvoucher-page"><p>specified item object</p>
+</div></td></tr></tbody></table><h5 id="methods_removeitemfromvoucher_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="receivingvouchertools-removeitemfromvoucher-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_updateitemfromvoucher">updateItemFromVoucher(item, field, value)</h3>
+<div class="updateitemfromvoucher"><div class="receivingvouchertools-updateitemfromvoucher-page"><p>Update the value of an indicated field on the specified voucher item<br /></p>
+<h4 id="methods_updateitemfromvoucher_usage-example">Usage Example</h4>
+<pre><code class="lang-js">       ReceivingVoucherTools.updateItemFromVoucher(item,field,value);
+</code></pre>
+</div><h5 id="methods_updateitemfromvoucher_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="receivingvouchertools-updateitemfromvoucher-page"><p>specified item object</p>
+</div></td></tr><tr><td>field</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="receivingvouchertools-updateitemfromvoucher-page"><p>name of the field to update</p>
+</div></td></tr><tr><td>value</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="receivingvouchertools-updateitemfromvoucher-page"><p>value to place in the field</p>
+</div></td></tr></tbody></table><h5 id="methods_updateitemfromvoucher_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="receivingvouchertools-updateitemfromvoucher-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

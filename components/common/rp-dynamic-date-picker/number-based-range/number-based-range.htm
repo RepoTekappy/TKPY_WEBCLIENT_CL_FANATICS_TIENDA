@@ -1,0 +1,28 @@
+<ng-form name="$ctrl.form">
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h4>Enter Values</h4>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col-xs-6">
+        <span class="input-group">
+          <input type="number" ng-required="true" ng-model="$ctrl.number1" class="form-control">
+          <span class="input-group-addon">{{$ctrl.range}}</span>
+        </span>
+      </div>
+      <div class="col-xs-6">
+        <span class="input-group">
+          <span class="input-group-addon">Starting</span>
+          <input type="number" ng-required="true" ng-model="$ctrl.number2" class="form-control">
+          <span class="input-group-addon">{{$ctrl.range}} ago</span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="panel-footer text-right">
+    <button class="btn btn-default" ng-disabled="!$ctrl.form.$valid" ng-click="$ctrl.done()">OK</button>
+    <button class="btn btn-warning" ng-click="$ctrl.close()">Cancel</button>
+  </div>
+</div>
+</ng-form>

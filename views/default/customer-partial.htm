@@ -1,0 +1,108 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="pref_form" ng-controller="formStatEmitter" class="pref_form">
+    <div class="col-xs-12" ng-controller="selectMultipleCheckboxGrid">
+        <div class="row">
+            <div class="col-xs-4">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                                <label>
+                                    <input type="checkbox" ng-model="pData.customer_general_allow_duplicate_cust_ids.value">
+                                    <span data-translate="1100">Allows duplicate customer IDS</span>
+                                </label>
+                            </li>
+                            <li class="list-group-item" ng-show="false">
+                                <label>
+                                <input type="checkbox" ng-model="pData.customer_general_allow_duplicate_cust_names.value">
+                                <span data-translate="1101">Allow duplicate customer names</span>
+                                </label>
+                            </li>
+                            <li class="list-group-item">
+                              <label>
+                                <input type="checkbox" ng-model="pData.customer_general_append_installation_id_to_custid.value">
+                                <span data-translate="5938">Append Installation ID to Customer ID</span>
+                              </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="col-xs-4">
+              <!-- Removed for 18634, check limits are not supported
+                <div class="row form-group">
+                    <div class="col-xs-12">
+                        <label class="control-label" data-translate="1103">Default Check Limit</label>
+                        <input type="text" class="numberonly form-control" length="4" ng-model="pData.customer_security_check_limit.value">
+                    </div>
+                </div>
+                -->
+                <div class="row">
+                    <div class="col-xs-12">
+                        <label class="control-label" data-translate="1104">Default Customer Share Type</label>
+                        <select class="form-control form-group" ng-model="pData.customer_general_customer_share_type.value">
+                            <option value="-1" data-translate="1361">None</option>
+                            <option value="0" data-translate="1106">Local</option>
+                            <option value="1" data-translate="1107">Global</option>
+                            <option value="2" data-translate="565">Region</option>
+                            <option value="3" data-translate="1109">Not Shared</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <label class="control-label">
+                            <span data-translate="3755">Apply Customer Tax Areas For</span>
+                        </label>
+                        <select class="form-control" ng-model="pData.taxes_apply_customer_tax_areas.value" ng-options="area.val as area.name | translate for area in [{val:'bill_to', name:'3756'},{val:'ship_to', name:'3757'}, {val:'all', name:'3758'}]"></select>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="col-xs-4">
+                <div class="row form-group">
+                    <div class="col-xs-12">
+                        <label class="control-label">
+                            <input type="checkbox" ng-model="pData.customer_history_prism_source.value">
+                            <span data-translate="4335">Use Prism for Customer History Source</span>
+                        </label>
+                    </div>
+                    <div class="col-xs-12">
+                        <label class="control-label" data-translate="4336">Retail Pro 9 Database</label>
+                        <input type="text" class="form-control" ng-model="pData.customer_history_v9_database.value" ng-disabled="toBoolean(pData.customer_history_prism_source.value)">
+                    </div>
+                </div>
+            </div> -->
+<!--             <div class="col-xs-4">
+    <label class="control-label">
+        <input type="checkbox"  ng-model="pData.prompt_for_customer_share_type.value" /> <span data-translate="2434">Prompt for customer share type</span>
+    </label>
+</div> -->
+            <div class="col-xs-4">
+                <h4 data-translate="1126">New Customer Required Fields</h4>
+                <table class="table table-responsive table-bordered table-striped table-centered">
+                    <thead class="ac_table">
+                    <tr>
+                        <th data-translate="1127">Customer Field</th>
+                        <th data-translate="1128">Required</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="grid_row{{$index%2}}" ng-repeat="item in customerRequiredFields">
+                        <td class="align-left">{{item.txt| translate}}</td>
+                        <td><input type="checkbox" ng-model="nothing" ng-click="toggleSelectMultipleCheckbox($event,item.val,customer_required_fields,pData.customer_general_new_cust_required_fields);" ng-checked="isCheckBoxSelected(item.val,customer_required_fields)"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</ng-form>

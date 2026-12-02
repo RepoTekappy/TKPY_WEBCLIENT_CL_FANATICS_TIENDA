@@ -1,0 +1,17 @@
+<span>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<button class="btn btn-lg btn-default" ng-if="!disbursements.isEdit" data-permission="editformerdisbursement" ng-click="toggleEdit()" type="button">
+  <span data-translate="774">Edit</span>
+</button>
+<button ng-if="disbursements.isEdit" class="btn btn-lg btn-default" ng-click="toggleEdit()" type="button">
+  <span data-translate="1.2">Cancel</span>
+</button>
+</span>

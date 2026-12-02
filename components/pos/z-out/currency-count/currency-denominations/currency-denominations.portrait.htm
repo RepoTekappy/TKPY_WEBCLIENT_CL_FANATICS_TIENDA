@@ -1,0 +1,35 @@
+<div class="row" style="font-size: 1em">
+  <div class="col-xs-4">
+    <label class="control-label" data-translate="1831">Denomination</label>
+  </div>
+  <div class="col-xs-5 text-center">
+    <label class="control-label" data-translate="1832">Count</label>
+  </div>
+  <div class="col-xs-3 text-center">
+    <label class="control-label" data-translate="979">Total</label>
+  </div>
+</div>
+<div style="height:30vh; overflow:auto; overflow-x: hidden">
+  <div class="row" style="border-bottom:solid 1px #CCCCCC;padding-bottom:5px;padding-top:5px;font-size:.8em" ng-class="{'alt-bg':$index%2, 'lightgrey-bg': !($index%2)}" ng-repeat="d in $ctrl.zOut.activeCurrency.denominations">
+    <div class="col-xs-4">
+      {{d.denomination_name}}
+    </div>
+    <div class="col-xs-5 text-center">
+      <div class="btn-group col-xs-3">
+        <button ng-hide="$ctrl.zOut.entryMode===2" ng-disabled="d.count==null || d.count===0" class="btn lr-padding5" style="border:1px solid #989898; color:#989898; background-color:transparent; height:25px; font-size:.9em" ng-click="$ctrl.downDenom(d)">
+          <span class="glyphicon glyphicon-minus"></span>
+        </button>
+      </div>
+      <input style="height:25px; width:50% !important; font-size: .9em !important" type="number" ng-if="$index===0" id="first" min="0" ng-model="d.count" ng-focus="$ctrl.focus" placeholder="{{ '7590' | translate }}" ng-disabled="$ctrl.zOut.entryMode===2" ng-focus="$ctrl.zOut.processing=true;" ng-change="$ctrl.calculateTotal()" ng-blur="$ctrl.convertCurrency()" class="form-control text-center col-xs-6">
+      <input style="height:25px; width:50% !important; font-size: .9em !important" type="number" ng-if="$index!==0" ng-model="d.count" placeholder="{{ '7590' | translate }}" min="0" ng-disabled="$ctrl.zOut.entryMode===2" ng-focus="$ctrl.zOut.processing=true;" ng-change="$ctrl.calculateTotal()" ng-blur="$ctrl.convertCurrency()" class="form-control text-center col-xs-6">
+      <div class="btn-group col-xs-3">
+        <button ng-hide="$ctrl.zOut.entryMode===2" class="btn lr-padding5" style="border:1px solid #989898; color:#989898; background-color:transparent; height:25px; font-size:.9em" ng-click="$ctrl.upDenom(d)">
+          <span class="glyphicon glyphicon-plus"></span>
+        </button>
+      </div>
+    </div>
+    <div class="col-xs-3 text-center">
+      {{d.count * d.multiplier | foreign_currency : $ctrl.zOut.activeCurrency }}
+    </div>
+  </div>
+</div>

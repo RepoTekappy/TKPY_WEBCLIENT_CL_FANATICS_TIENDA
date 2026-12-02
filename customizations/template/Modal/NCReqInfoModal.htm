@@ -1,0 +1,50 @@
+
+
+<div class="modal-header">
+  <h3>{{modalOptions.headerText}}</h3>
+</div>
+<div class="modal-body" >
+  <p>{{modalOptions.bodyText1}}</p>
+  <table >
+  
+      <tr>
+        <td align=right><strong>Folio Original :&nbsp;</strong><br>
+    &nbsp;
+    </td>
+        <td><input type="text"  width="130"  ng-model="FolioFactOrg"/><br>
+    &nbsp;
+    </td>
+      </tr>
+      <tr>
+        <td align=right><strong>Doc Original :&nbsp;</strong><br>
+    &nbsp;
+    </td>
+        <td>
+    <select style="height:30px;width:100;padding:0px;" ng-model="TipoDocOrig"  class="form-control ng-pristine ng-untouched ng-valid ng-not-empty">
+      <option label="33 FACTURA ELECT" value="33 FACTURA ELECT">33 FACTURA ELECT</option>
+      <option label="39 BOLETA ELECT" value="39 BOLETA ELECT" selected="selected">39 BOLETA ELECT</option>
+    </select>
+    &nbsp;
+    
+    </td>
+      </tr>
+      <tr>
+        <td align=right><strong>Fecha Doc Original : </strong>&nbsp;</td>
+        <td>
+      <input type="date" id="start" name="fechaOrig" ng-model="fechaOrig" width="100" 
+         value="{{modalOptions.Date}}"
+         min="2010-01-01" >
+      <br>
+    &nbsp;
+    </td>
+    <td><font color="red">{{modalOptions.errorValidacion}}</td>
+      </tr>
+  
+    </table>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn" 
+          data-ng-click="modalOptions.close()">{{modalOptions.closeButtonText}}</button>
+  <button class="btn btn-primary" 
+          data-ng-click="modalOptions.ok(FolioFactOrg,TipoDocOrig,fechaOrig);">{{modalOptions.actionButtonText}}</button>
+</div>

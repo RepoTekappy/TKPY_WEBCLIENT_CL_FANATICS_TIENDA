@@ -1,0 +1,21 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div>
+    <div class="row">
+        <div class="col-xs-12">
+          <resource-lookup lookup-title="$ctrl.resourceTitle" grid-name="'inventory'" end-point="'/api/backoffice/inventory'" sort="'description1,asc'" show-active="true" grid-settings="$ctrl.gridOptions" append-filter="$ctrl.appendFilter" append-cols="'active,invnquantity.sid,invnquantity.qty'" top-include="$ctrl.includeTopFilter" external-bindings="$ctrl.resourceData" action="$ctrl.actionObj" on-search-column-selection="$ctrl.prepareColumns">
+          </resource-lookup>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <action-button-bar action-bar="$ctrl.buttonBar"></action-button-bar>
+        </div>
+    </div>
+</div>

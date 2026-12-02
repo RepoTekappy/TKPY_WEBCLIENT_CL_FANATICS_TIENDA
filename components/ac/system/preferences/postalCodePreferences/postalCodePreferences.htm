@@ -1,0 +1,86 @@
+<ng-form name="pref_form" ng-controller="formStatEmitter" class="pref_form">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="row form-group" style="padding-left: 1%;" ng-controller="postalCodePreferences_ctrl">
+        <div class="row top-margin form-group">
+            <div class="col-xs-12">
+                <div class="panel panel-default" style="margin-right: 1%;">
+                    <div class="panel-heading">
+                        <div class="row form-group">
+                            <div class="col-xs-12">
+                                <label class="control-label" data-translate="6789">Postal Code Preferences</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row form-group">
+                          <div class="col-xs-11">
+                            <label class="control-label">
+                              <input ng-model="pData.postal_code_enable.value" type="checkbox">
+                              <span data-translate="6790">Enable Postal Code Lookup</span>
+                            </label>
+                          </div>
+                        </div>
+                        <div class="row top-margin20 form-group">
+                          <div class="col-xs-12">
+                            <label class="control-label" data-translate="761">City</label>
+                            <div class="row">
+                              <div class="col-xs-10">
+                                <select class="form-control" ng-disabled="!toBoolean(pData.postal_code_enable.value)" ng-model="pData.postal_code_city.value">
+                                  <option value="">{{1358 | translate}}</option><!--Select...-->
+                                  <option value="1">{{536 | translate}}</option><!--Address 1-->
+                                  <option value="2">{{538 | translate}}</option><!--Address 2-->
+                                  <option value="3">{{540 | translate}}</option><!--Address 3-->
+                                  <option value="4">{{1637 | translate}}</option><!--Address 4-->
+                                  <option value="5">{{1638 | translate}}</option><!--Address 5-->
+                                  <option value="6">{{2082 | translate}}</option><!--Address 6-->
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      <div class="row top-margin20 form-group">
+                          <div class="col-xs-12">
+                            <label class="control-label" data-translate="762">State</label>
+                            <div class="row">
+                              <div class="col-xs-10">
+                                <select class="form-control" ng-disabled="!toBoolean(pData.postal_code_enable.value)" ng-model="pData.postal_code_state.value">
+                                  <option value="">{{1358 | translate}}</option><!--Select...-->
+                                  <option value="1">{{536 | translate}}</option><!--Address 1-->
+                                  <option value="2">{{538 | translate}}</option><!--Address 2-->
+                                  <option value="3">{{540 | translate}}</option><!--Address 3-->
+                                  <option value="4">{{1637 | translate}}</option><!--Address 4-->
+                                  <option value="5">{{1638 | translate}}</option><!--Address 5-->
+                                  <option value="6">{{2082 | translate}}</option><!--Address 6-->
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                      </div>
+                      <div class="row top-margin20 form-group">
+                          <div class="col-xs-12">
+                            <label class="control-label" data-translate="6791">State Format</label>
+                            <div class="row">
+                              <div class="col-xs-10">
+                                <select class="form-control" ng-disabled="!toBoolean(pData.postal_code_enable.value)" ng-model="pData.postal_code_state_format.value">
+                                  <option value="">{{1358 | translate}}</option><!--Select...-->
+                                  <option value="1">{{3223 | translate}}</option><!--Full-->
+                                  <option value="0">{{6792 | translate}}</option><!--Abbreviated-->
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-form>

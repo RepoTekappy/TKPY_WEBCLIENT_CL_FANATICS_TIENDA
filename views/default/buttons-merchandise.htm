@@ -1,0 +1,43 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div ng-if="contentReady">
+    <div class="row form-group">
+        <div class="col-xs-3">
+            <inven-access-button></inven-access-button>
+        </div>
+        <div class="col-xs-3">
+            <pi-access-button></pi-access-button>
+        </div>
+        <div class="col-xs-3">
+            <vendor-access-button layout="2"></vendor-access-button>
+        </div>
+        <div class="col-xs-3">
+            <department-access-button layout="2"></department-access-button>
+        </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-xs-3">
+            <am-button-new adj-memo-type="'cost'"></am-button-new>
+        </div>
+        <div class="col-xs-3">
+            <am-button-new adj-memo-type="'price'"></am-button-new>
+        </div>
+        <div class="col-xs-3">
+            <am-button-new adj-memo-type="'qty'"></am-button-new>
+        </div>
+        <div class="col-xs-3">
+            <am-button-lookup></am-button-lookup>
+        </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-xs-3">
+          <pm-access-button></pm-access-button>
+        </div>
+    </div>
+</div>

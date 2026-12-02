@@ -1,0 +1,61 @@
+<div class="row">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="col-xs-12">
+    <div style="max-height:250px;overflow:auto;" class="well well-sm">
+      <h4 data-translate="5991">
+        Filter Syntax
+      </h4>
+      <p>
+        <span data-translate="5992">The basic syntax for a filter is ({ATTRIBUTE},{OPERATOR},{CRITERIA}) e.g. to retrieve only active records you would construct a filter similar to the following.</span>
+      </p><p>(active,eq,true)</p>
+      <p data-translate="5993">
+        The attribute is the name of the attribute to search in, the operator provides the type of comparison, and the criteria is the value to look for.
+      </p>
+      <h4 data-translate="5994">
+        Comparison Operators
+      </h4>
+      <p data-translate="5995">
+        The current operators you can use in a filter are as follows
+      </p>
+      <ul>
+        <li>EQ - <span data-translate="5996">Equal to</span></li>
+        <li>NE - <span data-translate="5997">Not equal to</span></li>
+        <li>LT - <span data-translate="5998">Less than</span></li>
+        <li>GT - <span data-translate="5999">Greater than</span></li>
+        <li>LE - <span data-translate="6000">Less than or equal to</span></li>
+        <li>GE - <span data-translate="6001">Greater than or equal to</span></li>
+        <li>NL - <span data-translate="6002">Is null</span></li>
+        <li>NN - <span data-translate="6003">Not Null</span></li>
+        <li>LK - <span data-translate="6004">Like</span></li>
+      </ul>
+      <p data-translate="6005">
+        While most of these operators use the pattern mentioned above, there are a couple of exceptions.
+      </p>
+      <ul>
+        <li data-translate="6006">NL and NN do not accept a criteria element e.g. filter=active,nn</li>
+        <li data-translate="6007">LK filter uses a * as a wildcard. For example s* matches all entries starting with s</li>
+      </ul>
+      <h4 data-translate="6008">Compound Filters</h4>
+      <p data-translate="6009">
+        Compound filters can also use AND and OR clauses with parenthesis to establish grouping.</p>
+      <p>
+        ex. (first_name,eq,jack)AND(last_name,eq,harkness)
+      </p>
+      <h4 data-translate="6010">Filtering Dates</h4>
+      <p data-translate="6011">
+        If you wish to filter on a specific date range, the dates MUST be in ISO format.  Use the Date Converter button in the resource filter tool bar to convert a date to the proper format.
+      </p>
+      <p>
+        ex. Date Filter (createddatetime,gt,2017-01-25T07:59:59.701Z)
+      </p>
+    </div>
+  </div>
+</div>

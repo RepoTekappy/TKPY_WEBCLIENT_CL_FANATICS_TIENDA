@@ -1,0 +1,65 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<doc-values ng-if="$ctrl.showDocValues"></doc-values>
+<fieldset class="top-margin" ng-disabled="$ctrl.service.disableOnReadOnlyMode()" style="padding: 10px 10px 0px 10px;">
+
+    <div class="row form-group">
+      <div class="col-xs-9">
+        <inven-dcs-code></inven-dcs-code>
+      </div>
+      <div class="col-xs-3">
+        <create-department-button on-department-created-event="$ctrl.service.onNewDeptCode" disable="disable" sbs="$ctrl.sbsSid"></create-department-button>
+      </div>
+    </div>
+    <div class="row form-group">
+      <div class="col-xs-9">
+        <inven-vendor-code></inven-vendor-code>
+      </div>
+      <div class="col-xs-3">
+        <create-vendor-button on-vendor-created-event="$ctrl.service.onNewVendCode" disable="disable" sbs="$ctrl.sbsSid"></create-vendor-button>
+      </div>
+    </div>
+    <div class="row form-group">
+      <inven-desc1></inven-desc1>
+    </div>
+    <div class="row form-group">
+        <inven-desc2></inven-desc2>
+    </div>
+    <div class="row form-group" style="border-spacing: 1px;">
+      <div class="col-xs-8">
+          <div class="row form-group">
+            <inven-attribute></inven-attribute>
+          </div>
+          <div class="row form-group">
+            <inven-size></inven-size>
+          </div>
+          <div class="row form-group">
+            <inven-store-ohqty></inven-store-ohqty>
+          </div>
+          <div class="row form-group">
+            <inven-cost></inven-cost>
+          </div>
+          <div class="row form-group">
+            <inven-price></inven-price>
+          </div>
+          <div class="row form-group">
+            <inven-price-withtax></inven-price-withtax>
+          </div>
+          <div class="row form-group">
+            <inven-upc></inven-upc>
+          </div>
+          <div class="row form-group">
+            <inven-alu></inven-alu>
+          </div>
+      </div>
+      <div class="col-xs-4">
+        <item-image item="$ctrl.service.item" force-item="true" id="selected-item-img" class="center-block responsive"></item-image>
+      </div>
+    </div>
+  </fieldset>

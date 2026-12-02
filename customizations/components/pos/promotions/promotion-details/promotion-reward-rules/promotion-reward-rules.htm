@@ -1,0 +1,58 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<form>
+  <div class="row">
+    <div class="col-xs-12">
+      <div class="row">
+        <div class="row-container" ng-repeat="rule in service.rewardRules" ng-if="rule.show()">
+          <div class="row form-group">
+            <div class="col-xs-4">
+              <div class="checkbox">
+                <label>
+                  <input type="checkbox" ng-disabled="rule.disabled || service.saving" ng-model="rule.value" ng-change="rule.blur(rule, $index)"> {{rule.name}}
+                </label>
+              </div>
+            </div>
+            <div class="col-xs-4">
+              <div class="checkbox" ng-if="rewardCouponsEnabled && rule.value && rule.transid==='4386'">    <!-- Coupon -->
+                <label>
+                  <input type="checkbox" ng-model="service.active.reward_coupon_type" ng-disabled="service.saving" ng-change="useSerial()"> <span data-translate="6423">Serialized</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" ng-if="rule.transid==='4390'&&rule.value">
+            <div class="col-xs-12">
+              <label for="validation-sort" data-translate="908" class="ng-scope">Sort Order</label>
+              <select id="validation-sort" ng-disabled="service.saving" convert-to-number="" ng-model="service.active.reward_sort_order" class="form-control">
+                <option value="" style="display:none" data-translate="1358">Select...</option>
+                <option value="0" data-translate="5825">Optimized</option>
+                <option value="1" data-translate="5826">Highest</option>
+                <option value="2" data-translate="5827">Lowest</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" ng-if="rule.transid==='4390'&&rule.value">
+            <div class="col-xs-12">
+              <div class="checkbox">
+                <label>
+                  <input type="checkbox" ng-disabled="service.saving" ng-checked="service.active.spreaddiscbogo" ng-model="service.active.spreaddiscbogo">
+                  <span data-translate="6341">Spread discount to all BOGO items</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <hr>
+          <div class="validation-rules-template" ng-include="rule.template" ng-if="rule.value&&rule.ready" ng-disabled="service.saving"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

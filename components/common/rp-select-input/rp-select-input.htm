@@ -1,0 +1,56 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="btn-group col-xs-12">
+  <input type="hidden" ng-model="rpSelect.formState" ng-required="true">
+  <div>
+    <div class="input-group" ng-if="rpSelect.popUpSelection">
+      <span class="input-group-btn" ng-if="rpSelect.preAddons">
+        <button ng-repeat="addon in rpSelect.preAddons" ng-disabled="addon.ngDisabled()||rpSelect.ngDisabled" ng-click="addon.ngClick()" ng-disabled="rpSelect.ngDisabled" type="button" style="padding:9px;position:relative;top:0px;" class="btn btn-info glyphicon" ng-class="addon.class()"></button>
+      </span>
+      <input ng-click="(rpSelect.ngDisabled)?return:rpSelect.init()" ng-class="{'red-border':rpSelect.checkValid()}" ng-disabled="rpSelect.ngDisabled" style="cursor:pointer" type="text" onfocus="this.blur()" ng-value="rpSelect.visibleText" class="form-control">
+      <span class="input-group-btn">
+        <button onclick="doOpen(this);" ng-disabled="rpSelect.ngDisabled" style="padding:9px;position:relative;top:0px;" class="glyphicon glyphicon-chevron-down btn btn-default"></button>
+        <button ng-repeat="addon in rpSelect.postAddons" ng-disabled="addon.ngDisabled()||rpSelect.ngDisabled" style="padding:9px;position:relative;top:0px;" ng-class="addon.class()" ng-click="addon.ngClick()" class="glyphicon glyphicon-plus btn btn-info"></button>
+      </span>
+    </div>
+  </div>
+  <div ng-if="!rpSelect.popUpSelection">
+    <div class="input-group">
+      <span class="input-group-btn" ng-if="rpSelect.preAddons">
+        <button type="button" ng-repeat="addon in rpSelect.preAddons" ng-disabled="addon.ngDisabled()||rpSelect.ngDisabled" ng-click="addon.ngClick()" ng-disabled="rpSelect.ngDisabled" type="button" style="padding:9px;position:relative;top:0px;" class="btn btn-info glyphicon" ng-class="addon.class()"></button>
+      </span>
+      <input popover-trigger="'outsideClick'" ng-class="{'red-border':rpSelect.checkValid()}" popover-enable="!rpSelect.ngDisabled" popover-append-to-body="true" popover-is-open="rpSelect.popOpen" uib-popover-template="'select-popover.html'" popover-placement="auto bottom" style="cursor:pointer" type="text" ng-disabled="rpSelect.ngDisabled" onfocus="this.blur()" ng-value="rpSelect.visibleText" class="form-control">
+      <span class="input-group-btn">
+        <button type="button" onclick="doOpen(this);" ng-disabled="rpSelect.ngDisabled" style="padding:9px;position:relative;top:0px;" class="glyphicon glyphicon-chevron-down btn btn-default"></button>
+        <button type="button" ng-repeat="addon in rpSelect.postAddons" ng-disabled="addon.ngDisabled()||rpSelect.ngDisabled" style="padding:9px;position:relative;top:0px;" ng-class="addon.class()" ng-click="addon.ngClick()" class="glyphicon glyphicon-plus btn btn-info"></button>
+      </span>
+    </div>
+  </div>
+  <div ng-if="!rpSelect.popUpSelection">
+    <script type="text/ng-template" id="select-popover.html">
+      <div class="col-xs-12" ng-init="rpSelect.init();">
+        <rp-select-modal
+          repeater-data="rpSelect.repeaterData"
+          search-Str="rpSelect.searchStr"
+          close="rpSelect.closePopOver"
+          suppress-translate="rpSelect.suppressTranslate"
+          suppress-trim="rpSelect.suppressTrim"
+          none-placeholder="rpSelect.nonePlaceholder"
+          ngModel="rpSelect.ngModel",
+          checking-override="rpSelect.checkingOverride"
+          call-back="rpSelect.callBack()"
+          is-last-page="rpSelect.isLastPage"
+          key-string="rpSelect.keyString"
+          value-key="rpSelect.valueKey"
+          page="rpSelect.page"
+          ng-required="rpSelect.ngRequired"></rp-select-modal>
+      </div>
+    </script>
+  </div>
+</div>

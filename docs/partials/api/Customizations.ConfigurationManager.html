@@ -1,0 +1,70 @@
+<h1><code ng:non-bindable="">ConfigurationManager</code>
+<div><span class="hint">service in module <code ng:non-bindable="">Customizations</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="customizations-configurationmanager-page"><p>ConfigurationManager handles the registration of custom plugin code that will be invoked when the prismApp initializes. For example, registration of handlers using the <a href="#/api/prismApp.common.services.ModelEvent">ModelEvent</a> service. See the usage example below:</p>
+<h3 id="description_usage">Usage</h3>
+<pre><code class="lang-js">var customerLetterCaseHandler = [&#39;ModelEvent&#39;, function(ModelEvent){
+    var handlerBefore = function($q, customer){
+        var deferred = $q.defer();
+
+        function capitalize(str){
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        //ensure first and last names are Letter Cased
+        customer.first_name = capitalize(customer.first_name);
+        customer.last_name = capitalize(customer.last_name);
+
+        //resolve the deferred opteration
+        deferred.resolve();
+
+        //return the deferred promise
+        return deferred.promise;
+    };
+
+    var listener = ModelEvent.addListener(&#39;customer&#39;, [&#39;onBeforeSave&#39;, &#39;onBeforeInsert&#39;], handlerBefore);
+}]
+
+ConfigurationManager.addHandler(customerLetterCaseHandler);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_addhandler">addHandler(handler)</h3>
+<div class="addhandler"><div class="configurationmanager-addhandler-page"><p>Adds a configuration handler that will be invoked upon initialization of the prismApp.</p>
+</div><h5 id="methods_addhandler_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>handler</td><td><a href="" class="label type-hint type-hint-function">function</a><a href="" class="label type-hint type-hint-array">array</a></td><td><div class="configurationmanager-addhandler-page"><p>Handler function which includes any required dependency parameters to be injected upon invocation. This handler must adhere to the angularjs DI <a href="https://docs.angularjs.org/guide/di">style</a></p>
+<p><strong>valid handler formats:</strong></p>
+<p><strong>note:</strong> <em>the second or third option must be used if the code will be minified.</em></p>
+<pre><code class="lang-js">var myHandler = function(dependency_1, dependency_2, dependency_3){
+    //...
+};
+
+ConfigurationManager.addHandler(myHandler);
+</code></pre>
+<pre><code class="lang-js">var myHandler = [&#39;dependency_1&#39;, &#39;dependency_2&#39;, &#39;dependency_3&#39;,
+    function(dependency_1, dependency_2, dependency_3) {
+        //...
+    }
+];
+
+ConfigurationManager.addHandler(myHandler);
+</code></pre>
+<pre><code class="lang-js">var handlers = function(dependency_1, dependency_2, dependency_3) {
+    //...
+};
+
+handler.$inject = [
+    &#39;dependency_1&#39;,
+    &#39;dependency_2&#39;,
+    &#39;dependency_3&#39;
+];
+
+ConfigurationManager.addHandler(myHandler);
+</code></pre>
+</div></td></tr></tbody></table></div>
+</li>
+</ul>
+</div>
+</div>

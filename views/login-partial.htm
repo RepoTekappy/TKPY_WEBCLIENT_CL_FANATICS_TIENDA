@@ -1,0 +1,138 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div id="loginPageBG" class="container-fluid height100 hidden-sm hidden-xs">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="row-fluid">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <div class="row">
+                            <h1 class="panel-title col-md-12">{{versionInfo.VerProduct}}</h1>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                            <div class="col-md-5 hidden-sm hidden-xs">
+                                <img id="loginLogo" src="/images/RetailProLogo160.png" alt="{{ '2335' | translate }}">
+                            </div>
+                            <div class="col-md-7 col-xs-12">
+
+                                <form id="loginForm" class="form-horizontal nobottommargin">
+                                  <password-change-mandatory credentials="credentials" ng-if="passwordChange"></password-change-mandatory>
+                                  <div class="control-group" ng-if="!passwordChange">
+                                      <label class="control-label bold" data-translate="70.2">User:</label>
+                                      <div class="controls">
+                                          <input class="form-control" id="username" name="username" type="text" autocapitalize="off" autocorrect="off" delay-translate="1011" placeholder="{{ '1011' | translate }}" ng-required="true" ng-focuser="true" ng-model="credentials.username">
+                                      </div>
+                                      <label class="control-label bold smallmargintop" data-translate="70.3">Password:</label>
+                                      <div class="controls smallmargintop">
+                                          <input class="form-control" id="password" name="password" type="password" autocomplete="on" autocapitalize="off" autocorrect="off" delay-translate="70.3" placeholder="{{ '1212' | translate }}" ng-required="true" ng-model="credentials.password" maxlength="24">
+                                      </div>
+                                      <label class="control-label"></label>
+                                      <!-- Added duplicte login button so that button will have rounded corners when biometrics is not enabled -->
+                                      <div class="controls smallmargintop" ng-if="!isBio">
+                                        <button event-name="loginSubmit" type="submit" id="loginButton" name="loginButton" class="btn btn-default btn-lg btn-block" ng-disabled="!credentials.username || !credentials.password" ng-click="doLogin()"><span data-translate="31">Login</span></button>
+                                      </div>
+                                      <div class="controls smallmargintop btn-group btn-group-justified" id="loginBtnGroup" ng-if="isBio">
+                                        <div class="btn-group" role="group">
+                                          <button event-name="loginSubmit" type="submit" id="loginButton" name="loginButton" class="btn btn-default btn-lg btn-block" ng-disabled="!credentials.username || !credentials.password" ng-click="doLogin()"><span data-translate="31">Login</span></button>
+                                        </div>
+                                        <div class="btn-group" role="group">
+                                          <button event-name="biometricLogin" type="button" id="biometricLoginButton" name="biometricLoginButton" class="btn btn-default btn-lg btn-block" ng-click="doBioLogin()"><span data-translate="5937">Biometric Login</span></button>
+                                        </div>
+                                      </div>
+                                    <label class="control-label"></label>
+                                    <div class="controls smallmargintop" ng-show="bioLoginRunning">
+                                      <div class="alert alert-info" role="alert"><span data-translate="5880">Please place your finger on the scanner.</span></div>
+                                    </div>
+                                  </div>
+                                </form>
+                            </div>
+
+                    </div>
+                    <div class="panel-footer">
+                        <p ng-if="!remoteServer"><b data-translate="70.4">Server</b> {{serverName}}</p>
+                        <div ng-if="remoteServer">
+                          <p><b data-translate="4728">Proxy</b> {{serverName}}</p>
+                          <p><b data-translate="70.4">Server</b> {{remoteServer}}</p>
+                        </div>
+                        <p>© {{versionInfo.VerCopyright}}</p>
+                        <p>Licensed to {{versionInfo.RegName}} until {{versionInfo.RegExpiration}}</p>
+                        <p>{{versionInfo.VerComment}}</p>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+
+<div id="loginPageBG" class="container-fluid height100 hidden-md hidden-lg" style="padding:0">
+  <div class="row-fluid">
+    <div class="col-md-6 col-md-offset-3" style="padding:0">
+      <div class="panel panel-default height100 no-margin" style="height:100vh; border:0">
+        <div class="panel-heading" style="height:10vh; border:0">
+          <div class="row">
+            <h4 style="padding-top: 25px" class="panel-title col-md-12">{{versionInfo.VerProduct}}</h4>
+          </div>
+        </div>
+        <div class="panel-body" style="height:65vh;padding-top: 4vh; font-size:0.9em">
+          <div class="col-md-12 text-center" style="margin-bottom:3vh">
+            <img id="loginLogo2" src="/images/RetailProLogo160.png" alt="{{ '2335' | translate }}">
+          </div>
+          <div class="col-md-7 col-xs-12">
+
+            <form id="loginForm2" class="form-horizontal nobottommargin">
+              <password-change-mandatory credentials="credentials" ng-if="passwordChange"></password-change-mandatory>
+              <div class="control-group col-xs-10 col-xs-offset-1" ng-if="!passwordChange">
+                <label class="control-label bold" data-translate="70.2">User:</label>
+                <div class="controls">
+                  <input style="font-size: 1em" class="form-control" id="username2" name="username" type="text" autocapitalize="off" autocorrect="off" delay-translate="1011" placeholder="{{ '1011' | translate }}" ng-required="true" ng-focuser="true" ng-model="credentials.username">
+                </div>
+                <label class="control-label bold smallmargintop" data-translate="70.3">Password:</label>
+                <div class="controls smallmargintop">
+                  <input style="font-size: 1em" class="form-control" id="password2" name="password" type="password" autocomplete="on" autocapitalize="off" autocorrect="off" delay-translate="70.3" placeholder="{{ '1212' | translate }}" ng-required="true" ng-model="credentials.password" maxlength="24">
+                </div>
+                <label class="control-label"></label>
+                <!-- Added duplicte login button so that button will have rounded corners when biometrics is not enabled -->
+                <div class="controls smallmargintop" ng-if="!isBio">
+                  <button event-name="loginSubmit" style="font-size: 1em" type="submit" id="loginButton2" name="loginButton" class="btn btn-default btn-lg btn-block" ng-disabled="!credentials.username || !credentials.password" ng-click="doLogin()"><span data-translate="31">Login</span></button>
+                </div>
+                <div class="controls smallmargintop btn-group btn-group-justified" id="loginBtnGroup2" ng-if="isBio">
+                  <div class="btn-group" role="group">
+                    <button event-name="loginSubmit" type="submit" id="loginButton2" name="loginButton" class="btn btn-default btn-lg btn-block" ng-disabled="!credentials.username || !credentials.password" ng-click="doLogin()"><span data-translate="31">Login</span></button>
+                  </div>
+                  <div class="btn-group" role="group">
+                    <button event-name="biometricLogin" type="button" id="biometricLoginButton2" name="biometricLoginButton" class="btn btn-default btn-lg btn-block" ng-click="doBioLogin()"><span data-translate="5937">Biometric Login</span></button>
+                  </div>
+                </div>
+                <label class="control-label"></label>
+                <div class="controls smallmargintop" ng-show="bioLoginRunning">
+                  <div class="alert alert-info" role="alert"><span data-translate="5880">Please place your finger on the scanner.</span></div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+        <div class="panel-footer portrait-panel-footer" style="height:25vh; font-size: 0.9em; padding-left:8.33%; padding-top: 20px">
+          <p ng-if="!remoteServer"><b data-translate="70.4">Server</b> {{serverName}}</p>
+          <div ng-if="remoteServer">
+            <p><b data-translate="4728">Proxy</b> {{serverName}}</p>
+            <p><b data-translate="70.4">Server</b> {{remoteServer}}</p>
+          </div>
+          <p>© {{versionInfo.VerCopyright}}</p>
+          <p>Licensed to {{versionInfo.RegName}} until {{versionInfo.RegExpiration}}</p>
+          <p>{{versionInfo.VerComment}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

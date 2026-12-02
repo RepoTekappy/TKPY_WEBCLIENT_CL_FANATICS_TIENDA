@@ -1,0 +1,15 @@
+<div class="row" style="padding:3px;">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <button class="text-center btn btn-info" style="border-radius:0;height:25px;" ng-disabled="(cpToggle.subscription.subscriptionname==='CoreResources')||cpToggle.saving||cpToggle.subscription.subscriptionname==='ControllerOnly'" ng-click="cpToggle.toggleLink()">
+    <span class="glyphicon glyphicon-check" style="position:relative;top:-3px;" ng-if="cpToggle.isConnected()"></span>
+    <span class="glyphicon glyphicon-unchecked" ng-if="!cpToggle.isConnected()" style="position:relative;top:-3px;"></span>
+  </button>
+</div>

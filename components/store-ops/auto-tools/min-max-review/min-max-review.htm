@@ -1,0 +1,30 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div ng-if="$ctrl.resourceLock.clearMinMaxValue" class="text-center well well-sm" style="background-color:#f5cb42">
+  <span data-translate="7612">Clear Min/Max</span> <img src="images/three-dots-loader.svg"> <span data-translate="3055">Running</span>
+</div>
+<div ng-if="$ctrl.resourceLock.copyMinMaxValue" class="text-center well well-sm" style="background-color:#f5cb42">
+  <span data-translate="7614">Copy Min/Max</span> <img src="images/three-dots-loader.svg"> <span data-translate="3055">Running</span>
+</div>
+<div ng-if="$ctrl.resourceLock.updateMinMaxValue" class="text-center well well-sm" style="background-color:#f5cb42">
+  <span data-translate="7613">Update Min/Max</span> <img src="images/three-dots-loader.svg"> <span data-translate="3055">Running</span>
+</div>
+<div>
+  <div class="row">
+    <div class="col-xs-12">
+      <resource-lookup lookup-title="$ctrl.resourceTitle" grid-name="$ctrl.gridName" end-point="$ctrl.endPoint" filter-required="false" show-active="$ctrl.showActive" append-cols="$ctrl.appendCols" sort="$ctrl.sort" append-filter="$ctrl.appendFilter" top-include="$ctrl.topInclude" on-search-column-selection="$ctrl.prepareColumns" grid-settings="$ctrl.gridOptions" after-cell-edit="$ctrl.afterCellEdit">
+      </resource-lookup>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12">
+      <action-button-bar action-bar="$ctrl.buttonBar"></action-button-bar>
+    </div>
+  </div>
+</div>

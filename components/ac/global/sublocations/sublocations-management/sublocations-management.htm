@@ -1,0 +1,87 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <span data-translate="7350">Sublocation Management</span>
+  </div>
+  <div class="panel-body">
+    <div class="row" style="margin-bottom: 0.5em">
+      <div class="col-xs-1" style="margin: 0.5em">
+        <label data-translate="683">Store</label>
+      </div>
+      <div class="col-xs-4" ng-if="$ctrl.defaultObj">
+        <rp-select-input ng-required="$ctrl.defaultObj" repeater-data="$ctrl.storeList" key-string="'name'" suppress-translate="true" filter-string="$ctrl.searchString" default-obj="$ctrl.defaultObj" value-key="'value'" ng-model="$ctrl.store" ng-change="$ctrl.OnChange()">
+        </rp-select-input>
+      </div>
+    </div>
+    <table class="table table-bordered table-centered" style="width: 100%;" ng-if="$ctrl.sublocationList.length>0">
+      <thead>
+        <tr>
+          <th><strong data-translate="805">Select</strong></th>
+          <th><strong data-translate="586">Active</strong></th>
+          <th><strong data-translate="1636">Name</strong></th>
+          <th><strong data-translate="1279">Description</strong></th>
+          <th><strong data-translate="2735">Code</strong></th>
+          <th><strong data-translate="7345">Secure</strong></th>
+          <th><strong data-translate="7346">Unsellable</strong></th>
+          <th><strong data-translate="7351">Restrict Neg Qty</strong></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="sublocation in $ctrl.sublocationList">
+          <td style="padding: 0.8em">
+            <input type="checkbox" class="large-input-field" ng-model="sublocation.selected" ng-click="$ctrl.onSublocationSelect(sublocation)" ng-disabled="sublocation.sublocid===-1" data-permission="slmanagesublocations">
+          </td>
+          <td style="padding: 0.8em">
+            <input type="checkbox" class="large-input-field" ng-model="sublocation.active" ng-disabled="true">
+          </td>
+          <td style="padding: 1em">
+            {{sublocation.sublocname}}
+          </td>
+          <td style="padding: 1em">
+            {{sublocation.sublocdesc}}
+          </td>
+          <td style="padding: 1em">
+            {{sublocation.subloccode}}
+          </td>
+          <td style="padding: 0.8em">
+            <input type="checkbox" class="large-input-field" ng-model="sublocation.secure" disabled="disabled">
+          </td>
+          <td style="padding: 0.8em">
+            <input type="checkbox" class="large-input-field" ng-model="sublocation.unsellable" disabled="disabled">
+          </td>
+          <td style="padding: 0.8em">
+            <input type="checkbox" class="large-input-field" ng-model="sublocation.restrictnegative" disabled="disabled">
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel-footer">
+    <div class="row">
+      <div class="col-xs-offset-7" style="display: flex; justify-content: space-between">
+        <button class="btn btn-lg btn-info" data-permission="slmanagesublocations" ng-click="$ctrl.openAddOrEditSublocation(true)">
+          <span data-translate="581">New</span>
+        </button>
+        <button class="btn btn-lg btn-info" data-permission="slmanagesublocations" ng-disabled="!$ctrl.selectedSublocation" ng-click="$ctrl.openAddOrEditSublocation()">
+          <span data-translate="774">Edit</span>
+        </button>
+        <!-- <button class="btn btn-lg btn-info" data-permission="slmanagesublocations" ng-if="!$ctrl.selectedSublocation" ng-disabled="true">
+          <span data-translate="needsID">Activate/Deactivate</span>
+        </button> -->
+        <button class="btn btn-lg btn-info" data-permission="slmanagesublocations" ng-disabled="!$ctrl.selectedSublocation || !$ctrl.selectedSublocation.active" ng-click="$ctrl.deactivateSublocation()">
+          <span data-translate="3041">Deactivate</span>
+        </button>
+        <button class="btn btn-lg btn-info" data-permission="slmanagesublocations" ng-disabled="!$ctrl.selectedSublocation || $ctrl.selectedSublocation.active" ng-click="$ctrl.activateSublocation()">
+          <span data-translate="2334">Activate</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

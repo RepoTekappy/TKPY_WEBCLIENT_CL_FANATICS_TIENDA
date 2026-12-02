@@ -1,0 +1,166 @@
+  <!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="well well-sm text-center" ng-if="$ctrl.notSBS">
+  <span data-translate="7497">
+    Fee types may only be modified at the subsidiary level
+  </span>
+</div>
+<div ng-if="!$ctrl.notSBS">
+  <uib-tabset>
+    <uib-tab ng-click="$ctrl.uibtab.name='Fee'" heading="{{'783' | translate}}">
+      <div class="panel panel-default">
+        <div class="panel-heading" data-translate="7498">Fee Types</div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="button-group text-right">
+              <button class="btn btn-icon" ng-disabled="$ctrl.pft.active.feetype" ng-click="$ctrl.addNew()">
+                <span class="glyphicon glyphicon-plus"></span>
+                <span data-translate="970">Add New</span>
+              </button>
+              <button class="btn btn-icon" ng-click="$ctrl.toggleInactive()">
+                <span class="glyphicon glyphicon-refresh"></span>
+                <span data-translate="7684">Toggle Inactive</span></button>
+            </div>
+          </div>
+
+          <div class="row">
+            <ng-form name="feeForm" style="border-top:solid 1px #CECECE">
+              <div class="row form-group" style="font-weight: bold">
+                <div class="col-xs-4">
+                  <span data-translate="1113">Name</span>
+                </div>
+                <div class="col-xs-1 text-center">
+                  <span data-translate="586">Active</span>
+                </div>
+                <div class="col-xs-1 text-center">
+                  <span data-translate="7727">Req. Customer</span>
+                </div>
+                <div class="col-xs-1 text-center">
+                  <span data-translate="1529">Include Tax</span>
+                </div>
+                <div class="col-xs-1">
+                  <span data-translate="5457">Tax Percentage</span>
+                </div>
+                <div class="col-xs-1">
+                  <span data-translate="2731">Class</span>
+                </div>
+                <div class="col-xs-3 text-center">
+                  -
+                </div>
+              </div>
+              <div class="row" style="border-top:solid 1px #CECECE" ng-show="x.active||x.feetype===$ctrl.pft.active.feetype||$ctrl.showInactive" ng-repeat="x in $ctrl.pft.list">
+                <div class="col-xs-4">
+                  <input class="form-control" type="text" maxlength="25" required ng-disabled="x.feetype===9" ng-if="$ctrl.pft.active.feetype===x.feetype" ng-model="x.feename" focus-when="$ctrl.focusFirstInput">
+                  <span class="form-control" ng-disabled="true" ng-if="$ctrl.pft.active.feetype!==x.feetype">{{x.feename}}</span>
+                </div>
+                <div class="col-xs-1 text-center">
+                  <input type="checkbox" ng-disabled="x.feetype===9" ng-if="$ctrl.pft.active.feetype===x.feetype" ng-model="x.active">
+                  <input type="checkbox" ng-if="$ctrl.pft.active.feetype!==x.feetype" disabled="true" ng-checked="x.active">
+                </div>
+                <div class="col-xs-1 text-center">
+                  <input type="checkbox" ng-if="$ctrl.pft.active.feetype===x.feetype" ng-model="x.custrequired">
+                  <input type="checkbox" ng-if="$ctrl.pft.active.feetype!==x.feetype" disabled="true" ng-checked="x.custrequired">
+                </div>
+                <div class="col-xs-1 text-center">
+                  <input type="checkbox" ng-if="$ctrl.pft.active.feetype===x.feetype" ng-model="x.taxincluded">
+                  <input type="checkbox" ng-if="$ctrl.pft.active.feetype!==x.feetype" disabled="true" ng-checked="x.taxincluded">
+                </div>
+                <div class="col-xs-1">
+                  <input class="form-control" type="number" ng-if="$ctrl.pft.active.feetype===x.feetype" max="100" min="0" ng-model="x.taxperc">
+                  <span class="form-control" ng-disabled="true" ng-if="$ctrl.pft.active.feetype!==x.feetype">{{x.taxperc}}</span>
+                </div>
+                <div class="col-xs-1">
+                  <input class="form-control" type="number" ng-if="$ctrl.pft.active.feetype===x.feetype" max="99999" min="0" ng-model="x.feeclass">
+                  <span class="form-control" ng-disabled="true" ng-if="$ctrl.pft.active.feetype!==x.feetype">{{x.feeclass}}</span>
+                </div>
+                <div class="col-xs-3 text-center" ng-if="!$ctrl.pft.active.feetype||$ctrl.pft.active.feetype!==x.feetype">
+                  <button class="btn btn-icon" ng-disabled="$ctrl.pft.active.feetype&&$ctrl.pft.active.feetype!==x.feetype" ng-click="$ctrl.setActive(x)">
+                    <span class="glyphicon glyphicon-pencil"></span>
+                  </button>
+                </div>
+                <div class="col-xs-3 text-center" ng-if="$ctrl.pft.active.feetype&&$ctrl.pft.active.feetype===x.feetype">
+                  <button class="btn btn-icon btn-success" ng-disabled="!feeForm.$valid" ng-click="$ctrl.save(x)">
+                    <span class="glyphicon glyphicon-ok"></span>
+                  </button>
+                  <button class="btn btn-icon" ng-click="$ctrl.cancel()">
+                    <span class="glyphicon glyphicon-ban-circle"></span>
+                  </button>
+                </div>
+              </div>
+            </ng-form>
+          </div>
+        </div>
+      </div>
+    </uib-tab>
+
+    <uib-tab ng-click="$ctrl.uibtab.name='Ship'" heading="{{'784' | translate}}">
+      <div class="panel panel-default">
+        <div class="panel-heading" data-translate="861">Shipping Method</div>
+        <div class="panel-body">
+          <div class="row">
+            <div class="button-group text-right">
+              <button class="btn btn-icon" ng-disabled="$ctrl.ship.active" ng-click="$ctrl.addNewShip()">
+                <span class="glyphicon glyphicon-plus"></span>
+                <span data-translate="970">Add New</span>
+              </button>
+              <button class="btn btn-icon" ng-disabled="$ctrl.ship.active" ng-click="$ctrl.toggleInactiveShip()">
+                <span class="glyphicon glyphicon-refresh"></span>
+                <span data-translate="7684">Toggle Inactive</span></button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div ng-if="$ctrl.ship.list.length===0">
+              <em data-translate="7728">There are no Shipping Methods defined. Click the + sign to add a new method.</em>
+            </div>
+            <div ng-if="$ctrl.ship.list.length>0">
+              <ng-form name="shipForm" style="border-top:solid 1px #CECECE">
+                <div class="row form-group" style="font-weight: bold">
+                  <div class="col-xs-5">
+                    <span data-translate="1113">Name</span>
+                  </div>
+                  <div class="col-xs-3 text-center">
+                    <span data-translate="586">Active</span>
+                  </div>
+                  <div class="col-xs-3 text-center">
+                    -
+                  </div>
+                </div>
+                <div class="row" style="border-top:solid 1px #CECECE" ng-show="s.active||s.ship_id===$ctrl.ship.active.ship_id||$ctrl.ship.showInactive" ng-repeat="s in $ctrl.ship.list">
+                  <div class="col-xs-5">
+                    <input class="form-control" type="text" ng-required="true" ng-if="$ctrl.ship.active.ship_id===s.ship_id" ng-model="s.method">
+                    <span class="form-control" ng-disabled="true" ng-if="$ctrl.ship.active.ship_id!==s.ship_id">{{s.method}}</span>
+                  </div>
+                  <div class="col-xs-3 text-center">
+                    <input type="checkbox" ng-if="$ctrl.ship.active.ship_id===s.ship_id" ng-model="s.active">
+                    <input type="checkbox" ng-if="$ctrl.ship.active.ship_id!==s.ship_id" disabled="true" ng-checked="s.active">
+                  </div>
+                  <div class="col-xs-3 text-center" ng-if="$ctrl.ship.active.ship_id!==s.ship_id">
+                    <button class="btn btn-icon" ng-disabled="$ctrl.ship.active.ship_id&&$ctrl.ship.active.ship_id!==s.ship_id" ng-click="$ctrl.setActiveShip(s)">
+                      <span class="glyphicon glyphicon-pencil"></span>
+                    </button>
+                  </div>
+                  <div class="col-xs-3 text-center" ng-if="($ctrl.ship.active.ship_id&&$ctrl.ship.active.ship_id===s.ship_id)">
+                    <button class="btn btn-icon btn-success" ng-disabled="!shipForm.$valid" ng-click="$ctrl.saveShip(s)">
+                      <span class="glyphicon glyphicon-ok"></span>
+                    </button>
+                    <button class="btn btn-icon" ng-click="$ctrl.cancelShip(s)">
+                      <span class="glyphicon glyphicon-ban-circle"></span>
+                    </button>
+                  </div>
+                </div>
+              </ng-form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </uib-tab>
+
+  </uib-tabset>
+</div>

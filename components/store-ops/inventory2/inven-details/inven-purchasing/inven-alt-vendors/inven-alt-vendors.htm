@@ -1,0 +1,35 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<div class="panel">
+  <div class="panel-heading">
+      <h3 class="panel-title" data-translate="7893">Alternate Vendors</h3>
+  </div>
+  <div class="panel-body" ng-class="{'no-padding': $ctrl.mode!=='new'}">
+    <div class="col-xs-12 tb-padding10" ng-class="{'padding-20': $ctrl.mode==='new'}">
+      <div ng-show="$ctrl.mode==='new'" class="alert alert-danger" role="alert">
+        <span data-translate="7711">Vendor information is available for existing items only.</span>
+      </div>
+      <div ng-hide="$ctrl.mode==='new'" id="itemVendorGrid" ui-grid="$ctrl.state.itemAltVendorGrid" class="height30 autoOverflow" ui-grid-resize-columns ui-grid-selection>
+      </div>
+    </div>
+  </div>
+  <div class="panel-footer text-right" ng-show="$ctrl.mode==='edit'">
+    <button class="btn btn-primary" ng-click="$ctrl.addVendor();" ng-disabled="$ctrl.selectedAltVendor()">
+      <span class="glyphicon glyphicon-plus"></span> <span data-translate="581">New</span>
+    </button>
+    <button class="btn btn-primary" ng-click="deleteAltVendor();" ng-disabled="!$ctrl.selectedAltVendor()">
+      <span class="glyphicon glyphicon-remove-circle"></span> <span data-translate="1523">Remove</span>
+    </button>
+    <button class="btn btn-primary" ng-click="$ctrl.editVendor();" ng-disabled="!$ctrl.selectedAltVendor()">
+      <span class="glyphicon glyphicon-edit"></span> <span data-translate="774">Edit</span>
+    </button>
+  </div>
+</div>
+

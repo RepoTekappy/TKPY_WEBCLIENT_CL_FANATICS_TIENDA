@@ -1,0 +1,75 @@
+<div class="well well-sm text-center" ng-if="!$ctrl.sp.sid&&$ctrl.mode!=='new'">
+  <span class="glyphicon glyphicon-arrow-left"></span> <span data-translate="7737">Select a configuration, or create one with the "New" button below.</span>
+</div>
+<div ng-if="$ctrl.sp.sid||$ctrl.mode==='new'">
+<div class="row">
+  <div class="col-xs-12">
+    <ul class="list-group">
+
+      <li class="list-group-item">
+        <label><input type="checkbox" ng-disabled="$ctrl.mode==='read'" ng-model="$ctrl.autoPo.active.incsalesorder">
+          <span data-translate="7644">Sales Orders</span></label>
+      </li>
+
+
+      <li class="list-group-item">
+        <label><input type="checkbox" ng-disabled="$ctrl.mode==='read'" ng-model="$ctrl.autoPo.active.inctoin">  <span data-translate="7645">TO-in</span></label>
+      </li>
+
+
+      <li class="list-group-item">
+        <label><input type="checkbox" ng-disabled="$ctrl.mode==='read'" ng-model="$ctrl.autoPo.active.inctoout">  <span data-translate="7646">TO-out</span></label>
+      </li>
+
+
+      <li class="list-group-item">
+        <label><input type="checkbox" ng-disabled="$ctrl.mode==='read'" ng-model="$ctrl.autoPo.active.incintransit">  <span data-translate="7647">In-Transit</span></label>
+      </li>
+
+    </ul>
+  </div>
+</div>
+<div class="row form-group">
+  <div class="col-xs-12">
+    <ul class="list-group">
+      <li class="list-group-item">
+        <label><input type="checkbox" ng-disabled="$ctrl.mode==='read'" ng-model="$ctrl.autoPo.active.excludeordpastcancel">
+          <span data-translate="7814">Exclude Orders Past Cancel Date</span></label>
+      </li>
+    </ul>
+  </div>
+</div>
+  <div class="row form-group">
+    <div class="col-xs-8">
+      <label class="control-label" data-translate="7648">
+        PO Date Range(s)
+      </label>
+    </div>
+    <div class="col-xs-4 text-right">
+      <button class="btn btn-success" ng-disabled="$ctrl.mode==='read'" ng-click="$ctrl.addDate()"><span class="glyphicon glyphicon-plus"></span></button>
+    </div>
+  </div>
+  <hr>
+  <div class="well well-sm text-center" ng-if="!$ctrl.autoPo.active.autopodates||$ctrl.autoPo.active.autopodates.length===0">
+    <em><span data-translate="7649">Add a date range by clicking the</span> <span class="glyphicon glyphicon-plus"></span> <span data-translate="6809">button above.</span></em>
+  </div>
+  <div class="well well-sm" ng-repeat="dt in $ctrl.autoPo.active.autopodates track by $index" ng-if="$ctrl.autoPo.active.autopodates&&$ctrl.autoPo.active.autopodates.length>0">
+    <div class="row form-group">
+      <div class="col-xs-10">
+        <rp-dynamic-date-picker ng-disabled="$ctrl.mode==='read'" ng-required="true" number1="dt.number1" number2="dt.number2" date1="dt.date1" date2="dt.date2" date-type="dt.rangetype"></rp-dynamic-date-picker>
+      </div>
+      <div class="col-xs-2 text-right">
+        <button class="btn btn-danger" ng-disabled="$ctrl.mode==='read'" ng-click="$ctrl.removeDate($index);"><span class="glyphicon glyphicon-remove"></span></button>
+      </div>
+    </div>
+  </div>
+
+<div class="row form-group top-margin10">
+  <div class="col-xs-12">
+    <label class="control-label" data-translate="7650" style="padding-top:20px;">
+      P.O. Filter
+    </label>
+    <filter-builder end-point="'api/backoffice/purchaseorder'" ng-disabled="$ctrl.mode==='read'" exclude="$ctrl.excludeColumns" ng-model="$ctrl.autoPo.active.pofilter"></filter-builder>
+  </div>
+</div>
+</div>

@@ -1,0 +1,17 @@
+<div class="modalouter">
+  <div class="modal-header"><h4 data-translate="7520">Print Transfer Slips</h4></div>
+  <div class="well well-sm" data-translate="7519">
+    Slips containing items that require serial number entry were placed on hold.
+  </div>
+  <div class="modal-body">
+    <div ui-grid-auto-resize ng-if="$ctrl.gridOptions" id="grid1" ui-grid-selection ui-grid="$ctrl.gridOptions"></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-default" data-translate="522" ng-disabled="!$ctrl.gridApi.selection.getSelectedRows().length" ng-click="$ctrl.printSlips();">
+      Print
+    </button>
+    <button class="btn btn-default" data-translate="583" ng-click="$ctrl.close();">
+      Close
+    </button>
+  </div>
+</div>

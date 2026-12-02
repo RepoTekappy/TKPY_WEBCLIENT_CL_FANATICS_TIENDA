@@ -1,0 +1,78 @@
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <div class="row">
+      <div class="col-xs-3">
+        <h5><span data-translate="7533">Tenders</span> - {{$ctrl.zOut.activeNonCurrency.translation | translate}}</h5>
+      </div>
+      <div class="col-xs-9 text-right">
+        <button class="btn btn-default" ng-click="$ctrl.addTender()">
+          <span class="glyphicon glyphicon-plus"></span>
+          <span data-translate="1.8">Add</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="panel-body" id="pBody">
+    <div class="well well-sm" ng-if="!$ctrl.zOut.activeNonCurrency.tenders.length">
+      <em data-translate="7816">No tenders exist for the selected currency.</em>
+    </div>
+    <div class="row form-group" ng-if="$ctrl.zOut.activeNonCurrency.tenders.length">
+      <div class="col-xs-1">
+        <button class="btn btn-default" ng-disabled="!$ctrl.zOut.allValid" ng-click="$ctrl.toggleMatchAll()">
+          <span ng-if="!$ctrl.zOut.activeNonCurrency.allMatched">
+            <span class="glyphicon glyphicon-check"></span>
+          </span>
+          <span ng-if="$ctrl.zOut.activeNonCurrency.allMatched">
+          <span class="glyphicon glyphicon-question-sign"></span>
+          </span>
+        </button>
+      </div>
+      <div class="col-xs-1">
+        <strong data-translate="1799">Doc</strong> <strong>#</strong>
+      </div>
+      <div class="col-xs-1">
+        <strong data-translate="2068">EFT</strong> <strong>#</strong>
+      </div>
+      <div class="col-xs-2">
+        <strong><input type="text" class="form-control" onfocus="this.select()" ng-model="$ctrl.filter" placeholder="{{ '982' | translate }}"></strong>
+      </div>
+      <div class="col-xs-4">
+        <strong data-translate="684">Date</strong>
+      </div>
+      <div class="col-xs-3">
+        <strong data-translate="884">Note</strong>
+      </div>
+    </div>
+    <div class="other-tenders">
+      <div class="row" style="border-bottom:solid 1px #CFCFCF" ng-repeat="tender in $ctrl.zOut.activeNonCurrency.tenders">
+
+        <div ng-if="$ctrl.filterList(tender)">
+          <div class="col-xs-1" style="padding-bottom:5px;padding-top:5px;">
+            <button class="btn" ng-class="{'green-back':tender.matched,'red-back':!tender.matched}" ng-click="$ctrl.toggleMatched(tender)" ng-if="!tender.doc_no">
+              <span class="glyphicon glyphicon-check" ng-if="tender.matched"></span>
+              <span class="glyphicon glyphicon-question-sign" ng-if="!tender.matched"></span>
+            </button>
+            <button class="btn btn-default" ng-disabled="$ctrl.processing" ng-click="$ctrl.deleteAddedTender(tender)" ng-if="tender.doc_no">
+              <span class="glyphicon glyphicon-remove"></span>
+            </button>
+          </div>
+          <div class="col-xs-1 top-padding10">
+            #{{tender.doc_no || tender.document_number}}
+          </div>
+          <div class="col-xs-1 top-padding10">
+            <span ng-if="tender.eft_invc_no">#</span>{{tender.eft_invc_no || '--'}}
+          </div>
+          <div class="col-xs-2 top-padding10">
+            {{tender.amount | currency}} <span ng-if="tender.card_type_name">({{tender.card_type_name}})</span>
+          </div>
+          <div class="col-xs-3 top-padding10">
+            {{tender.created_datetime | date:'medium'}}
+          </div>
+          <div class="col-xs-4 top-padding10">
+            {{tender.notes}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

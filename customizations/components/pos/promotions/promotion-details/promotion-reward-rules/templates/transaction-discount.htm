@@ -1,0 +1,33 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div>
+  <div class="form-group">
+    <button class="btn" ng-class="{'btn-info':checkValidation(0, 'reward_gd_mode'), 'btn-primary':!checkValidation(0, 'reward_gd_mode')}" type="button" ng-disabled="service.saving" ng-click="updateValidationMode('reward_gd_mode',0)">
+      <span data-translate="2154">Normal</span>
+    </button>
+    <button class="btn" ng-class="{'btn-info':checkValidation(1, 'reward_gd_mode'), 'btn-primary':!checkValidation(1, 'reward_gd_mode')}" type="button" ng-disabled="service.saving" ng-click="updateValidationMode('reward_gd_mode',1)">
+      <span data-translate="4382">Tiered</span>
+    </button>
+  </div>
+  <div class="form-group">
+    <label for="discount_type" data-translate="1150">Discount Type</label>
+    <select id="discount_type" blur-on-change="" class="form-control" ng-model="service.active.reward_gd_disc_type" ng-disabled="service.saving" ng-options="disc.value as disc.name for disc in transactionDiscountTypes">
+      <option value="" style="display:none"></option>
+    </select>
+  </div>
+  <div class="form-group" ng-if="checkValidation(0, 'reward_gd_mode')">
+    <label for="discount_value" data-translate="4363">Discount Value</label>
+    <input type="text" id="discount_value" ng-if="service.active.reward_gd_disc_type !== 1" numberonly="" data-currency-formatter="currency" class="form-control" ng-model="service.active.reward_gd_disc_value" ng-disabled="service.saving" enter-blur="undefined">
+    <input type="text" id="discount_value" ng-if="service.active.reward_gd_disc_type === 1" numberonly="" data-currency-formatter="number" class="form-control" ng-model="service.active.reward_gd_disc_value" ng-disabled="service.saving" enter-blur="undefined">
+  </div>
+  <div class="fomr-group" ng-if="checkValidation(1, 'reward_gd_mode')||checkValidation(2, 'reward_gd_mode')">
+    <discount-tier disabled="service.saving" service="service" resource="'RewardTransactionDiscountTier'" titles="transactionDiscountTierTitles">
+    </discount-tier>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="panel-heading">
+      <div class="row">
+          <div class="col-xs-12">
+              {{aside.title}}
+          </div>
+      </div>
+  </div>
+  <div class="aside-body">
+      <div class="container-fluid">
+          <advanced-search-filter ng-if="aside" params="aside.search"></advanced-search-filter>
+          <span ng-if="!aside" data-translate="6883">Missing aside configurations</span>
+      </div>
+  </div>
+</div>

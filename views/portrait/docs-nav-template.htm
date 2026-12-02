@@ -1,0 +1,112 @@
+<ul class="nav pull-right">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <li class="dropdown">
+         <button id="loginBtn" type="button" class="btn btn-success" data-toggle="modal" data-target="#exampleModal">
+                <i class="icon-user icon-white"></i>
+           <span data-translate="31">Login</span>
+        </button>
+        <button id="logoutBtn" type="button" class="btn btn-default">
+             <i class="icon-user icon-white"></i>
+          <span data-translate="32">Logout</span>
+        </button>
+   </li>
+</ul>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only"></span></button>
+        <h4 class="modal-title" id="exampleModalLabel">Prism API Login</h4>
+      </div>
+      <div class="modal-body">
+        <form role="form" id="loginForm">
+          <div class="alert alert-error" id="loginError" stlye="display:none;">
+                <i class="icon-warning-sign icon-white"></i>
+            <span data-translate="7032">Authentication failed - incorrect username or password.</span>
+          </div>
+          <div class="form-group">
+            <label for="username" class="control-label"><span data-translate="1011">Username</span>:</label>
+            <input id="username" type="text" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="password" class="control-label"><span data-translate="1212">Password</span>:</label>
+            <input id="password" type="password" class="form-control" maxlength="24">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal"><span data-translate="583">Close</span></button>
+        <button type="button" class="btn btn-default" id="login"><span data-translate="31">Login</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+
+$(document).ready(function(){
+    var nonce, nonceResponse;
+
+    $('.modal').appendTo('body');
+    $('#loginError').hide();
+
+    if(sessionStorage.getItem('PRISMAUTH')){
+        $('#loginBtn').hide();
+        $('#logoutBtn').show();
+    }else{
+        $('#loginBtn').show();
+        $('#logoutBtn').hide();
+    }
+
+    $('#login').click(function(){
+       var authRequest = $.ajax({ type: "GET",url: '/v1/rest/auth' })
+
+       authRequest.done(function(data,status,xhr){
+            nonce = parseInt(xhr.getResponseHeader('Auth-Nonce'));
+            nonceResponse = convertNonceToValidationCode(nonce);
+
+            var authResponse = $.ajax({ type: "GET",url: '/v1/rest/auth?pwd=' + $('#password').val() + '&usr=' + $('#username').val(), headers: { 'Auth-Nonce-Response': nonceResponse, 'Auth-Nonce': nonce }  });
+
+            authResponse.done(function(data,status,xhr){
+                sessionStorage.setItem('PRISMAUTH', xhr.getResponseHeader('Auth-Session'));
+                window.location.reload();
+            });
+
+            authResponse.fail(function(){
+                $('#loginError').show();
+            });
+
+        });
+    });
+
+    $('#logoutBtn').click(function(){
+        sessionStorage.removeItem('PRISMAUTH');
+        window.location.reload();
+    });
+
+    $('#password').keypress(function (e) {
+        var key = e.which;
+        if(key == 13)  // the enter key code
+        {
+            $('#login').click();
+            return false;
+        }
+    });
+
+    function convertNonceToValidationCode(nonce) {
+            return ((parseInt((nonce / 13)) % 99999) * 17);
+    }
+});
+
+
+</script>

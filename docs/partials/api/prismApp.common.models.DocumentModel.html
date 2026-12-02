@@ -1,0 +1,571 @@
+<h1><code ng:non-bindable="">DocumentModel</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.models</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-models-documentmodel-page"><p>Business Object that handles CRUD operations on server side Documents.<br />
+In addition it contains convenience methods for accessing child Business Objects.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> ModelService.get(&#39;Document&#39;).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Getting specific Document requires parameters including the sid<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Document&#39;,{sid:#######}).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Also supports filters and specifying requested columns.<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Document&#39;,{cols:&#39;*&#39;,filter:&#39;field,eq,value&#39;}).then(function(data){
+   console.log(data[0])
+ });;
+</code></pre>
+</div></div>
+<h2 id="dependencies">Dependencies</h2>
+<ul class="dependencies"><li><code ng:non-bindable=""><a href="#/api/prismApp.common.models.BaseModel">BaseModel</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.ModelService">ModelService</a></code>
+</li>
+</ul>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_addbilltocustomer">addBillToCustomer(params)</h3>
+<div class="addbilltocustomer"><div class="documentmodel-addbilltocustomer-page"><p>Sets the value of bt_cuid with provided sid in params object<br /></p>
+<h4 id="methods_addbilltocustomer_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run addBillToCustomer function on model object
+  test.addBillToCustomer(params);
+});
+</code></pre>
+</div><h5 id="methods_addbilltocustomer_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-addbilltocustomer-page"><ul>
+<li>JSON Object containing the following values: <code>{sid: &#39;98765&#39;}</code> - bill to customer sid</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_addbilltocustomer_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-addbilltocustomer-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_adddeposit">addDeposit(deposit)</h3>
+<div class="adddeposit"><div class="documentmodel-adddeposit-page"><p>Adds a new DepositModel object to the document.<br /></p>
+<h4 id="methods_adddeposit_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// Create new Deposit object
+  newDeposit = ModelService.create(&#39;Deposit&#39;);
+// Set deposit amount value
+  newDeposit.amount = 10;
+// run addDeposit function on model object
+  test.addDeposit(newDeposit);
+});
+</code></pre>
+</div><h5 id="methods_adddeposit_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>deposit</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-adddeposit-page"><p>object to add to the DocumentModel</p>
+</div></td></tr></tbody></table><h5 id="methods_adddeposit_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-adddeposit-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_additem">addItem(item)</h3>
+<div class="additem"><div class="documentmodel-additem-page"><h4 id="methods_additem_deprecated">Deprecated ( see itemAdd )</h4>
+<p>Adds a new ItemModel object to the document.<br /></p>
+<h4 id="methods_additem_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// Create new Item object
+  newItem = ModelService.create(&#39;Item&#39;);
+// Set inventory item sid
+  newItem.invn_sbs_item_sid = &quot;#####&quot; // REQUIRED field - this field tells prism which inventory item is associated with the document item
+  newItem.item_description1 = &#39;Test Item&#39;;
+// run addItem function on model object
+  test.addItem(newItem);
+});
+</code></pre>
+</div><h5 id="methods_additem_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-additem-page"><p>object to add to the DocumentModel</p>
+</div></td></tr></tbody></table><h5 id="methods_additem_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-additem-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_addshiptocustomer">addShipToCustomer(params)</h3>
+<div class="addshiptocustomer"><div class="documentmodel-addshiptocustomer-page"><p>Sets the value of st_cuid with provided sid in params object<br /></p>
+<h4 id="methods_addshiptocustomer_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run addShipToCustomer function on model object
+  test.addShipToCustomer(params);
+});
+</code></pre>
+</div><h5 id="methods_addshiptocustomer_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-addshiptocustomer-page"><ul>
+<li>JSON Object containing the following values: <code>{sid: &#39;98765&#39;}</code> - ship to customer sid</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_addshiptocustomer_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-addshiptocustomer-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_applyassociatechangetoitems">applyAssociateChangeToItems()</h3>
+<div class="applyassociatechangetoitems"><div class="documentmodel-applyassociatechangetoitems-page"><p>Applies the current employee info to all of the existing items of the document.<br />
+Uses the ApplyEmployeeInfoToItems RPC call.<br /></p>
+<h4 id="methods_applyassociatechangetoitems_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run applyAssociateChangeToItems function on model object
+  test.applyAssociateChangeToItems();
+});
+</code></pre>
+</div><h5 id="methods_applyassociatechangetoitems_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-applyassociatechangetoitems-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_applycustomerdiscount">applyCustomerDiscount()</h3>
+<div class="applycustomerdiscount"><div class="documentmodel-applycustomerdiscount-page"><p>Applies a discount to the document to make it match the discount of the customer.<br />
+Uses the ApplyCustomerDiscount RPC call.<br /></p>
+<h4 id="methods_applycustomerdiscount_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run applyCustomerDiscount function on model object
+  test.applyCustomerDiscount();
+});
+</code></pre>
+</div><h5 id="methods_applycustomerdiscount_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-applycustomerdiscount-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_applypricelevelchange">applyPriceLevelChange(flg)</h3>
+<div class="applypricelevelchange"><div class="documentmodel-applypricelevelchange-page"><p>Applies a price level change to the document to make it match the price level of the customer.<br />
+Uses the DocumentPriceLevelChangeApply RPC call.<br /></p>
+<h4 id="methods_applypricelevelchange_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run applyPriceLevelChange function on model object
+  test.applyPriceLevelChange();
+});
+</code></pre>
+</div><h5 id="methods_applypricelevelchange_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>flg</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="documentmodel-applypricelevelchange-page"><p>Boolean value to return document object or not.</p>
+</div></td></tr></tbody></table><h5 id="methods_applypricelevelchange_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-applypricelevelchange-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_applytaxrebate">applyTaxRebate()</h3>
+<div class="applytaxrebate"><div class="documentmodel-applytaxrebate-page"><p>Sets the tax_rebate_persisted field to 0 or 1 and saves the document.<br /></p>
+<h4 id="methods_applytaxrebate_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run applyTaxRebate function on model object
+  test.applyTaxRebate();
+});
+</code></pre>
+</div><h5 id="methods_applytaxrebate_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-applytaxrebate-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_canceldocument">cancelDocument()</h3>
+<div class="canceldocument"><div class="documentmodel-canceldocument-page"><p>Sets the status of document to 2 (cancelled)<br />
+this function has been Deprectated, instead set the status = 2 and then save.</p>
+</div></div>
+</li>
+<li><h3 id="methods_checkcentralbalance">checkCentralBalance()</h3>
+<div class="checkcentralbalance"><div class="documentmodel-checkcentralbalance-page"><p>Checks the customers Central Credit balance.<br /></p>
+<h4 id="methods_checkcentralbalance_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run checkCentralBalance function on model object
+  test.checkCentralBalance();
+});
+</code></pre>
+</div><h5 id="methods_checkcentralbalance_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-checkcentralbalance-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_copycustomerfromcentral">copyCustomerFromCentral(customerID)</h3>
+<div class="copycustomerfromcentral"><div class="documentmodel-copycustomerfromcentral-page"><p>Retrieves customer information from the Central server and places it in the local database.<br />
+Uses the CentralCopyCustomerFromCentral RPC call.<br /></p>
+<h4 id="methods_copycustomerfromcentral_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run copyCustomerFromCentral function on model object
+  test.copyCustomerFromCentral(customerID);
+});
+</code></pre>
+</div><h5 id="methods_copycustomerfromcentral_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>customerID</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="documentmodel-copycustomerfromcentral-page"><p>customer sid of the customer to copy from Centrals</p>
+</div></td></tr></tbody></table><h5 id="methods_copycustomerfromcentral_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-copycustomerfromcentral-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_depositadd">depositAdd(deposit)</h3>
+<div class="depositadd"><div class="documentmodel-depositadd-page"><p>Adds a new Deposit to the document.<br /></p>
+<h4 id="methods_depositadd_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// Create new object
+  var newDeposit = {
+    taken_deposit_amount: 10,
+    usedsubtotal: 1
+  }
+// run depositAdd function on model object
+  test.depositAdd(newDeposit);
+});
+</code></pre>
+</div><h5 id="methods_depositadd_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>deposit</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-depositadd-page"><p>Object containing deposit values to add to the Document</p>
+</div></td></tr></tbody></table><h5 id="methods_depositadd_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-depositadd-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_detax">detax()</h3>
+<div class="detax"><div class="documentmodel-detax-page"><p>Sets the detax_flag to true and saves the document. This operation cannot be undone.<br /></p>
+<h4 id="methods_detax_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run detax function on model object
+  test.detax();
+});
+</code></pre>
+</div><h5 id="methods_detax_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-detax-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getalltenders">getAllTenders(params)</h3>
+<div class="getalltenders"><div class="documentmodel-getalltenders-page"><p>Loads all TenderModel objects associated with the Document.<br /></p>
+<h4 id="methods_getalltenders_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   var test = data[0];
+   test.getAllTenders(params);
+});
+</code></pre>
+</div><h5 id="methods_getalltenders_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-getalltenders-page"><p>object literal of filtering parameters <code>{ filter: &#39;document_sid,eq,123&#39;, sort: &#39;amount, desc&#39; }</code></p>
+</div></td></tr></tbody></table><h5 id="methods_getalltenders_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-getalltenders-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getdeposits">getDeposits(params)</h3>
+<div class="getdeposits"><div class="documentmodel-getdeposits-page"><p>Loads all DepositModel objects associated with the Document.<br /></p>
+<h4 id="methods_getdeposits_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+ var test = data[0];
+// run getDeposits function on model object
+ test.getDeposits();
+});
+</code></pre>
+</div><h5 id="methods_getdeposits_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-getdeposits-page"><p>object literal of filtering parameters <code>{ filter: &#39;document_sid,eq,123&#39;, sort: &#39;amount, desc&#39; }</code></p>
+</div></td></tr></tbody></table><h5 id="methods_getdeposits_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-getdeposits-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getgivetenders">getGiveTenders()</h3>
+<div class="getgivetenders"><div class="documentmodel-getgivetenders-page"><p>Loads all TenderModel objects associated with the Document that are GIVE tenders.<br /></p>
+<h4 id="methods_getgivetenders_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+ var test = data[0];
+// run getGiveTenders function on model object
+ test.getGiveTenders();
+});
+</code></pre>
+</div><h5 id="methods_getgivetenders_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-getgivetenders-page"><p>Promise object representing the result of the operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getitems">getItems(params)</h3>
+<div class="getitems"><div class="documentmodel-getitems-page"><p>Loads all ItemModel objects associated with the Document.<br /></p>
+<h4 id="methods_getitems_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+ var test = data[0];
+// run getItems function on model object
+ test.getItems();
+});
+</code></pre>
+</div><h5 id="methods_getitems_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-getitems-page"><p>object literal of filtering parameters <code>{ filter: &#39;document_sid,eq,123&#39;, sort: &#39;price, desc&#39; }</code></p>
+</div></td></tr></tbody></table><h5 id="methods_getitems_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-getitems-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_gettaketenders">getTakeTenders()</h3>
+<div class="gettaketenders"><div class="documentmodel-gettaketenders-page"><p>Loads all TenderModel objects associated with the Document that are TAKE tenders.<br /></p>
+<h4 id="methods_gettaketenders_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+ var test = data[0];
+// run getTakeTenders function on model object
+ test.getTakeTenders();
+});
+</code></pre>
+</div><h5 id="methods_gettaketenders_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-gettaketenders-page"><p>Promise object representing the result of the operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_insert">insert()</h3>
+<div class="insert"><div class="documentmodel-insert-page"><p>Inserts the current instance of DocumentModel to the server. Generating an HTTP POST request to the endpoint /document/<br /></p>
+<h4 id="methods_insert_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// create new instance of the model object
+var test = ModelService.create(&#39;Document&#39;);
+// run insert function on created model object
+test.insert();
+</code></pre>
+</div><h5 id="methods_insert_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-insert-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_itemadd">itemAdd(item)</h3>
+<div class="itemadd"><div class="documentmodel-itemadd-page"><p>Adds a new Item to the document.<br /></p>
+<h4 id="methods_itemadd_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+
+  newItem = ModelService.create(&#39;Item&#39;);
+// Set inventory item sid
+  newItem.invn_sbs_item_sid = &quot;#####&quot; // REQUIRED field - this field tells prism which inventory item is associated with the document item
+  newItem.item_description1 = &#39;Test Item&#39;;
+
+// run itemAdd function on model object
+  test.itemAdd(newItem);
+});
+</code></pre>
+</div><h5 id="methods_itemadd_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-itemadd-page"><p>object to add to the DocumentModel</p>
+</div></td></tr></tbody></table><h5 id="methods_itemadd_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-itemadd-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_itemremove">itemRemove(item)</h3>
+<div class="itemremove"><div class="documentmodel-itemremove-page"><p>Removes an existing item from the document.<br /></p>
+<h4 id="methods_itemremove_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run itemRemove function on model object
+  test.itemRemove(&#39;0123456789&#39;);
+});
+</code></pre>
+</div><h5 id="methods_itemremove_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="documentmodel-itemremove-page"><p>The SID of the item to remove from the Document</p>
+</div></td></tr></tbody></table><h5 id="methods_itemremove_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-itemremove-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_itemupdate">itemUpdate(item)</h3>
+<div class="itemupdate"><div class="documentmodel-itemupdate-page"><p>Updates an existing item from the document.<br /></p>
+<h4 id="methods_itemupdate_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+  var uItem = {
+    sid: 1234567890, // Requires Item SID
+    price: 11
+  }
+// run itemUpdate function on model object
+  test.itemUpdate(uItem);
+});
+</code></pre>
+</div><h5 id="methods_itemupdate_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="documentmodel-itemupdate-page"><p>Object with parameters for the item to update on the Document</p>
+</div></td></tr></tbody></table><h5 id="methods_itemupdate_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-itemupdate-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_persisttaxrebate">persistTaxRebate()</h3>
+<div class="persisttaxrebate"><div class="documentmodel-persisttaxrebate-page"><p>Sets the tax_rebate_persisted field to 1 or 2 and saves the document.<br /></p>
+<h4 id="methods_persisttaxrebate_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run persistTaxRebate function on model object
+  test.persistTaxRebate();
+});
+</code></pre>
+</div><h5 id="methods_persisttaxrebate_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-persisttaxrebate-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_preparefulfillingdocument">prepareFulfillingDocument(params)</h3>
+<div class="preparefulfillingdocument"><div class="documentmodel-preparefulfillingdocument-page"><p>Applies fees to the document after adding order items to it for fulfillment<br />
+Uses the PrepareFulfillingDoc RPC call.<br /></p>
+<h4 id="methods_preparefulfillingdocument_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run prepareFulfillingDocument function on model object
+  test.prepareFulfillingDocument();
+});
+</code></pre>
+</div><h5 id="methods_preparefulfillingdocument_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-preparefulfillingdocument-page"><ul>
+<li>JSON Object containing the following values:
+<code>{ feemode: 1, shippingmode: 1 }</code></li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_preparefulfillingdocument_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-preparefulfillingdocument-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_remove">remove()</h3>
+<div class="remove"><div class="documentmodel-remove-page"><p>Removes the current instance of DocumentModel from the server. Generating an HTTP DELETE request to the endpoint /document/:sid<br /></p>
+<h4 id="methods_remove_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+    var test = data[0];
+    test.remove();
+});
+</code></pre>
+</div><h5 id="methods_remove_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-remove-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_removecustomers">removeCustomers()</h3>
+<div class="removecustomers"><div class="documentmodel-removecustomers-page"><p>Removes all customers from the document buy setting the value of bt_cuid and st_cuid to null<br /></p>
+<h4 id="methods_removecustomers_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run removeCustomers function on model object
+  test.removeCustomers();
+});
+</code></pre>
+</div><h5 id="methods_removecustomers_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-removecustomers-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_removeitem">removeItem(item)</h3>
+<div class="removeitem"><div class="documentmodel-removeitem-page"><p>Removes an existing item from the document.<br /></p>
+<h4 id="methods_removeitem_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// get Item object
+  var newItem = ModelService.get(&#39;Item&#39;,{sid:&#39;98765&#39;});
+// run removeItem function on model object
+  test.removeItem(newItem);
+});
+</code></pre>
+</div><h5 id="methods_removeitem_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="documentmodel-removeitem-page"><p>The item to remove from the Document</p>
+</div></td></tr></tbody></table><h5 id="methods_removeitem_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-removeitem-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_removetender">removeTender(tender)</h3>
+<div class="removetender"><div class="documentmodel-removetender-page"><h4 id="methods_removetender_deprecated">Deprecated ( see tenderRemove )</h4>
+<p>Removes the specified TenderModel object from the document.<br /></p>
+<h4 id="methods_removetender_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// get tender object
+  var newTender = ModelService.get(&#39;Tender&#39;,{sid:&#39;98765&#39;});
+// run removeTender function on model object with tender object
+  test.removeTender(newTender);
+});
+</code></pre>
+</div><h5 id="methods_removetender_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>tender</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-removetender-page"><p>object to remove from the DocumentModel.</p>
+</div></td></tr></tbody></table><h5 id="methods_removetender_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-removetender-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_resendsendsale">resendSendSale()</h3>
+<div class="resendsendsale"><div class="documentmodel-resendsendsale-page"><p>Re-submits the send sale transaction for the document.<br /></p>
+<h4 id="methods_resendsendsale_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run resendSendSale function on model object
+  test.resendSendSale();
+});
+</code></pre>
+</div><h5 id="methods_resendsendsale_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-resendsendsale-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_resolvepackagecomponents">resolvePackageComponents(itemData)</h3>
+<div class="resolvepackagecomponents"><div class="documentmodel-resolvepackagecomponents-page"><p>Runs the package resolution process against the newly added item.<br /></p>
+<h4 id="methods_resolvepackagecomponents_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// get Item object
+  var newItem = ModelService.get(&#39;Item&#39;,{sid:&#39;98765&#39;});
+// run resolvePackageComponents function on model object
+  test.resolvePackageComponents(newItem);
+});
+</code></pre>
+</div><h5 id="methods_resolvepackagecomponents_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>itemData</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="documentmodel-resolvepackagecomponents-page"><p>The item to run the package resolution against</p>
+</div></td></tr></tbody></table><h5 id="methods_resolvepackagecomponents_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-resolvepackagecomponents-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_save">save()</h3>
+<div class="save"><div class="documentmodel-save-page"><p>Saves the current instance of DocumentModel to the server. Generates an HTTP PUT request to the endpoint /document/:sid<br /></p>
+<h4 id="methods_save_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;,cols:&#39;*&#39;}).then(function(data){
+  var test = data[0]; // assign returned data to variable
+  test.field = &#39;value&#39;;// change value in returned data
+  test.save(); // run function on variable
+});
+</code></pre>
+</div><h5 id="methods_save_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-save-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_spreaddiscount">spreadDiscount(params)</h3>
+<div class="spreaddiscount"><div class="documentmodel-spreaddiscount-page"><p>Spreads the document discount to sale or order items<br />
+Uses the SpreadDocumentDiscount RPC call.<br /></p>
+<h4 id="methods_spreaddiscount_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run spreadDiscount function on model object
+  test.spreadDiscount(params);
+});
+</code></pre>
+</div><h5 id="methods_spreaddiscount_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-spreaddiscount-page"><ul>
+<li>JSON Object containing the following values:</li>
+</ul>
+<p>1 spreadto: valid values are 0 for sale items, or 1 for order items.</p>
+</div></td></tr></tbody></table></div>
+</li>
+<li><h3 id="methods_tenderadd">tenderAdd(tender)</h3>
+<div class="tenderadd"><div class="documentmodel-tenderadd-page"><p>Adds a new Tender object to the document, but does not require a tender object to be created outside the function.<br /></p>
+<h4 id="methods_tenderadd_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+    var test = data[0];
+// assign data to variable
+    var newTender = {
+      amount: 10,
+      tender_type: 2,
+      tender_name: &#39;Cash&#39;
+      taken: 10
+    }
+// run tenderAdd function on model object with tender object
+    test.tenderAdd(newTender);
+});
+</code></pre>
+</div><h5 id="methods_tenderadd_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>tender</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-tenderadd-page"><p>Object containing the tender information to add to the document.</p>
+</div></td></tr></tbody></table></div>
+</li>
+<li><h3 id="methods_tenderremove">tenderRemove(tender)</h3>
+<div class="tenderremove"><div class="documentmodel-tenderremove-page"><p>Removes the specified tender from the document.<br /></p>
+<h4 id="methods_tenderremove_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run tenderRemove function on model object with specified
+  test.tenderRemove(&#39;123457890&#39;);
+});
+</code></pre>
+</div><h5 id="methods_tenderremove_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>tender</td><td><a href="" class="label type-hint type-hint-strung">strung</a></td><td><div class="documentmodel-tenderremove-page"><p>SID of tender to remove from the document.</p>
+</div></td></tr></tbody></table><h5 id="methods_tenderremove_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-tenderremove-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_unspreaddiscount">unspreadDiscount(params)</h3>
+<div class="unspreaddiscount"><div class="documentmodel-unspreaddiscount-page"><p>Unspreads the document discount from sale or order items<br />
+Uses the UnSpreadDocumentDiscount RPC call.<br /></p>
+<h4 id="methods_unspreaddiscount_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// run unspreadDiscount function on model object
+  test.unspreadDiscount(params);
+});
+</code></pre>
+</div><h5 id="methods_unspreaddiscount_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-unspreaddiscount-page"><ul>
+<li>JSON Object containing the following values:</li>
+</ul>
+<p>1 unspreadfrom: valid values are 0 for sale items, or 1 for order items.</p>
+</div></td></tr></tbody></table></div>
+</li>
+<li><h3 id="methods_updateitem">updateItem(item)</h3>
+<div class="updateitem"><div class="documentmodel-updateitem-page"><p>Updates an existing item from the document.<br /></p>
+<h4 id="methods_updateitem_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Document
+ModelService.get(&#39;Document&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var test = data[0];
+// get Item object
+  var newItem = ModelService.get(&#39;Item&#39;,{sid:&#39;98765&#39;});
+  newItem.price = 12;
+// run updateItem function on model object
+  test.updateItem(newItem);
+});
+</code></pre>
+</div><h5 id="methods_updateitem_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>item</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="documentmodel-updateitem-page"><p>The item to update on the Document</p>
+</div></td></tr></tbody></table><h5 id="methods_updateitem_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-updateitem-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

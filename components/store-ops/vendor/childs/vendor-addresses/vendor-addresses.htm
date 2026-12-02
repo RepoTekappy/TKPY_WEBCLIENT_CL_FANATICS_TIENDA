@@ -1,0 +1,50 @@
+<div class="vendor-contact-information">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="col-xs-12 no-padding">
+        <div class="row row-container mobile-screen-title md">
+            <div class="col-xs-4">
+                <div class="text-with-elipsis">
+                    <span data-translate="4979">More Addresses</span>
+                </div>
+            </div>
+            <div class="col-xs-8 align-right">
+                <div class="btn-group" role="group">
+                    <vendor-new-address-button disable="state.disableNewButton" on-address-created="state.addToAddressList"></vendor-new-address-button>
+                    <vendor-remove-address-button disable="state.disableRemoveButton" on-address-removed="state.removeSelectedAddress"></vendor-remove-address-button>
+                    <vendor-make-primary-address-button disable="state.disableSetPrimaryButton" on-button-click="state.setAddressAsPrimary"></vendor-make-primary-address-button>
+                </div>
+            </div>
+        </div>
+        <div class="row row-container vendor-tab-content">
+            <div class="col-xs-12 padding-20">
+                <uib-accordion close-others="true">
+                    <div uib-accordion-group ng-repeat="address in state.addressList | filter:{primaryflag:false} | filter:{toRemove:false} | filter:{active:true}" is-open="address.action.open" ng-disabled="state.newAddressActive">
+                        <uib-accordion-heading>
+                            <h4 class="panel-title">
+                                <div class="row no-margin no-padding">
+                                    <div class="col-xs-1 center-block">
+                                        <input type="checkbox" ng-disabled="state.disableOnReadOnlyMode()" ng-model="address.action.selected" ng-if="!address.isNew">
+                                    </div>
+                                    <div class="col-xs-11" ng-click="address.action.toggleOpen()">
+                                        <a class="accordion-toggle"> {{state.getFullAddress(address)}} <span class="label label-success" ng-if="address.primaryflag" data-translate="537">Primary</span></a>
+                                        <i class="pull-right glyphicon" ng-class="{'glyphicon-chevron-down': address.action.open, 'glyphicon-chevron-right': !address.action.open}"></i>
+                                    </div>
+                                </div>
+                            </h4>
+                        </uib-accordion-heading>
+                        <vendor-address-card mode="mode" countries="countries" address="address" types="types" on-add-button-click="state.refreshAddressList" on-cancel-button-click="state.clearLastAddress"></vendor-address-card>
+                    </div>
+                </uib-accordion>
+                <p ng-if="state.showEmptyMessage()"><em data-translate="4980">There are no records of addresses for this vendor, press the Add New Address button to create a new one.</em></p>
+            </div>
+        </div>
+    </div>
+</div>

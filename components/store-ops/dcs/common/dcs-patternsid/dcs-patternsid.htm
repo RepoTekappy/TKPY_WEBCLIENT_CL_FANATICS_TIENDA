@@ -1,0 +1,13 @@
+<label class="control-label">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <span data-translate="5029">Allocation Pattern</span>
+</label>
+<rp-select-input ng-if="$ctrl.patterns" form="$ctrl.dcs.formState" allow-none="true" ng-disabled="$ctrl.sp.mode==='view'" ng-model="$ctrl.dcs.active.patternsid" repeater-data="$ctrl.patterns" suppress-translate="true" key-string="'patternname'" value-key="'sid'" default-obj="$ctrl.defaultObj"></rp-select-input>

@@ -1,0 +1,45 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="modal-content">
+    <div class="modal-header">
+        <h4 data-translate="4169">Transfer Slip Details</h4>
+    </div>
+    <div class="modal-body" style="min-height:550px;">
+      <div class="row" style="padding: 1em 0em;">
+        <div class="col-xs-6" ng-if="isSublocationEnabled">
+          <label class="col-xs-2 control-label" for="sub_location" data-translate="7481">Sublocation</label>
+          <div class="col-xs-6">
+            <sublocation-document-combobox sublocation-area="'slip'" doc="transferSlip.slip" on-change="changeSublocationId(value)" ng-disabled="!transferSlip.isEdit||transferSlip.slip.status!==3"></sublocation-document-combobox>
+          </div>
+        </div>
+      </div>
+        <div class="row form-group">
+            <div class="col-xs-12">
+                <ul class="nav nav-tabs">
+                    <li class="{{(x.active)?'active':''}}" ng-repeat="x in tabs">
+                        <a ng-click="setTab(x)">
+                            {{x.txt | translate}}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <slip-details-general ng-show="activeTab==='general'"></slip-details-general>
+                <slip-details-comments ng-show="activeTab==='comments'" slipsid="transferSlip.slip.sid"></slip-details-comments>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer text-right">
+      <button type="button" class="btn btn-info" ng-click="closeDetails();">
+        <span data-translate="583">Close</span>
+      </button>
+    </div>
+</div>

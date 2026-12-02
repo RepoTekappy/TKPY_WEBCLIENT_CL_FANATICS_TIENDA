@@ -1,0 +1,11 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<select class="form-control" blur-on-change ng-class="{'required':requiredField}" ng-required="(required===false)?false:true" ng-options="opt.value as opt.name for opt in options" ng-disabled="(disable)||blockPayee" ng-model="subject" ng-blur="updateSlowly($event);">
+	<option value="" style="display:none"></option>
+</select>

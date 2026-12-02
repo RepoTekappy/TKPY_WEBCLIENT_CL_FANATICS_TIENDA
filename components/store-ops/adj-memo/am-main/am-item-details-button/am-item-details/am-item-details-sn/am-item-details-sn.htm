@@ -1,0 +1,61 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<form novalidate id="invnSnForm" name="invnSnForm" class="form-horizontal">
+  <div class="panel-body">
+    <div id="snEntryHeaders">
+      <div class="row" style="margin-bottom: 0">
+        <div class="col-xs-4">
+          <h4 data-translate="5709">Serial Number</h4>
+        </div>
+        <div class="col-xs-1"><h4 data-translate="3950">Orig Qty</h4></div>
+        <div class="col-xs-1"><h4 data-translate="5764">Adj Qty</h4></div>
+        <div class="col-xs-3"><h4 data-translate="884">Note</h4></div>
+        <div class="col-xs-3" ng-if="isSubLocationsEnabled">
+          <h4 data-translate="7481">Sublocation</h4>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <hr class="bold-hr">
+        </div>
+      </div>
+    </div>
+    <div id="snitemlist" class="container-fluid height50 autoOverflow">
+      <div class="row" ng-repeat="snItem in currAdjItemSnList track by $index">
+        <div class="row">
+          <div class="form-group has-feedback list-group-item no-border">
+            <div class="col-xs-4">
+              <ng-form name="serNoForm">
+                <div>
+                  <input type="text" ng-class="((snItem.serialtype === 2)&&(!snItem.serialno)) ? 'has-error' : (!snItem.serialno) ? 'has-warning' : 'has-success'" class="form-control uppercase" ng-keydown="tabToNext($event,snItem,serNoForm)" tabindex="{{ 1000 + $index }}" maxlength="50" id="itemSerialNumber{{ $index }}" name="itemSerialNumber" ng-model="snItem.serialno" ng-blur="validateSerNo(snItem,serNoForm)" ng-change="serNoChange(snItem,serNoForm)" ng-disabled="mode!=='new'">
+                  <i class="glyphicon glyphicon-search form-control-feedback" id="serNoLookupIcon" ng-click="serNoLookup(snItem,serNoForm,store)"></i>
+                </div>
+                <div class="error" ng-if="serNoForm.itemSerialNumber.$error.unique && !isSubLocationsEnabled">
+                  <span class="text-danger" data-translate="3381">Duplicate</span>
+                </div>
+              </ng-form>
+            </div>
+            <div class="col-xs-1">
+              <input type="text" class="form-control" disabled="disabled" id="adjSnOrigQty" name="adjSnOrigQty" ng-model="snItem.origqty">
+            </div>
+            <div class="col-xs-1">
+              <input type="text" class="form-control" disabled="disabled" id="adjSnAdjQty" name="adjSnAdjQty" ng-model="snItem.adjqty">
+            </div>
+            <div class="col-xs-3">
+              <input type="text" class="form-control" ng-disabled="disable || mode!=='new'" id="adjSnNote" name="adjSnNote" ng-model="snItem.notes">
+            </div>
+            <div class="col-xs-3" ng-if="isSubLocationsEnabled">
+              <input type="text" class="form-control" disabled="disabled" ng-model="snItem.subloccode">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

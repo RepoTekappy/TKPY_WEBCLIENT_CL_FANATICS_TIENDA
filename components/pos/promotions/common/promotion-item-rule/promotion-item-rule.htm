@@ -1,0 +1,70 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div>
+  <div ng-if="itemRules.length > 0" ng-repeat="rule in itemRules" class="row row-container">
+    <div class="form-group">
+      <promo-item-filter-button import-action="importAction" disabled="ngDisabled" ruleindex="$index" item-filter-resource="itemFilterResource">
+      </promo-item-filter-button>
+    </div>
+    <div class="form-group" ng-if="service.active.general_promo_type !== 1">
+      <label data-translate="3871">Item Qty</label>
+      <input class="form-control" type="text" numberonly="" required-box="" non-zero="" required-status="{{service.isFormInvalid('validation_itemrule', rule)}}" ng-disabled="ngDisabled || ([1,2].indexOf(service.active.reward_validation_mode) !== -1)" data-currency-formatter="number" ng-model="rule.qty" ng-blur="saveRule($index)" enter-blur="undefined">
+    </div>
+    <div class="form-group" ng-if="fields !== 2">
+      <label data-translate="4369">Item Subtotal</label>
+      <input type="text" numberonly="" data-currency-formatter="currency" min="0" ng-disabled="ngDisabled" ng-model="rule.subtotal" ng-blur="saveRule($index)" enter-blur="undefined" class="form-control">
+    </div>
+    <div class="form-group" ng-if="fields === 2">
+      <label for="discount_type" data-translate="1150">Discount Type</label>
+      <select id="discount_type" class="form-control" blur-on-change="" ng-model="rule.disc_type" ng-disabled="ngDisabled" ng-blur="saveRule($index)" ng-options="opt.value as opt.name for opt in discountTypes">
+        <option value="" style="display:none"></option>
+      </select>
+    </div>
+    <div class="form-group" ng-if="fields === 2">
+      <label data-translate="4363">Discount Value</label>
+      <div ng-if="rule.disc_type !== 4">
+        <input type="text" ng-if="rule.disc_type !== 1" numberonly="" data-currency-formatter="currency" ng-disabled="ngDisabled" class="form-control" ng-model="rule.disc_value" ng-blur="saveRule($index)" enter-blur="undefined">
+        <input type="text" ng-if="rule.disc_type === 1" numberonly="" data-currency-formatter="number" ng-disabled="ngDisabled" class="form-control" ng-model="rule.disc_value" ng-blur="saveRule($index)" enter-blur="undefined">
+      </div>
+      <div ng-if="rule.disc_type === 4">
+        <select id="discount_value" class="form-control" blur-on-change ng-required="true" ng-model="rule.reward_validation_pl_sid" ng-disabled="ngDisabled" ng-blur="saveRule($index)" ng-options="pl.value as pl.name for pl in discountPlPrices">
+          <option value="" style="display:none"></option>
+        </select>
+      </div>
+    </div>
+
+    <div ng-if="rule.disc_type === 4">
+      <div class="form-group">
+        <label for="add_discount_type">Additional Discount Type</label>
+        <select id="add_discount_type" class="form-control" blur-on-change="" ng-model="rule.additional_disc_type" ng-disabled="ngDisabled" ng-blur="saveRule($index)" ng-options="opt.value as opt.name for opt in getAdditionalDiscountTypesPL()">
+          <option value=""> None </option>
+        </select>
+      </div>
+      <div ng-if="rule.additional_disc_type === 1 || rule.additional_disc_type === 2">
+        <div class="form-group">
+          <label>Additional Discount Value</label>
+          <input type="text" ng-if="rule.additional_disc_type === 1" numberonly="" data-currency-formatter="number" ng-disabled="ngDisabled" class="form-control" ng-model="rule.additional_disc_value" ng-blur="saveRule($index)" enter-blur="undefined">
+          <input type="text" ng-if="rule.additional_disc_type === 2" numberonly="" data-currency-formatter="currency" ng-disabled="ngDisabled" class="form-control" ng-model="rule.additional_disc_value" ng-blur="saveRule($index)" enter-blur="undefined">
+        </div>
+      </div>
+    </div>
+
+    <div class="text-right">
+      <button class="btn btn-danger" ng-disabled="ngDisabled" ng-if="!$first && itemRules.length>1" ng-click="removeRule($index)" type="button">
+        <span data-translate="544">Delete</span>
+      </button>
+    </div>
+    <hr>
+  </div>
+  <div ng-if="!(resource==='PromotionValidationItemRule' && service.active.general_promo_type===1)" class="form-group">
+    <button class="btn btn-primary full" ng-disabled="ngDisabled" ng-click="addRule()" type="button">
+      <span ng-if="itemRules.length > 0" data-translate="4370">Additional Rule</span>
+    </button>
+  </div>
+</div>

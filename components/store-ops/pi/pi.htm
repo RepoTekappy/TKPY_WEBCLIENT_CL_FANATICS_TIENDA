@@ -1,0 +1,39 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div name="pi">
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h3 data-translate="3682">Physical Inventory</h3>
+    </div>
+    <div class="panel-body height">
+      <div class="panel panel-default" ng-if="runIt">
+        <div class="pi-sheet panel-heading">
+          <h4 data-translate="3708">PI Sheets</h4>
+        </div>
+        <div class="panel-body" ui-i18n="{{lang}}">
+          <div ng-if="piGrid.data.length>0" class="grid" id="piGrid" ui-grid-resize-columns ui-grid-selection ui-grid="piGrid">
+          </div>
+        </div>
+        <div class="panel-footer">
+          <div class="row">
+            <div class="col-xs-12 text-center">
+              <paging-control ng-if="(piGrid.data.length || piGrid.totalRecords)" grid-reference="gridApi" total-records="piGrid.totalRecords" results-per-page="piGrid.pageSize" call-back="searchPiSheets" init-page="piGrid.page">
+              </paging-control>
+              <br>
+              <div ng-if="piGrid.totalRecords">
+                <div class="badge-info badge record-count"><span data-translate="2789">Total Records</span> {{piGrid.totalRecords}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <action-button-bar action-bar="buttonBarPISheet"></action-button-bar>
+</div>

@@ -1,0 +1,10 @@
+<div ng-if="$ctrl.picker&&!$ctrl.dateChange">
+  <p class="input-group" ng-class="{'red-border':$ctrl.isValid===false}">
+    <span class="input-group-btn">
+    <button type="button" class="btn btn-default" ng-disabled="$ctrl.ngDisabled" ng-click="$ctrl.openCalendar($event)">
+      <i class="glyphicon glyphicon-calendar"></i>
+    </button>
+  </span>
+    <input type="button" class="form-control" ng-disabled="$ctrl.ngDisabled" datetime-picker="{{$ctrl.format}}" ng-model="$ctrl.ngModel" value="{{($ctrl.ngModel&&$ctrl.ngModel!=='')?($ctrl.ngModel | date:$ctrl.format):($ctrl.picker.placeholder)}}" is-open="$ctrl.picker.open" ng-click="$ctrl.openCalendar()" datepicker-options="$ctrl.picker.dateOptions" timepicker-options="$ctrl.picker.timeOptions" button-bar="$ctrl.picker.buttonBar" enable-time="$ctrl.enableTime" close-on-date-selection="true" when-closed="$ctrl.picker.closed()" placeholder="{{$ctrl.picker.placeholder}}">
+  </p>
+</div>

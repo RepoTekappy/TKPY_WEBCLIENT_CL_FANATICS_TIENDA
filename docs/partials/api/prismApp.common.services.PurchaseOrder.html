@@ -1,0 +1,47 @@
+<h1><code ng:non-bindable="">PurchaseOrder</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-purchaseorder-page"><p>Service that handles Purchase Order operations.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;PurchaseOrder&#39;,
+ function($scope, PurchaseOrder){
+
+}]);
+</code></pre>
+</div></div>
+<h2 id="dependencies">Dependencies</h2>
+<ul class="dependencies"><li><code ng:non-bindable=""><a href="#/api/ng.$state">$state</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.PrismUtilities">PrismUtilities</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$q">$q</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$stateParams">$stateParams</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.Permissions">Permissions</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.services.FeeTypes">FeeTypes</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.services.AllocationPattern">AllocationPattern</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$http">$http</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$interval">$interval</a></code>
+</li>
+</ul>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_add">add(items)</h3>
+<div class="add"><div class="purchaseorder-add-page"><p>Generates a Purchase Order with the indicated items on it<br /></p>
+<h4 id="methods_add_usage-example">Usage Example</h4>
+<pre><code class="lang-js">           PurchaseOrder.add(items);
+</code></pre>
+</div><h5 id="methods_add_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>items</td><td><a href="" class="label type-hint type-hint-array">array</a></td><td><div class="purchaseorder-add-page"><p>array of item objects to be added to purchase order</p>
+</div></td></tr></tbody></table><h5 id="methods_add_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="purchaseorder-add-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

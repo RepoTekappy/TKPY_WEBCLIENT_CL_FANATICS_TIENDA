@@ -1,0 +1,17 @@
+<div>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <button ng-if="button.getLayout() === 0" type="button" ng-disabled="button.disable()" class="btn btn-info" ng-click="button.action()" event-name="createTransferSlipFromInventory">
+        <span data-translate="4729">New Transfer Slip</span>
+    </button>
+    <button ng-if="button.getLayout() === 1" class="btn btn-info btn-block" ng-disabled="button.disable()" ng-click="button.action()" type="button" event-name="createTransferSlipFromInventory">
+        <span data-translate="4729">New Transfer Slip</span>
+    </button>
+</div>

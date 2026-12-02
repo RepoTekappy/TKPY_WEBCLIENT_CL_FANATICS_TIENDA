@@ -1,0 +1,31 @@
+<div class="panel panel-default">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <ng-form name="form.fees">
+    <div class="panel-heading">
+      <h4 data-translate="3229">Fee</h4>
+    </div>
+    <div class="panel-body po-details-panel">
+      <div class="row form-group">
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="694">Fee Type</label>
+          <rp-select-input ng-readonly="purchaseOrder.isReadOnly" ng-model="purchaseOrder.fee.purchfeetypesid " ng-disabled="!purchaseOrder.isEdit||feeTypes.length===0" ng-change="saveFee($index);" class="{{fieldClass}}" key-string="'feename'" value-key="'sid'" repeater-data="activeFeeTypes" form="form.fees">
+          </rp-select-input>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <label class="control-label" data-translate="693">Fee Amount</label>
+          <input enter-blur="undefined" ng-readonly="purchaseOrder.isReadOnly" type="text" ng-disabled="!purchaseOrder.isEdit||feeTypes.length===0||(purchaseOrder.fee.feetype===''||purchaseOrder.fee.feetype===undefined)" class="form-control {{fieldClass}}" ng-blur="saveFee();" ng-required="true" ng-model="purchaseOrder.fee.amt" numberonly="undefined" data-currency-formatter="currency">
+        </div>
+      </div>
+    </div>
+  </ng-form>
+</div>

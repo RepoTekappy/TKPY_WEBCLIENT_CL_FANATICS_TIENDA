@@ -1,0 +1,145 @@
+<h1><code ng:non-bindable="">CurrencyModel</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.models</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-models-currencymodel-page"><p>Business Object that handles CRUD operations on server side Currency.<br />
+In addition it contains convenience methods for accessing child Business Objects.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> ModelService.get(&#39;Currency&#39;).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Getting specific Currency requires parameters including the sid<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Currency&#39;,{sid:#######}).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Also supports filters and specifying requested columns.<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Currency&#39;,{cols:&#39;*&#39;,filter:&#39;field,eq,value&#39;}).then(function(data){
+   console.log(data[0])
+ });
+</code></pre>
+</div></div>
+<h2 id="dependencies">Dependencies</h2>
+<ul class="dependencies"><li><code ng:non-bindable=""><a href="#/api/prismApp.common.models.BaseModel">BaseModel</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.models.ModelService">ModelService</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$filter">$filter</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$http">$http</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$q">$q</a></code>
+</li>
+</ul>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_insert">insert()</h3>
+<div class="insert"><div class="currencymodel-insert-page"><p>Inserts the current instance of CurrencyModel to the server. Generating an HTTP POST request to the endpoint /crrency/<br /></p>
+<h4 id="methods_insert_usage-example">Usage Example</h4>
+<pre><code class="lang-js">var test = ModelService.create(&#39;Currency&#39;); // create new instance of the model object
+test.alphabetic_code = &#39;XXX&#39;; // Required Field
+test.insert(); // run insert function on created model object
+</code></pre>
+</div><h5 id="methods_insert_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="currencymodel-insert-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_remove">remove()</h3>
+<div class="remove"><div class="currencymodel-remove-page"><p>Removes the current instance of CurrencyModel from the server. Generating an HTTP DELETE request to the endpoint /currency/:sid<br /></p>
+<h4 id="methods_remove_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Currency
+ModelService.get(&#39;Currency&#39;,{sid:&#39;123456&#39;}).then(function(data){
+    var test = data[0];
+    test.remove();
+});
+</code></pre>
+</div><h5 id="methods_remove_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="currencymodel-remove-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_save">save()</h3>
+<div class="save"><div class="currencymodel-save-page"><p>Saves the current instance of CurrencyModel to the server. Generating an HTTP PUT request to the endpoint /currency/:sid<br /></p>
+<h4 id="methods_save_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Currency
+ModelService.get(&#39;Currency&#39;,{sid:&#39;123456&#39;,cols:&#39;*&#39;}).then(function(data){
+  var test = data[0]; // assign returned data to variable
+  test.field = &#39;value&#39;;// change value in returned data
+  test.save(); // run function on variable
+});
+</code></pre>
+</div><h5 id="methods_save_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="currencymodel-save-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_adddenomination">addDenomination(denomination)</h3>
+<div class="adddenomination"><div class="documentmodel-adddenomination-page"><p>Adds a Denomination Object passed in to the current Currency.<br /></p>
+<h4 id="methods_adddenomination_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Currency
+ModelService.get(&#39;Currency&#39;,{sid:&#39;123456&#39;}).then(function(data){
+    var newDen = ModelService.Create(&#39;Denomination&#39;);
+    newDen.denomination_name = &#39;Test&#39;;
+    newDen.multiplier = 100;
+    test.addDenomination(newDen); // run addDenomination function on model object with included object&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_adddenomination_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>denomination</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-adddenomination-page"><ul>
+<li>Object containing denomination model</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_adddenomination_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-adddenomination-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_convertcurrency">convertCurrency(currencySid, targetCurrencySid, amount, rounding, transactionMode)</h3>
+<div class="convertcurrency"><div class="documentmodel-convertcurrency-page"><p>Converts amount from one currency to another currency</p>
+<h4 id="methods_convertcurrency_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Currency
+ModelService.get(&#39;Currency&#39;,{sid:&#39;123456&#39;}).then(function(data){
+// run convertCurrency function on model object
+  test.convertCurrency(&#39;123456789&#39;,&#39;987654321&#39;,1000,true,give);
+});
+</code></pre>
+</div><h5 id="methods_convertcurrency_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>currencySid</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-convertcurrency-page"><ul>
+<li>SID of the starting currency</li>
+</ul>
+</div></td></tr><tr><td>targetCurrencySid</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="documentmodel-convertcurrency-page"><ul>
+<li>SID of the target currency</li>
+</ul>
+</div></td></tr><tr><td>amount</td><td><a href="" class="label type-hint type-hint-number">number</a></td><td><div class="documentmodel-convertcurrency-page"><ul>
+<li>amount of currency</li>
+</ul>
+</div></td></tr><tr><td>rounding</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="documentmodel-convertcurrency-page"><ul>
+<li>use rounding on amount</li>
+</ul>
+</div></td></tr><tr><td>transactionMode</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="documentmodel-convertcurrency-page"><ul>
+<li>mode of transaction</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_convertcurrency_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-convertcurrency-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_formatcurrency">formatCurrency(amount)</h3>
+<div class="formatcurrency"><div class="documentmodel-formatcurrency-page"><p>Formats submitted amount as selected currency.<br /></p>
+<h4 id="methods_formatcurrency_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Currency
+ModelService.get(&#39;Currency&#39;,{sid:&#39;123456&#39;}).then(function(data){
+// run formatCurrency function on submitted currency amount
+    test.formatCurrency(1000);
+});
+</code></pre>
+</div><h5 id="methods_formatcurrency_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>amount</td><td><a href="" class="label type-hint type-hint-number">number</a></td><td><div class="documentmodel-formatcurrency-page"><p>to be formatted</p>
+</div></td></tr></tbody></table><h5 id="methods_formatcurrency_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-number">number</a></td><td><div class="documentmodel-formatcurrency-page"><p>Filtered currency amount</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getdenominations">getDenominations(params)</h3>
+<div class="getdenominations"><div class="documentmodel-getdenominations-page"><p>Loads all DenominationModel objects associated with the Currency.<br /></p>
+<h4 id="methods_getdenominations_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Currency
+ModelService.get(&#39;Currency&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  // run getDenomination function on model object
+  test.getDenominations({currency_sid:123456789,filter: &#39;active,eq,true&#39;, sort: &#39;decimals, rounding&#39;});
+});
+</code></pre>
+</div><h5 id="methods_getdenominations_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentmodel-getdenominations-page"><p>object literal of filtering parameters <code>{ filter: &#39;active,eq,true&#39;, sort: &#39;decimals, rounding&#39; }</code></p>
+</div></td></tr></tbody></table><h5 id="methods_getdenominations_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="documentmodel-getdenominations-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

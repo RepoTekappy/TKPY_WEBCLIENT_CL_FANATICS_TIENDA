@@ -1,0 +1,47 @@
+<h1><code ng:non-bindable="">ButtonHooksManager</code>
+<div><span class="hint">service in module <code ng:non-bindable="">Customizations</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="customizations-buttonhooksmanager-page"><p>ButtonHooksManager handles the registration of custom handlers that will be invoked when the click event of existing buttons fires within the Retail Pro Prism client.</p>
+<h3 id="description_usage">Usage</h3>
+<pre><code class="lang-js">ButtonHooksManager.addHandler([&#39;before_posTransactionTenderTransaction&#39;],
+    function(NotificationService){
+        NotificationService.addAlert(&#39;This is a hello world message&#39;, &#39;HELLO WORLD!&#39;);
+    }
+);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_addhandler">addHandler(events, handler)</h3>
+<div class="addhandler"><div class="sidebuttonsmanager-addhandler-page"><p>Registers the provided handler to the events defined in the events parameter. The <code>event-name</code> attached to the button should be used to register your handler prefixed with <code>before_</code> or <code>after_</code> to indicate when the handler should be executed.</p>
+</div><h5 id="methods_addhandler_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>events</td><td><a href="" class="label type-hint type-hint-array">array</a></td><td><div class="sidebuttonsmanager-addhandler-page"><p>An array of event names to register the provided handler.</p>
+</div></td></tr><tr><td>handler</td><td><a href="" class="label type-hint type-hint-function">function</a></td><td><div class="sidebuttonsmanager-addhandler-page"><p>The function that will be invoked when one of the provided events is fired.</p>
+<p><strong>valid handler formats:</strong></p>
+<p><strong>note:</strong> <em>the second or third option must be used if the code will be minified.</em></p>
+<pre><code class="lang-js">var myHandler = function(dependency_1, dependency_2, dependency_3){
+    //...
+};
+</code></pre>
+<pre><code class="lang-js">var myHandler = [&#39;dependency_1&#39;, &#39;dependency_2&#39;, &#39;dependency_3&#39;,
+    function(dependency_1, dependency_2, dependency_3) {
+        //...
+    }
+];
+</code></pre>
+<pre><code class="lang-js">var handlers = function(dependency_1, dependency_2, dependency_3) {
+    //...
+};
+
+handler.$inject = [
+    &#39;dependency_1&#39;,
+    &#39;dependency_2&#39;,
+    &#39;dependency_3&#39;
+];
+</code></pre>
+</div></td></tr></tbody></table></div>
+</li>
+</ul>
+</div>
+</div>

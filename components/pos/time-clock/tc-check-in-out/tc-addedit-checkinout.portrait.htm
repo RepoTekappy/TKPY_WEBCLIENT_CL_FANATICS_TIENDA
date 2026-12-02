@@ -1,0 +1,106 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="form">
+  <div class="panel no-margin panel-default portrait-panel">
+    <div class="panel-heading portrait-panel-header height10" style="border-radius: 0px">
+      <h4 class="top-padding15"><span data-translate="3213">Time Clock</span> -
+        <span ng-if="tcRefService.active.event_type===0" data-translate="511">Check In</span>
+        <span ng-if="tcRefService.active.event_type===1" data-translate="512">Check Out</span>
+      </h4>
+    </div>
+
+    <div class="modal-body" ng-class="{'height25':(tcRefService.page==='login'&&!form.bioLoginRunning),'height35':(tcRefService.page==='login'&&form.bioLoginRunning),'height60':(tcRefService.page==='timeclock')};" style="overflow: auto;">
+
+      <!-- Notification page after check In/Out completed -->
+      <div ng-show="tcRefService.page==='done'">
+        <div class="modal-body">
+          <h1>
+            {{tcRefService.active.employee_full_name}}
+            <br>
+            <span ng-if="tcRefService.active.event_type===0" data-translate="511">Check In</span>
+            <span ng-if="tcRefService.active.event_type===1" data-translate="512">Check Out</span>
+            <br>
+            {{tcRefService.active.event_datetime | cleanDate}}
+          </h1>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary btn-lrg" ng-click="close(true)" type="button"><span data-translate="583">Close</span></button>
+        </div>
+      </div>
+
+      <!-- Login page -->
+      <div ng-show="tcRefService.page==='login'">
+        <div class="row">
+          <div class="col-xs-12">
+            <label class="control-label" data-translate="878">Employee</label>
+          </div>
+        </div>
+        <div class="row form-group">
+          <div class="col-xs-12">
+            <input id="tcUserName" type="text" ng-model="user.name" class="form-control">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xs-12">
+            <label class="control-label" data-translate="1212">Password</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xs-12">
+            <input name="tcUserPassword" type="password" ng-model="user.password" class="form-control" maxlength="24">
+          </div>
+        </div>
+        <div class="row top-margin" ng-show="form.bioLoginRunning">
+          <div class="col-xs-12">
+            <div class="alert alert-info" role="alert"><span data-translate="5880">Please place your finger on the scanner.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Check In/Out page -->
+      <div ng-show="tcRefService.page==='timeclock'">
+        <div class="row col-xs-12">
+          <label class="control-label"><span data-translate="2899">{{modeTxt}}</span> <span data-translate="2900">For</span></label>
+        </div>
+        <div class="row col-xs-12 form-group" style="padding:0">
+          <rp-select-input permissions="['changecheckinoutemployee']" suppress-translate="objEmps.suppressTranslate" ng-disabled="objEmps.isDisabled" call-back="objEmps.http()" is-last-page="objEmps.isLastPage" page="objEmps.page" filter-string="objEmps.searchString" repeater-data="objEmps.listData" key-string="objEmps.textKey" value-key="objEmps.valueKey" default-obj="objEmps.defaultObj" ng-required="true" ng-model="tcRefService.active.employee_sid">
+          </rp-select-input>
+        </div>
+
+        <div class="row col-xs-12 form-group">
+          <p class="input-group {{fieldClass}}" ng-click="openCalendar($event, 'checkInOutDate')" ng-required="true" data-permission="changecheckinoutdatetime">
+                        <span class="input-group-btn">
+                          <button type="button" class="btn btn-default"><i class="glyphicon glyphicon-calendar"></i></button>
+                        </span>
+            <input type="button" class="form-control" datetime-picker="medium" datepicker-options="checkInOutDate.datepickerOptions" ng-model="checkInOutDate.date" value="{{(checkInOutDate.date)?(checkInOutDate.date | date:'medium'):(checkInOutDate.placeholder)}}" is-open="checkInOutDate.open" button-bar="checkInOutDate.buttonBar" enable-time="true" timepicker-options="checkInOutDate.timepickerOptions" when-closed="checkInOutDate.closed()" placeholder="{{checkInOutDate.placeholder}}">
+          </p>
+        </div>
+        <div class="row col-xs-12">
+          <label class="control-label"><span data-translate="884">Note</span></label>
+        </div>
+        <div class="row col-xs-12">
+          <textarea ng-model="tcRefService.active.notes" style="resize:none" class="form-control" cols="55" rows="10"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div ng-if="tcRefService.page==='login'" class="modal-footer text-right">
+      <button class="btn btn-default btn-lg" ng-if="isBio" event-name="biometricLogin" type="button" id="biometricLoginButton" name="biometricLoginButton" ng-click="processClockEvent(true)"><span data-translate="5937">Biometric Login</span></button>
+      <button class="btn btn-primary btn-lg" ng-click="processClockEvent(false)" ng-disabled="!user.name || !user.password" type="button"><span data-translate="800">Next</span></button>
+      <button class="btn btn-primary btn-lg" ng-click="cancel()" type="button"><span data-translate="1.2">Cancel</span></button>
+    </div>
+
+    <div ng-if="tcRefService.page==='timeclock'" class="modal-footer right">
+      <button class="btn btn-primary btn-lrg" ng-if="tcRefService.mode!=='edit'" type="button" ng-disabled="!tcRefService.active.employee_sid || form.disabled" ng-click="clockIt()"><span data-translate="547">Save </span></button>
+      <button class="btn btn-primary btn-lrg" ng-if="tcRefService.mode==='edit'" type="button" ng-disabled="!tcRefService.active.employee_sid || form.disabled || !tcRefService.isDirty()" ng-click="clockIt()"><span data-translate="547">Save </span></button>
+      <button class="btn btn-primary btn-lrg" ng-click="cancel()" type="button"><span data-translate="1.2">Cancel</span></button>
+    </div>
+  </div>
+</ng-form>
+

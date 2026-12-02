@@ -1,0 +1,709 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<form name="itemReturnForm" id="itemReturnForm" class="form-horizontal">
+  <nav class="navbar navbar-default navbar-fixed-bottom">
+    <div class="navbar-header navbar-portrait">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="btn-group btn-group-sm btn-group-justified" ng-if="documentListCount < 1">
+            <div class="btn-group">
+              <button event-name="posItemReturnReturnToDocument" id="returnItemReturnToDocumentButton" name="returnItemReturnToDocumentButton" type="button" class="btn btn-default" ng-click="returnToDocument()">
+                <span data-translate="1.2">Cancel</span>
+              </button>
+            </div>
+            <div class="btn-group">
+              <button event-name="posItemReturnReset" id="returnItemResetSearchButton" name="returnItemResetSearchButton" type="button" class="btn btn-default" ng-click="resetFields()">
+                <span data-translate="614">Reset</span>
+              </button>
+            </div>
+            <div class="btn-group">
+              <button ng-disabled="retForm.before>retForm.today||retSearchDisabled||totalReturnQuantity > 0||!retForm.before||!retForm.today" event-name="posItemReturnFind" id="returnItemFindTransactionButton" name="returnItemFindTransactionButton" type="button" class="btn btn-default" ng-click="beginRunSearch()">
+                <span data-translate="630">Search</span>
+              </button>
+            </div>
+          </div>
+          <div ng-if="documentListCount > 0 && noTransactionSelected">
+            <div class="row">
+              <div class="col-xs-12">
+                <div class="btn-group btn-group-sm btn-group-justified">
+                  <div class="btn-group">
+                    <button event-name="posItemReturnBackToSearch" id="returnItemBackToSearch" name="returnItemBackToSearch" type="button" class="btn btn-lg btn-default" ng-disabled="returnItemBackToSearchDisabled" ng-click="portraitBackToSearch()">
+                      <span data-translate="801">Back</span>
+                    </button>
+                  </div>
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-lg btn-default" event-name="posItemReturnReturnToDocument" id="returnItemReturnToDocumentButton2" name="returnItemReturnToDocumentButton2" ng-click="returnToDocument()" ng-disabled="totalReturnQuantity < 1 && itemReturnForm.$invalid">
+                      <span data-translate="1.2">Cancel</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div ng-if="documentListCount > 0 && !noTransactionSelected">
+            <!--<div class="row">
+              <div class="col-xs-12">
+                <div class="btn-group btn-group-sm btn-group-justified">
+                  <div class="btn-group">
+                    <button
+                      event-name="posItemReturnReturnItem"
+                      id="returnItemReturnItemButton" name="returnItemReturnItemButton"
+                      type="button" class="btn btn-default"
+                      ng-disabled="returnItemButtonDisabled"
+                      ng-click="returnItem()">
+                      <span data-translate="793">POS - Return Item</span>
+                    </button>
+                  </div>
+                  <div class="btn-group">
+                    <button
+                      event-name="posItemReturnClearItem"
+                      id="returnItemClearItemButton" name="returnItemClearItemButton"
+                      type="button" class="btn btn-default"
+                      ng-disabled="returnItemClearButtonDisabled"
+                      ng-click="clearItem()">
+                      <span data-translate="1406">Clear Item</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>-->
+            <div class="row">
+              <div class="col-xs-12">
+                <div class="btn-group btn-group-sm btn-group-justified">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-lg btn-default" event-name="posItemReturnReturnToDocument" id="returnItemReturnToDocumentButton3" name="returnItemReturnToDocumentButton3" ng-click="returnToDocument()" ng-disabled="totalReturnQuantity < 1 && itemReturnForm.$invalid">
+                      <span data-translate="792">Return to Document</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="modal-content">
+    <div class="panel portrait-panel panel-default" style="border-radius: 0 !important;margin-bottom: 0; height:98vh; background-color: #222222;overflow:hidden">
+
+      <div ng-if="documentListCount < 1">
+        <div class="panel-heading portrait-panel-header height10" style="border-radius: 0 !important;">
+          <h4 class="top-padding15" data-translate="503">Transaction Lookup</h4>
+        </div>
+        <div class="panel-body lr-padding5">
+          <div class="row">
+            <div class="panel portrait-panel-no-heading panel-default" style="margin-left:5px;margin-right: 5px;">
+              <div class="panel-body" style="font-size: 1.2em">
+
+                <div class="form-group">
+                  <label class="col-xs-12 control-label pull-left" for="start-date" data-translate="1451">From Date:</label>
+                  <div class="col-xs-12">
+                    <!--<dateinput id="start-date" name="start-date" ng-model="startDate.date" is-time="true" value="{{(startDate.date)?(startDate.date | date:'medium'):(startDate.placeholder)}}"></dateinput>-->
+                    <p class="input-group top-padding3" ng-click="openCalendar($event, 'startDate')">
+                      <span class="input-group-btn">
+                        <button type="button" class="btn btn-default"><i class="glyphicon glyphicon-calendar"></i></button>
+                      </span>
+                      <input type="button" class="form-control" id="start-date" datetime-picker="medium" ng-model="startDate.date" value="{{(startDate.date)?(startDate.date | date:'medium'):(startDate.placeholder)}}" is-open="startDate.open" enable-time="true" datepicker-options="startDate.datepickerOptions" timepicker-options="startDate.timepickerOptions" when-closed="startDate.closed()" placeholder="{{startDate.placeholder}}/">
+                    </p>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-xs-12 control-label no-top-padding pull-left" for="end-date" data-translate="1452">To Date:</label>
+                  <div class="col-xs-12">
+                    <p class="input-group top-padding3" ng-click="openCalendar($event, 'endDate')">
+                      <span class="input-group-btn">
+                        <button type="button" class="btn btn-default"><i class="glyphicon glyphicon-calendar"></i></button>
+                      </span>
+                      <input type="button" class="form-control" id="end-date" datetime-picker="medium" ng-model="endDate.date" value="{{(endDate.date)?(endDate.date | date:'medium'):(endDate.placeholder)}}" is-open="endDate.open" enable-time="true" datepicker-options="endDate.datepickerOptions" timepicker-options="endDate.timepickerOptions" when-closed="endDate.closed()" placeholder="{{endDate.placeholder}}">
+                    </p>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="col-xs-12">
+                    <input id="searchDocumentNumber" numberonly name="searchDocumentNumber" class="form-control" type="text" placeholder="{{ '794' | translate }}" ng-model="filters.searchDocumentNumber">
+                  </div>
+                </div>
+                <div ng-hide="lockSearchName">
+                  <div class="form-group">
+                    <div class="col-xs-12">
+                      <input id="searchFirstName" name="searchFirstName" class="form-control" type="text" placeholder="{{ '6741' | translate }}" ng-model="filters.searchFirstName" ng-readonly="lockSearchName">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <div class="col-xs-12">
+                      <input id="searchLastName" name="searchLastName" class="form-control" type="text" placeholder="{{ '787' | translate }}" ng-model="filters.searchLastName" ng-readonly="lockSearchName">
+                    </div>
+                  </div>
+                </div>
+                <div ng-show="lockSearchName">
+                  <div class="form-group">
+                    <div class="col-xs-12">
+                      <input id="fName" name="fName" class="form-control" type="text" ng-model="Document.bt_first_name" ng-readonly="true">
+                    </div>
+                    <div class="col-xs-12">
+                      <input id="lName" name="lName" class="form-control" type="text" ng-model="Document.bt_last_name" ng-readonly="true">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel portrait-panel panel-default" style="height:98vh;" ng-if="documentListCount > 0 && noTransactionSelected">
+        <div class="panel-heading height10 portrait-panel-header" style="position:relative; top:-5px; border-radius:0">
+          <div class="row">
+            <div class="col-xs-12 top-padding15">
+              <h4 data-translate="1396">Transactions</h4>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="row fs-large lightgrey-bg" style="margin-left:5px;margin-right:5px;padding-top:5px;padding-bottom:5px">
+            <div class="col-xs-6 no-padding">
+              <div class="col-xs-4 text-center">
+                <label>#</label>
+              </div>
+              <div class="col-xs-8 text-center">
+                <label data-translate="790">Customer</label>
+              </div>
+            </div>
+            <div class="col-xs-6 no-padding">
+              <div class="col-xs-5 text-center">
+                <label data-translate="979">Total</label>
+              </div>
+              <div class="col-xs-7 text-center">
+                <label data-translate="533">Created Date</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="returnDocumentList" class="height70 autoOverflow">
+          <div class="list-group">
+            <div ng-repeat="thisTransaction in documentList">
+              <button ng-disabled="totalReturnQuantity > 0" id="searchTransactionsResult{{$index}}" style="font-size: 11px" type="button" class="btn btn-block btn-link no-outline" ng-class="{'btn-info': $index === selectedDocumentIndex}" ng-click="selectDocument($index)">
+                <div class="row lr-padding5">
+                  <div class="col-xs-2 text-center" style="overflow: hidden">
+                    {{ thisTransaction.document_number }}
+                  </div>
+                  <div class="col-xs-4 text-center" style="overflow: hidden">
+                    {{ thisTransaction.bt_first_name }} {{ thisTransaction.bt_last_name}}
+                  </div>
+                  <div class="col-xs-6 no-padding">
+                    <div class="col-xs-5 text-center" style="overflow: hidden">
+                      {{ thisTransaction.transaction_total_amt|currency}}
+                    </div>
+                    <div class="col-xs-7 text-center" style="overflow: hidden">
+                      {{ thisTransaction.invoice_posted_date| date : 'short' }}
+                    </div>
+                  </div>
+                </div>
+              </button>
+              <hr style="margin:0; padding: 0;" size="1.4">
+            </div>
+          </div>
+        </div>
+        <!--<div id="returnDocumentList" class="panel-body height30 autoOverflow">
+          <div class="list-group">
+            <div ng-repeat="thisTransaction in documentList">
+              <button
+                ng-disabled="totalReturnQuantity > 0"
+                id="searchTransactionsResult{{$index}}"
+                type="button" class="btn btn-block btn-link no-outline"
+                ng-class="{'btn-info': $index === selectedDocumentIndex}"
+                ng-click="selectDocument($index)">
+                <div class="row padding-5">
+                  <div class="col-xs-4">
+                    <span data-translate="619">Transaction No</span> {{ thisTransaction.document_number }}
+                  </div>
+                  <div class="col-xs-8">
+                    <span data-translate="790">Customer</span>: {{ thisTransaction.bt_first_name }} {{ thisTransaction.bt_last_name }}
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xs-4">
+                    <span data-translate="979">Total</span>: {{ thisTransaction.transaction_total_amt|currency}}
+                  </div>
+                  <div class="col-xs-8">
+                    <span data-translate="533">Created Date</span>: {{ thisTransaction.invoice_posted_date| date : 'short' }}
+                  </div>
+                </div>
+              </button>
+              <hr style="margin:0; padding: 0; ">
+            </div>
+          </div>
+        </div>-->
+      </div>
+      <div class="panel portrait-panel panel-default height98" ng-if="documentListCount > 0 && !noTransactionSelected">
+        <div class="panel-heading portrait-panel-header height10" style="position:relative; top:-5px; border-radius:0">
+          <div class="col-xs-8">
+            <h4 class="top-padding15" data-translate="4033">Select Items</h4>
+          </div>
+          <div class="col-xs-4 text-right">
+            <button event-name="posItemReturnBackToSearch" id="returnItemBackToTransactions" name="returnItemBackToTransactions" type="button" class="btn btn-default pull-right" ng-click="backToTransactions()"><span data-translate="801">Back</span></button>
+          </div>
+        </div>
+        <div class="panel-body fs-xlarge">
+          <div class="row lr-padding5">
+            <label class="col-xs-5 text-right control-label">
+              <strong data-translate="1412">Return Reason</strong>
+            </label>
+            <div class="col-xs-6">
+              <select style="height:27px;font-size:1em" id="return_reason" name="return_reason" class="form-control" tabindex="10" ng-model="retForm.return_reason" ng-required="reasonIsRequired" ng-options="r.name as r.name for r in returnReasonsList">
+                <option value="" style="display:none" data-translate="1358">Select...</option>
+              </select>
+            </div>
+          </div>
+          <hr>
+          <div class="row lr-padding5">
+            <div class="col-xs-5 text-left" style="overflow: hidden">
+              <label><span data-translate="790">Customer</span>:</label> {{ documentList[selectedDocumentIndex].bt_first_name }} {{ documentList[selectedDocumentIndex].bt_last_name}}
+            </div>
+            <div class="col-xs-7 text-left" style="overflow: hidden">
+              <label><span data-translate="533">Created Date</span>:</label> {{ documentList[selectedDocumentIndex].invoice_posted_date| date : 'short' }}
+            </div>
+          </div>
+          <div class="row lr-padding5">
+            <div class="col-xs-5 text-left" style="overflow: hidden">
+              <label><span data-translate="3932">Transaction</span> #:</label> {{ documentList[selectedDocumentIndex].document_number }}
+            </div>
+            <div class="col-xs-7 text-left" style="overflow: hidden">
+              <label><span data-translate="626">Transaction Total</span>:</label> {{ documentList[selectedDocumentIndex].transaction_total_amt|currency}}
+            </div>
+          </div>
+          <div class="row lr-padding5">
+            <div class="col-xs-5 text-left" style="overflow: hidden">
+              <label><span data-translate="1398">Transaction Qty</span>:</label> {{itemResultCount | number}}
+            </div>
+            <div class="col-xs-7 text-left" style="overflow: hidden">
+              <label><span data-translate="1399">Available Qty</span>:</label> {{availableQty | number}}
+            </div>
+          </div>
+          <div class="row lr-padding5">
+            <div class="col-xs-5 text-left" style="overflow: hidden">
+              <label><span data-translate="1400">Total Return Qty</span>:</label> {{totalReturnQuantity | number}}
+            </div>
+            <div class="col-xs-7 text-left" style="overflow: hidden">
+              <label><span data-translate="1401">Total Return Amt</span>:</label> {{totalReturnAmount | currency}}
+            </div>
+          </div>
+          <hr>
+          <div class="row lr-padding5">
+            <div class="col-xs-4 col-xs-offset-3 text-center" style="overflow: hidden">
+              <label><span data-translate="3667">Available</span></label>
+            </div>
+            <div class="col-xs-4 text-center" style="overflow: hidden">
+              <label><span data-translate="747">Return</span></label>
+            </div>
+          </div>
+          <div class="row lr-padding5">
+            <div class="col-xs-3 top-padding3 text-right" style="overflow: hidden">
+              <label><span data-translate="3229">Fee</span></label>
+            </div>
+            <div class="col-xs-4 top-padding3 text-center" style="overflow: hidden">
+              {{availRetFeeAmt | currency}}
+            </div>
+            <div class="col-xs-4" ng-class="{'has-error': retForm.returnFeeAmt > availRetFeeAmt}">
+              <input style="height:27px;font-size:1em" id="returnfeeamtInput" name="returnfeeamtinput" type="tel" tabindex="16" autoselect="true" class="form-control" data-currency-formatter numberonly ng-model="retForm.returnFeeAmt" ng-disabled="disableAmts || availRetFeeAmt===0" ng-blur="checkRetFeeAmt()">
+            </div>
+          </div>
+          <div class="row top-padding3 lr-padding5">
+            <div class="col-xs-3 top-padding3 text-right" style="overflow: hidden">
+              <label><span data-translate="784">Shipping</span></label>
+            </div>
+            <div class="col-xs-4 top-padding3 text-center" style="overflow: hidden">
+              {{availRetShipAmt | currency}}
+            </div>
+            <div class="col-xs-4" ng-class="{'has-error': retForm.returnShipAmt > availRetShipAmt}">
+              <input style="height:27px;font-size:1em" id="returnshipamtinput" name="returnshipamtinput" type="tel" tabindex="16" autoselect="true" class="form-control" data-currency-formatter numberonly ng-model="retForm.returnShipAmt" ng-disabled="disableAmts || availRetShipAmt===0" ng-blur="checkRetShipAmt()">
+            </div>
+          </div>
+        </div>
+        <div class="fs-large well well-sm">
+          <div id="returnItemsList" class="panel-body height30 autoOverflow">
+            <div class="list-group">
+              <a id="searchTransactionItemsResult{{$index}}" tabindex="10{{$index}}" index="{{$index}}" data-item-group="data-item-group" ng-class="{'list-group-item':true, 'header':thisTransactionItem.kit_flag == 3, 'component':thisTransactionItem.kit_flag == 5}" ng-repeat="thisTransactionItem in itemList" ng-click="selectItem($index)">
+
+                <div class="row">
+                  <div class="col-xs-10 no-padding">
+                    <div class="row fs-large">
+                      <div class="col-xs-12">
+                        <strong><span data-translate="675">Desc 1</span>:</strong> {{thisTransactionItem.item_description1 }}
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-6">
+                        <strong><span data-translate="677">UPC</span>:</strong> {{thisTransactionItem.scan_upc|padUPC }}
+                      </div>
+                      <div class="col-xs-6">
+                        <div ng-show="thisTransactionItem.item_size">
+                          <strong><span data-translate="679">Size</span>:</strong> {{thisTransactionItem.item_size}}
+                        </div>
+                        <div ng-show="thisTransactionItem.attribute">
+                          <strong><span data-translate="678">Attr</span>:</strong> {{thisTransactionItem.attribute}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-xs-2">
+                    <img ng-src="/images/{{imagePath(thisTransactionItem.returningThisMany, thisTransactionItem.canReturn)}}">
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xs-4">
+                    <div class="row">
+                      <strong><span data-translate="773">Price</span>:</strong> {{thisTransactionItem.price|currency}}
+                    </div>
+                  </div>
+                  <div class="col-xs-4">
+                    <div class="row">
+                      <strong><span data-translate="768">Item Type</span>:</strong> {{thisTransactionItem.item_type | itemTypeName | translate}}
+                    </div>
+                  </div>
+                  <div class="col-xs-4">
+                    <div class="row">
+                      <strong><span data-translate="764">Qty</span>:</strong> {{thisTransactionItem.quantity |number:thisTransactionItem.inventory_use_quantity_decimals}}
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xs-6">
+                    <div class="row">
+                      <strong><span data-translate="1405">Return Value</span>:</strong> {{thisTransactionItem.returningThisMany * thisTransactionItem.price | currency}}
+                    </div>
+                  </div>
+                  <div class="col-xs-6">
+                    <div class="row">
+                      <strong><span data-translate="625">Return Qty</span>:</strong> {{thisTransactionItem.returningThisMany|number:thisTransactionItem.inventory_use_quantity_decimals}}
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xs-6">
+                    <div ng-if="thisTransactionItem.shipping_amt !== 0" class="row">
+                      <strong><span data-translate="863">Shipping Amount</span>:</strong> {{thisTransactionItem.shipping_amt|currency}}
+                    </div>
+                  </div>
+                  <div class="col-xs-6">
+                    <div class="row">
+                      <strong><span data-translate="1404">Avail Return Qty</span>:</strong> {{thisTransactionItem.availableQuantity |number:thisTransactionItem.inventory_use_quantity_decimals}}
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xs-4">
+                  </div>
+                  <div class="col-xs-4">
+                  </div>
+                  <div class="col-xs-4">
+                  </div>
+                </div>
+                <!--<div class="col-xs-11">
+                  <div class="row">
+                    <div class="col-xs-2">
+                      <strong><span data-translate="675">Desc 1</span></strong>
+                    </div>
+                    <div class="col-xs-10">
+                      {{thisTransactionItem.item_description1 }}
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-xs-4">
+                      <div class="row">
+                        <div class="col-xs-4">
+                          <strong><span data-translate="677">UPC</span></strong>
+                        </div>
+                        <div class="col-xs-8">{{thisTransactionItem.scan_upc|padUPC }}</div>
+                      </div>
+                      <div class="row">
+                        <div class="col-xs-4">
+                          <strong><span data-translate="679">Size</span></strong>
+                        </div>
+                        <div class="col-xs-8">{{thisTransactionItem.item_size}}</div>
+                      </div>
+                      <div class="row">
+                        <div class="col-xs-4">
+                          <strong><span data-translate="678">Attr</span></strong>
+                        </div>
+                        <div class="col-xs-8">{{thisTransactionItem.attribute}}</div>
+                      </div>
+                      <div ng-if="thisTransactionItem.serial_number" class="row">
+                        <div class="col-xs-4">
+                          <strong><span data-translate="2122">Serial No</span></strong>
+                        </div>
+                        <div class="col-xs-8">{{thisTransactionItem.serial_number}}</div>
+                      </div>
+                      <div ng-if="thisTransactionItem.shipping_amt !== 0" class="row">
+                        <div class="col-xs-4">
+                          <strong><span data-translate="861">Shipping Method</span></strong>
+                        </div>
+                        <div class="col-xs-8">{{thisTransactionItem.ship_method}}</div>
+                      </div>
+                    </div>
+                    <div class="col-xs-5">
+                      <div class="row">
+                        <div class="col-xs-7">
+                          <strong><span data-translate="768">Item Type</span></strong>
+                        </div>
+                        <div class="col-xs-5">{{thisTransactionItem.item_type | itemTypeName | translate}}</div>
+                      </div>
+                      <div class="row">
+                        <div class="col-xs-7">
+                          <strong><span data-translate="764">Qty</span></strong>
+                        </div>
+                        <div class="col-xs-5">{{thisTransactionItem.quantity |number:thisTransactionItem.inventory_use_quantity_decimals}}</div>
+                      </div>
+                      <div class="row">
+                        <div class="col-xs-7">
+                          <strong><span data-translate="1404">Avail Return Qty</span></strong>
+                        </div>
+                        <div class="col-xs-5">{{thisTransactionItem.availableQuantity |number:thisTransactionItem.inventory_use_quantity_decimals}}</div>
+                      </div>
+                      <div ng-if="thisTransactionItem.lot_number" class="row">
+                        <div class="col-xs-7">
+                          <strong><span data-translate="2121">Lot No</span></strong>
+                        </div>
+                        <div class="col-xs-5">{{thisTransactionItem.lot_number}}</div>
+                      </div>
+                      <div ng-if="thisTransactionItem.shipping_amt !== 0" class="row">
+                        <div class="col-xs-4">
+                          <strong><span data-translate="863">Shipping Amount</span></strong>
+                        </div>
+                        <div class="col-xs-8">{{thisTransactionItem.shipping_amt|currency}}</div>
+                      </div>
+                    </div>
+                    <div class="col-xs-3">
+                      <div class="row">
+                        <div class="col-xs-8">
+                          <strong><span data-translate="773">Price</span></strong>
+                        </div>
+                        <div class="col-xs-4">{{thisTransactionItem.price|currency}}</div>
+                      </div>
+                      <div ng-if="thisTransactionItem.original_price !== thisTransactionItem.price" class="row">
+                        <div class="col-xs-8">
+                          <strong><span data-translate="4775">Original Sale Price</span></strong>
+                        </div>
+                        <div class="col-xs-4">{{thisTransactionItem.original_price|currency}}</div>
+                      </div>
+                      <div class="row">
+                        <div class="col-xs-8">
+                          <strong><span data-translate="1405">Return Value</span></strong>
+                        </div>
+                        <div class="col-xs-4">{{thisTransactionItem.returningThisMany * thisTransactionItem.price | currency}}</div>
+                      </div>
+                      <div class="row">
+                        <div class="col-xs-8">
+                          <strong><span data-translate="625">Return Qty</span></strong>
+                        </div>
+                        <div class="col-xs-4">{{thisTransactionItem.returningThisMany|number:thisTransactionItem.inventory_use_quantity_decimals}}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                <div class="col-xs-1 text-right">
+                  <img ng-src="/images/{{imagePath(thisTransactionItem.returningThisMany, thisTransactionItem.canReturn)}}">
+                </div>-->
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xs-12 text-right">
+            <button event-name="posItemReturnReturnItem" id="returnItemReturnItemButton" name="returnItemReturnItemButton" type="button" class="btn btn-info" ng-hide="returnItemButtonDisabled" ng-click="returnItem()">
+              <span data-translate="793">Return Item</span></button>
+            <button event-name="posItemReturnClearItem" id="returnItemClearItemButton" name="returnItemClearItemButton" type="button" class="btn btn-info" ng-hide="returnItemClearButtonDisabled" ng-click="clearItem()">
+              <span data-translate="1406">Clear Item</span></button>
+            <button event-name="posItemReturnSelectAll" id="returnItemSelectAllButton" name="returnItemSelectAllButton" type="button" class="btn btn-info" ng-disabled="availableQty === 0" ng-click="selectAll()">
+              <span data-translate="971">Select All</span></button>
+            <button event-name="posItemReturnClearAll" id="returnItemClearAllButton" name="returnItemClearAllButton" type="button" class="btn btn-info" ng-disabled="returnClearAllButtonDisabled" ng-click="clearAll()">
+              <span data-translate="1407">Clear All</span></button>
+          </div>
+        </div>
+        <!--<div id="returnItemsList" class="panel-body">
+          <div class="list-group height30 autoOverflow">
+            <a id="searchTransactionItemsResult{{$index}}" tabindex="10{{$index}}" index="{{$index}}" data-item-group="data-item-group" ng-class="{'list-group-item':true, 'header':thisTransactionItem.kit_flag == 3, 'component':thisTransactionItem.kit_flag == 5}" ng-repeat="thisTransactionItem in itemList track by $index" ng-click="selectItem($index)">
+              <div class="row">
+                <div class="col-xs-5">
+                  <span data-translate="675">Desc 1</span> {{ thisTransactionItem.item_description1 }}
+                </div>
+                <div class="col-xs-3">
+                  <span data-translate="764">Qty</span> {{ thisTransactionItem.quantity |number:thisTransactionItem.inventory_use_quantity_decimals}}
+                </div>
+                <div class="col-xs-3">
+                  <span data-translate="773">Price</span> {{ thisTransactionItem.price|currency}}
+                </div>
+                <div class="col-xs-1 text-right">
+                  <img ng-src="/images/{{imagePath(thisTransactionItem.returningThisMany, thisTransactionItem.canReturn)}}">
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-3">
+                  <span data-translate="677">UPC</span> {{ thisTransactionItem.scan_upc }}
+                </div>
+                <div class="col-xs-2">
+                  <span data-translate="678">Attr</span> {{ thisTransactionItem.attribute }}
+                </div>
+                <div class="col-xs-3">
+                  <span data-translate="679">Size</span> {{ thisTransactionItem.item_size }}
+                </div>
+                <div class="col-xs-4">
+                  <span data-translate="1405">Return Value</span> {{ thisTransactionItem.returned_item_qty * thisTransactionItem.price |price}}
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-3">
+                  <span data-translate="768">Item Type</span> {{ thisTransactionItem.item_type | itemTypeName | translate}}
+                </div>
+                <div class="col-xs-5">
+                  <span data-translate="1404">Avail Return Qty</span> {{ thisTransactionItem.availableQuantity |number:thisTransactionItem.inventory_use_quantity_decimals}}
+                </div>
+                <div class="col-xs-4">
+                  <span data-translate="625">Return Qty</span> {{thisTransactionItem.returningThisMany|number:thisTransactionItem.inventory_use_quantity_decimals}}
+                </div>
+              </div>
+              <div class="row" ng-if="thisTransactionItem.serial_number || thisTransactionItem.lot_number">
+                <div class="col-xs-6">
+                  <span data-translate="2122">Serial No</span> {{thisTransactionItem.serial_number}}
+                </div>
+                <div class="col-xs-6">
+                  <span data-translate="2121">Lot No</span> {{thisTransactionItem.lot_number}}
+                </div>
+              </div>
+              <div ng-if="thisTransactionItem.shipping_amt !== 0" class="row">
+                <div class="col-xs-4">
+                  <strong><span data-translate="861">Shipping Method</span></strong>
+                </div>
+                <div class="col-xs-8">{{thisTransactionItem.ship_method}}</div>
+              </div>
+              <div ng-if="thisTransactionItem.shipping_amt !== 0" class="row">
+                <div class="col-xs-4">
+                  <strong><span data-translate="863">Shipping Amount</span></strong>
+                </div>
+                <div class="col-xs-8">{{thisTransactionItem.shipping_amt|currency}}</div>
+              </div>
+            </a>
+          </div>
+        </div>-->
+      </div>
+      <div class="panel panel-default" ng-if="documentListCount > 0 && !noTransactionSelected">
+        <div class="panel-heading">
+          <h4 data-translate="1397">Return Details</h4>
+        </div>
+        <div class="panel-body height40 autoOverflow">
+
+          <div class="row top-margin">
+            <div class="col-xs-12">
+              <div class="form-group">
+                <label class="col-xs-4 control-label">
+                  <strong data-translate="1398">Transaction Qty</strong>
+                </label>
+                <div class="col-xs-2">
+                  <p class="form-control-static"> {{itemResultCount | number}}</p>
+                </div>
+                <label class="col-xs-4 control-label">
+                  <strong data-translate="1399">Available Qty</strong>
+                </label>
+                <div class="col-xs-2">
+                  <p class="form-control-static"> {{availableQty | number}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row top-margin">
+            <div class="col-xs-12">
+              <div class="form-group">
+                <label class="col-xs-4 control-label">
+                  <strong data-translate="1400">Total Return Qty</strong>
+                </label>
+                <div class="col-xs-2">
+                  <p class="form-control-static"> {{totalReturnQuantity | number}}</p>
+                </div>
+                <label class="col-xs-4 control-label">
+                  <strong data-translate="1401">Total Return Amt</strong>
+                </label>
+                <div class="col-xs-2">
+                  <p class="form-control-static"> {{totalReturnAmount | currency}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row top-margin">
+            <div class="form-group">
+              <label class="col-xs-4 control-label">
+                <strong data-translate="1412">Return Reason</strong>
+              </label>
+              <div class="col-xs-8">
+                <select id="return_reason" name="return_reason" class="form-control" tabindex="10" ng-model="retForm.return_reason" ng-required="reasonIsRequired" ng-options="r.name as r.name for r in returnReasonsList">
+                  <option value="" style="display:none" data-translate="1358">Select...</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="row top-margin">
+            <div class="col-xs-12">
+              <div class="form-group">
+                <label class="col-xs-4 control-label">
+                  <strong data-translate="5206">Available Fee Amt</strong>
+                </label>
+                <div class="col-xs-2">
+                  <p class="form-control-static"> {{availRetFeeAmt | currency}}</p>
+                </div>
+                <label class="col-xs-4 control-label" data-translate="5207">
+                  Return Fee Amt
+                </label>
+                <div class="col-xs-2" ng-class="{'has-error': retForm.returnFeeAmt > availRetFeeAmt}">
+                  <input id="returnfeeamt" name="returnfeeamt" type="tel" tabindex="16" autoselect="true" class="form-control" data-currency-formatter numberonly ng-model="retForm.returnFeeAmt" ng-disabled="disableAmts || availRetFeeAmt===0" ng-blur="checkRetFeeAmt()">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row top-margin">
+            <div class="col-xs-12">
+              <div class="form-group">
+                <label class="col-xs-4 control-label">
+                  <strong data-translate="5208">Available Shipping Amt</strong>
+                </label>
+                <div class="col-xs-2">
+                  <p class="form-control-static"> {{availRetShipAmt | currency}}</p>
+                </div>
+                <label class="col-xs-4 control-label" data-translate="5209">
+                  Return Shipping Amt
+                </label>
+                <div class="col-xs-2" ng-class="{'has-error': retForm.returnShipAmt > availRetShipAmt}">
+                  <input id="returnshipamt" name="returnshipamt" type="tel" tabindex="16" autoselect="true" class="form-control" data-currency-formatter numberonly ng-model="retForm.returnShipAmt" ng-disabled="disableAmts || availRetShipAmt===0" ng-blur="checkRetShipAmt()">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row top-margin">&nbsp;</div>
+        </div>
+        <div class="panel-footer" style="margin-bottom: 0;">
+          <div class="row">
+            <div class="col-xs-12 text-right">
+              <button class="btn btn-info" style="visibility: hidden"><span>&nbsp;</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+<!--
+    <button event-name="posItemReturnReturnItem" id="returnItemReturnItemButton" name="returnItemReturnItemButton" type="button" class="btn btn-info" ng-disabled="returnItemButtonDisabled" ng-click="returnItem()"><span data-translate="793">Return Item</span></button>
+    <button event-name="posItemReturnClearItem" id="returnItemClearItemButton" name="returnItemClearItemButton" type="button" class="btn btn-info" ng-disabled="returnItemClearButtonDisabled" ng-click="clearItem()"><span data-translate="1406">Clear Item</span></button>
+    <button event-name="posItemReturnSelectAll" id="returnItemSelectAllButton" name="returnItemSelectAllButton" type="button" class="btn btn-info" ng-disabled="availableQty === 0" ng-click="selectAll()"><span data-translate="971">Select All</span></button>
+    <button event-name="posItemReturnClearAll" id="returnItemClearAllButton" name="returnItemClearAllButton" type="button" class="btn btn-info" ng-disabled="totalReturnQuantity === 0" ng-click="clearAll()"><span data-translate="1407">Clear All</span></button>
+-->

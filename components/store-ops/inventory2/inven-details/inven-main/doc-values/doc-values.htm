@@ -1,0 +1,21 @@
+<div class="well well-sm" style="border:solid 1px #336699">
+  <div class="row">
+    <div class="col-xs-12 panel-heading">
+      {{$ctrl.docLabel}}
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-4" ng-if="$ctrl.showQty">
+      <label class="control-label" data-translate="837">Doc Qty</label>
+      <input type="text" numberonly ng-disabled="$ctrl.sp.mode!=='view'" decimals="{{$ctrl.rowEntity.usequantitydecimals}}" ng-blur="$ctrl.processValueChange('docqty')" ng-model="$ctrl.rowEntity.docqty" class="form-control">
+    </div>
+    <div class="col-xs-4" ng-if="$ctrl.showCost">
+      <label class="control-label" data-translate="3934">Doc Cost</label>
+      <input type="text" ng-disabled="$ctrl.sp.mode!=='view'" ng-blur="$ctrl.processValueChange('doccost')" foreign-currency-formatter numberonly ng-model="$ctrl.rowEntity.doccost" class="form-control">
+    </div>
+    <div class="col-xs-4" ng-if="$ctrl.showPrice">
+      <label class="control-label" data-translate="3933">Doc Price</label>
+      <input type="text" ng-disabled="$ctrl.sp.mode!=='view'" ng-blur="$ctrl.processValueChange('docprice')" foreign-currency-formatter numberonly ng-model="$ctrl.rowEntity.docprice" class="form-control">
+    </div>
+  </div>
+</div>

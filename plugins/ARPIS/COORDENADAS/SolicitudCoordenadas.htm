@@ -1,0 +1,35 @@
+<div class="modal-header" >
+  <h3>{{modalOptions.headerText}}</h3>
+</div>
+<div class="modal-body">
+	<p>{{modalOptions.bodyText1}}</p>
+	<table align="center">
+		<tr>
+			<td align=center>
+				<label id="lbl1" name="lbl1">{{modalOptions.C1}}</label><br>
+				<input type="text" id="cor1" ng-model="cor1" size="2" maxlength="2" /><br>
+			</td>
+			<td align=center ng-app="myApp" >
+				<label id="lbl2" name="lbl2">{{modalOptions.C2}}</label><br>
+				<input type="text" id="cor2" ng-model="cor2"  size="2"  maxlength="2"/><br>
+			</td>
+			<td align=center>
+				<label id="lbl3" name="lbl3">{{modalOptions.C3}}</label><br>
+				<input type="text" id="cor3" ng-model="cor3"  size="2"  maxlength="2"/><br>
+				<input type="hidden" id="cor3lbl" ng-model="cor3lbl" />
+			</td>
+		</tr>
+    </table>
+</div>
+<div class="modal-footer">
+	<table align="right">
+		<tr>
+			<td>
+				<button type="button" class="btn" data-ng-click="modalOptions.close()">{{modalOptions.closeButtonText}}</button>
+			</td>
+			<td>
+				<button class="btn btn-primary" data-ng-click="modalOptions.ok(cor1,cor2,cor3);">{{modalOptions.actionButtonText}}</button>
+			</td>
+		</tr>
+	</table>
+</div>

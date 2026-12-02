@@ -1,0 +1,19 @@
+<div class="panel panel-default">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <ng-form name="disc_form" ng-init="dTab2=2">
+    <div class="panel-heading">
+      <h4 data-translate="2107">Discount</h4>
+    </div>
+    <div class="panel-body po-details-panel">
+      <percentage-amt-box subject="purchaseOrder.active" type="'discount'" ng-disabled="!purchaseOrder.isEdit" fields="{amt:{name:'discamt', title:'715'}, perc:{name:'discperc', title:'714'}}" readonly="(purchaseOrder.saving)" save="saveDiscountBox"></percentage-amt-box>
+    </div>
+  </ng-form>
+</div>

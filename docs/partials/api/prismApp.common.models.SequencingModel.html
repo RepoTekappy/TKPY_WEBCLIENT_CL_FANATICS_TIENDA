@@ -1,0 +1,67 @@
+<h1><code ng:non-bindable="">SequencingModel</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.models</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-models-sequencingmodel-page"><p>Business Object that handles CRUD operations on server side Sequencing.<br />
+In addition it contains convenience methods for accessing child Business Objects.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> ModelService.get(&#39;Documentsequence&#39;).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Getting specific Documentsequence requires parameters including the sid<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Documentsequence&#39;,{sid:#######}).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Also supports filters and specifying requested columns.<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Documentsequence&#39;,{cols:&#39;*&#39;,filter:&#39;field,eq,value&#39;}).then(function(data){
+   console.log(data[0])
+ });
+</code></pre>
+</div></div>
+<h2 id="dependencies">Dependencies</h2>
+<ul class="dependencies"><li><code ng:non-bindable=""><a href="#/api/prismApp.common.models.BaseModel">BaseModel</a></code>
+</li>
+</ul>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_insert">insert()</h3>
+<div class="insert"><div class="sequencingmodel-insert-page"><p>Inserts the current instance of SequencingModel to the server. Generating an HTTP POST request to the endpoint /sequencing/<br /></p>
+<h4 id="methods_insert_usage-example">Usage Example</h4>
+<pre><code class="lang-js">var test = ModelService.create(&#39;Sequencing&#39;); // create new instance of the model object
+test.seq_level = #; // Required Field
+test.insert(); // run insert function on created model object
+</code></pre>
+</div><h5 id="methods_insert_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="sequencingmodel-insert-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_remove">remove()</h3>
+<div class="remove"><div class="sequencingmodel-remove-page"><p>Removes the current instance of SequencingModel from the server. Generating an HTTP DELETE request to the endpoint /sequencing/:sid<br /></p>
+<h4 id="methods_remove_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Sequencing
+ModelService.get(&#39;Sequencing&#39;,{sid:&#39;123456&#39;}).then(function(data){
+    var test = data[0];
+    test.remove();
+});
+</code></pre>
+</div><h5 id="methods_remove_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="sequencingmodel-remove-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_save">save()</h3>
+<div class="save"><div class="sequencingmodel-save-page"><p>Saves the current instance of SequencingModel to the server. Generating an HTTP PUT request to the endpoint /sequencing/:sid<br /></p>
+<h4 id="methods_save_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Sequencing
+ModelService.get(&#39;Sequencing&#39;,{sid:&#39;123456&#39;,cols:&#39;*&#39;}).then(function(data){
+  var test = data[0]; // assign returned data to variable
+  test.field = &#39;value&#39;;// change value in returned data
+  test.save(); // run function on variable
+});
+</code></pre>
+</div><h5 id="methods_save_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="sequencingmodel-save-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

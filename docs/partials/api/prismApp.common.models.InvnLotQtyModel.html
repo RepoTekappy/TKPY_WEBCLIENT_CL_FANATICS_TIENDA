@@ -1,0 +1,85 @@
+<h1><code ng:non-bindable="">InvnLotQtyModel</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.models</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-models-invnlotqtymodel-page"><p>Business Object that handles CRUD operations on server side InvnLotQty.
+In addition it contains convience methods for accessing child Business Objects.</p>
+<p>InvnLotQty requires that invnsbsitemsid be a parameter of the object. It is also a child of InvnLot and requires an invnsbsitemlotsid to be
+a parameter of the object.</p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> ModelService2.get(&#39;InvnLotQty&#39;).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Getting specific InvnLotQty requires parameters including the sid<br /></p>
+<pre><code class="lang-js"> ModelService2.get(&#39;InvnLotQty&#39;,{sid:#######}).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Also supports filters and specifying requested columns.<br /></p>
+<pre><code class="lang-js"> ModelService2.get(&#39;InvnLotQty&#39;,{cols:&#39;*&#39;,filter:&#39;field,eq,value&#39;}).then(function(data){
+   console.log(data[0])
+ });
+</code></pre>
+</div></div>
+<h2 id="dependencies">Dependencies</h2>
+<ul class="dependencies"><li><code ng:non-bindable=""><a href="#/api/prismApp.common.models.Inventory2ChildModel">Inventory2ChildModel</a></code>
+</li>
+</ul>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_setattr">setAttr(attr, value)</h3>
+<div class="setattr"><div class="basemodel-setattr-page"><p>Sets the value of an attribute. This method is inherited from prismApp.common.models.Inventory2ChildModel.</p>
+</div><h5 id="methods_setattr_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>attr</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="basemodel-setattr-page"><p>The attribute to set the value for</p>
+</div></td></tr><tr><td>value</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="basemodel-setattr-page"><p>The value to set the specified attibute to.</p>
+</div></td></tr></tbody></table><h5 id="methods_setattr_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="basemodel-setattr-page"><p>Promise object representing the result of the setAttr operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_insert">insert()</h3>
+<div class="insert"><div class="invnlotqtymodel-insert-page"><p>Inserts the current instance of InvnLotQtyModel to the server. Generating an HTTP POST request to the endpoint /invnlotqty/
+InvnLotQty requires that invnsbsitemsid be a parameter of the object. It is also a child of InvnLot and requires an invnsbsitemlotsid to be
+a parameter of the object.</p>
+<h4 id="methods_insert_usage-example">Usage Example</h4>
+<pre><code class="lang-js">         // get specific Employee
+         var test = ModelService2.create(&#39;InvnLotQty&#39;);
+         test.invnsbsitemsid = &#39;1234456&#39;;// change value in returned data
+         test.invnsbsitemlotsid = &#39;1234456&#39;;// change value in returned data
+         test.insert(); // run function on variable
+         });
+</code></pre>
+</div><h5 id="methods_insert_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="invnlotqtymodel-insert-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_remove">remove()</h3>
+<div class="remove"><div class="invnlotqtymodel-remove-page"><p>Removes the current instance of InvnLotQtyModel from the server. Generating an HTTP DELETE request to the endpoint /invnlotqty/:sid
+InvnLotQty requires that invnsbsitemsid be a parameter of the object. It is also a child of InvnLot and requires an invnsbsitemlotsid to be
+a parameter of the object.</p>
+<h4 id="methods_remove_usage-example">Usage Example</h4>
+<pre><code class="lang-js">         // get specific Employee
+         ModelService2.get(&#39;InvnLotQty&#39;,{sid:&#39;123456&#39;,cols:&#39;*&#39;}).then(function(data){
+  var test = data[0]; // assign returned data to variable
+  test.remove(); // run function on variable
+});
+</code></pre>
+</div><h5 id="methods_remove_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="invnlotqtymodel-remove-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_save">save()</h3>
+<div class="save"><div class="invnlotqtymodel-save-page"><p>Saves the current instance of InvnLotQtyModel to the server. Generating an HTTP PUT request to the endpoint /invnlotqty/:sid
+InvnLotQty requires that invnsbsitemsid be a parameter of the object. It is also a child of InvnLot and requires an invnsbsitemlotsid to be
+a parameter of the object.</p>
+<h4 id="methods_save_usage-example">Usage Example</h4>
+<pre><code class="lang-js">         // get specific Employee
+         ModelService2.get(&#39;InvnLotQty&#39;,{sid:&#39;123456&#39;,cols:&#39;*&#39;}).then(function(data){
+  var test = data[0]; // assign returned data to variable
+  test.field = &#39;value&#39;;// change value in returned data
+  test.save(); // run function on variable
+});
+</code></pre>
+</div><h5 id="methods_save_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="invnlotqtymodel-save-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

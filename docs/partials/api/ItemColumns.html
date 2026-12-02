@@ -1,0 +1,34 @@
+<h1><code ng:non-bindable="">ItemColumns</code>
+<div><span class="hint"></span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="itemcolumns-page"><p>Service that allows the inclusion of additional fields when doing item lookups.
+Adding more fields to the item lookups can have a negative impact on performance.</p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> angular.module(&#39;myModule&#39;, [], null)
+ .config(function (ItemColumns) {
+  ItemColumns.addColumn(columns);
+}]);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_addcolumn">addColumn(columns)</h3>
+<div class="addcolumn"><div class="itemcolumns-addcolumn-page"><p>Allows the addition of one or more item fields to be filters in your item lookup query.<br /></p>
+<h4 id="methods_addcolumn_usage-example">Usage Example</h4>
+<pre><code class="lang-js">           ItemColumns.addColumn(columns);
+</code></pre>
+</div><h5 id="methods_addcolumn_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>columns</td><td><a href="" class="label type-hint type-hint-array">Array</a></td><td><div class="itemcolumns-addcolumn-page"><p>array of strings representing valid database fields from the Item table or its children. <code>[ &#39;alu&#39;,&#39;extended.udf1_string&#39;]</code></p>
+</div></td></tr></tbody></table></div>
+</li>
+<li><h3 id="methods_get">get()</h3>
+<div class="get"><div class="itemcolumns-get-page"><p>Returns an array containing the fields currently in the ItemColumns list.<br /></p>
+<h4 id="methods_get_usage-example">Usage Example</h4>
+<pre><code class="lang-js">           ItemColumns.get();
+</code></pre>
+</div><h5 id="methods_get_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-array">Array</a></td><td><div class="itemcolumns-get-page"><p>Array An array containing the current list of items to be filters in an item search</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

@@ -1,0 +1,21 @@
+<!--
+  ==============================================================================================================
+  
+  Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+  This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+  
+  ==============================================================================================================
+-->
+<a event-name="{{eventName}}" ng-click="button.handlePress($event, 'MODAL')">
+  <div class="iframe-button row">
+    <div class="panel panel-default{{!button.isDisabled() ? ' cursor-pointer' : ''}}">
+      <span class="new-window-button glyphicon glyphicon-new-window" ng-click="button.handlePress($event, 'NEW_WINDOW')"></span>
+      <div class="panel-body text-center">
+        <span class="glyphicon glyphicon-{{glyphName}} rpicon-nav" ng-if="glyphName"></span>
+      </div>
+      <div class="panel-footer" style="padding: 0;">
+        <button class="btn btn-block btn-info" ng-disabled="button.isDisabled()" data-translate="{{tabText}}" type="button"></button>
+      </div>
+    </div>
+  </div>
+</a>

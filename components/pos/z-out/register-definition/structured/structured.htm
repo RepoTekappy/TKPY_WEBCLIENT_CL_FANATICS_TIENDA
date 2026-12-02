@@ -1,0 +1,127 @@
+<div class="panel panel-default" ng-if="$ctrl.contentReady">
+  <div class="panel-heading">
+    <div class="row">
+      <div class="col-xs-8">
+        <h4 data-translate="507">Z-Out</h4>
+      </div>
+      <div class="col-xs-4">
+        <top-filter-change-button asklayout="2" ng-disabled="false" on-close="updateTopFilter">
+        </top-filter-change-button>
+      </div>
+    </div>
+  </div>
+  <div class="panel-body" ng-if="!$ctrl.tfService.changingSessionValues" style="height:83vh">
+    <div class="row">
+      <div class="col-xs-4">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            <span data-translate="2265">Register Criteria</span>
+          </div>
+          <div class="panel-body">
+            <div class="row form-group" ng-if="!$ctrl.workstationDisabled" style="margin:3px">
+              <div class="col-xs-12">
+                <label class="control-label">
+                  <span data-translate="809">Workstation</span>
+                </label>
+                <rp-select-workstation ng-disabled="$ctrl.workstationDisabled||$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.workstation_sid" none-placeholder="$ctrl.allPlaceholder"></rp-select-workstation>
+              </div>
+            </div>
+            <div class="row form-group" ng-if="!$ctrl.drawerDisabled" style="margin:3px">
+              <div class="col-xs-12">
+                <label class="control-label">
+                  <span data-translate="662">Drawer</span>
+                </label>
+                <rp-select-drawer ng-disabled="$ctrl.drawerDisabled||$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.drawer_number" none-placeholder="$ctrl.allPlaceholder"></rp-select-drawer>
+              </div>
+            </div>
+            <div class="row form-group" ng-if="!$ctrl.tillDisabled" style="margin:3px">
+              <div class="col-xs-12">
+                <select-till ng-disabled="$ctrl.tillDisabled||$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.till_sid" subsidiary-sid="$ctrl.zOut.registerDefinition.subsidiary"></select-till>
+              </div>
+            </div>
+            <div class="row form-group" ng-if="!$ctrl.cashierDisabled" style="margin:3px">
+              <div class="col-xs-12">
+                <label class="control-label">
+                  <span data-translate="622">Cashier</span>
+                </label>
+                <rp-select-associate ng-disabled="$ctrl.cashierDisabled||$ctrl.deny" ng-model="$ctrl.zOut.registerDefinition.cashier_sid" none-placeholder="$ctrl.allPlaceholder"></rp-select-associate>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-xs-12 text-center">
+                <button class="btn btn-success btn-block" event-name="navZoutStartOpen" data-permission="xzoutopenregister" permission-disabled="$ctrl.validateOpen()" ng-click="$ctrl.doNextAction('open')">
+                  <span class="glyphicon glyphicon-open"></span> <span data-translate="2243">Open Register</span>
+                </button>
+              </div>
+            </div>
+            <div class="row form-group" style="margin:0px">
+              <div class="col-xs-12">
+                <div class="row">
+                  <div class="col-xs-6">
+                    <label class="control-label">
+                      <span data-translate="958">Start Date</span>
+                    </label>
+                  </div>
+                  <div class="col-xs-6 text-right">
+                    <a href="javascript:void(0)" ng-click="$ctrl.setToday()" data-translate="6948">Today</a>
+                  </div>
+                </div>
+                <rp-select-date-time ng-model="$ctrl.zOut.registerDefinition.period_begin" placeholder="7591 | translate" max-date="$ctrl.zOut.registerDefinition.period_end" enable-time="true" show-seconds="true">
+              </rp-select-date-time></div>
+            </div>
+            <div class="row" style="margin:3px">
+              <div class="col-xs-12">
+                <label class="control-label">
+                  <span data-translate="611">End Date</span>
+                </label>
+                <rp-select-date-time ng-model="$ctrl.zOut.registerDefinition.period_end" placeholder="7591 | translate" min-date="$ctrl.zOut.registerDefinition.period_begin" enable-time="true" show-seconds="true">
+              </rp-select-date-time></div>
+            </div>
+            <div class="row form-group" style="margin:0px">
+              <div class="col-xs-12">
+                <label class="control-label">
+                  <span data-translate="1453">Status</span>
+                </label>
+                <rp-select-z-out-control-status ng-model="$ctrl.statusFilter" none-placeholder="$ctrl.allPlaceholder"></rp-select-z-out-control-status>
+              </div>
+            </div>
+            <div class="row form-group" style="margin:3px">
+              <div class="col-xs-6">
+                <label class="control-label">
+                  <input type="checkbox" ng-model="$ctrl.zOut.allSbs">
+                  <span data-translate="7534">All SBS</span>
+                </label>
+              </div>
+              <div class="col-xs-6">
+                <label class="control-label">
+                  <input type="checkbox" ng-disabled="$ctrl.zOut.allSbs" ng-model="$ctrl.zOut.allStores">
+                  <span data-translate="5560">All Stores</span>
+                </label>
+              </div>
+            </div>
+            <div class="row form-group" style="margin:3px">
+              <div class="col-xs-6">
+                <button class="btn btn-default" ng-click="$ctrl.reset()"><span data-translate="614">Reset</span></button>
+              </div>
+              <div class="col-xs-6 text-right">
+                <button class="btn btn-default" data-permission="xzoutaccessformerzout" ng-click="$ctrl.doSearch(1)">
+                  <span class="glyphicon glyphicon-search"></span> <span data-translate="630">Search</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-8">
+        <z-out-lookup close-action="$ctrl.doNextAction('close')" recount="$ctrl.doNextAction('close',true)" paging-options="$ctrl.pagingOptions" control-list="$ctrl.controlList" active-control="$ctrl.activeControl"></z-out-lookup>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="navbar navbar-fixed-bottom navbar-default" style="background-image: url('/images/svg/rpro-dark/default-btn.svg') !important;">
+  <div class="row">
+    <div class="col-xs-12 text-right" style="padding:3px;padding-bottom:3px;padding-right:5px;">
+      <rp-button style="margin-right:3px;margin-bottom:5px;"></rp-button>
+    </div>
+  </div>
+</div>

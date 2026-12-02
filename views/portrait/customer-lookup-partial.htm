@@ -1,0 +1,311 @@
+<ng-form class="modal-default" name="customer_lookup">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="modal-container">
+    <nav class="navbar navbar-fixed-bottom" ng-if="showTab1">
+      <div class="container-fluid">
+        <div class="navbar-header navbar-portrait">
+          <div class="col-xs-12 btn-group btn-group-xs btn-group-justified" ng-if="((docSearch == true ? customerGridOptions.data : gridOptions.data).length < 1) && (!document.bt_first_name || !document.bt_last_name)">
+            <div class="btn-group"><button type="button" event-name="customerLookupCreateCustomer" tabindex="7" id="createCustomerButton" name="createCustomerButton" class="btn btn-default" ng-click="newCustomer()"><span data-translate="581">New</span></button></div>
+            <div class="btn-group"><button event-name="posSearchCustClose" type="button" class="btn btn-default" ng-click="closeForm()"><span data-translate="583" class="ng-scope">Close</span></button></div>
+          </div>
+          <div class="col-xs-12 btn-group btn-group-xs btn-group-justified" ng-if="((docSearch == true ? customerGridOptions.data : gridOptions.data).length > 0) && (!document.bt_first_name || !document.bt_last_name)">
+            <div class="btn-group"><button type="button" event-name="customerLookupBackCustomer" tabindex="6" id="BackCustomerButton" name="BackCustomerButton" class="btn btn-default" ng-click="clearCustResultsOnly()"><span data-translate="801" class="ng-scope">Back</span></button></div>
+            <div class="btn-group"><button type="button" event-name="customerLookupSelCustomer" tabindex="6" id="selCustomerButton" name="selCustomerButton" class="btn btn-default" ng-click="selectCustomer()" ng-disabled="!activeItem"><span data-translate="805" class="ng-scope">Select</span></button></div>
+            <!--<div class="btn-group"><button type="button" event-name="customerLookupCreateCustomer" tabindex="7" id="createCustomerButton" name="createCustomerButton" class="btn btn-default" ng-click="newCustomerOpen()"><span data-translate="2904">Create</span></button></div> -->
+            <div class="btn-group"><button type="button" event-name="customerLookupClose" tabindex="8" id="closeSearchButton" name="closeSearchButton" class="btn btn-default" ng-click="closeForm()"><span data-translate="1.2">Cancel</span></button></div>
+          </div>
+          <div class="col-xs-12 btn-group btn-group-xs btn-group-justified" ng-if="(document.bt_first_name || document.bt_last_name)">
+            <div class="btn-group"><button type="button" event-name="customerLookupClose" tabindex="8" id="closeSearchButton" name="closeSearchButton" class="btn btn-default" ng-click="closeForm()"><span data-translate="583">Close</span></button></div>
+            <div class="btn-group"><button type="button" event-name="customerLookupClose" tabindex="8" id="removeCustButton" name="removeCustButton" class="btn btn-default" ng-click="removeCustomer()"><span data-translate="1523">Remove</span></button></div>
+            <div class="btn-group"><button type="button" event-name="customerLookupClose" tabindex="8" id="detailsCustButton" name="detailsCustButton" class="btn btn-default" ng-click="customerDetails()"><span data-translate="1522">Details</span></button></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <nav class="navbar navbar-fixed-bottom" ng-if="!showTab1">
+      <div class="container-fluid">
+        <div class="navbar-header navbar-portrait">
+          <div class="col-xs-12 btn-group btn-group-xs btn-group-justified" ng-if="((docSearch == true ? customerGridOptions.data : gridOptions.data).length < 1) && (!document.st_first_name || !document.st_last_name)">
+            <div class="btn-group"><button type="button" event-name="customerLookupCreateCustomer" tabindex="7" id="createCustomerButton" name="createCustomerButton" class="btn btn-default" ng-click="newCustomer()"><span data-translate="581">New</span></button></div>
+            <div class="btn-group"><button event-name="posSearchCustClose" type="button" class="btn btn-default" ng-click="closeForm()"><span data-translate="583" class="ng-scope">Close</span></button></div>
+          </div>
+          <div class="col-xs-12 btn-group btn-group-xs btn-group-justified" ng-if="((docSearch == true ? customerGridOptions.data : gridOptions.data).length > 0) && (!document.st_first_name || !document.st_last_name)">
+            <div class="btn-group"><button type="button" event-name="customerLookupBackCustomer" tabindex="6" id="BackCustomerButton" name="BackCustomerButton" class="btn btn-default" ng-click="clearCustResultsOnly()"><span data-translate="801" class="ng-scope">Back</span></button></div>
+            <div class="btn-group"><button type="button" event-name="customerLookupSelCustomer" tabindex="6" id="selCustomerButton" name="selCustomerButton" class="btn btn-default" ng-click="selectCustomer()" ng-disabled="!activeItem"><span data-translate="805" class="ng-scope">Select</span></button></div>
+            <!--<div class="btn-group"><button type="button" event-name="customerLookupCreateCustomer" tabindex="7" id="createCustomerButton" name="createCustomerButton" class="btn btn-default" ng-click="newCustomerOpen()"><span data-translate="2904">Create</span></button></div> -->
+            <div class="btn-group"><button type="button" event-name="customerLookupClose" tabindex="8" id="closeSearchButton" name="closeSearchButton" class="btn btn-default" ng-click="closeForm()"><span data-translate="1.2">Cancel</span></button></div>
+          </div>
+          <div class="col-xs-12 btn-group btn-group-xs btn-group-justified" ng-if="(document.st_first_name || document.st_last_name)">
+            <div class="btn-group"><button type="button" event-name="customerLookupClose" tabindex="8" id="closeSearchButton" name="closeSearchButton" class="btn btn-default" ng-click="closeForm()"><span data-translate="583">Close</span></button></div>
+            <div class="btn-group"><button type="button" event-name="customerLookupClose" tabindex="8" id="removeCustButton" name="removeCustButton" class="btn btn-default" ng-click="removeCustomer(true)"><span data-translate="1523">Remove</span></button></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="modal-header height10">
+      <h4 data-translate="517">Customer Lookup</h4>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 btn-group btn-group-justified" role="group" aria-label="..." ng-if="showTab1 && document">
+        <div class="btn-group">
+          <button style="background-color:transparent !important;font-weight : bold" class="btn btn-outline-info" id="billToBtnInact" ng-click="changeTabs(2)" data-translate="7120">Bill To</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-info" id="shipToBtnAct" ng-click="changeTabs(1)" data-translate="7121">Ship To</button>
+        </div>
+      </div>
+      <div class="col-xs-12 btn-group btn-group-justified" role="group" aria-label="..." ng-if="!showTab1 && document">
+        <div class="btn-group">
+          <button type="button" class="btn btn-info" id="billToBtnAct" ng-click="changeTabs(2)" data-translate="7120">Bill To</button>
+        </div>
+        <div class="btn-group">
+          <button style="background-color:transparent !important;font-weight : bold" type="button" class="btn btn-outline-info" id="shipToBtnInact" ng-click="changeTabs(1)" data-translate="7121">Ship To</button>
+        </div>
+      </div>
+    </div>
+    <div ng-if="showTab1 || !document">
+      <div class="modal-body height70 autoOverflow">
+        <div class="container-fluid">
+          <div ng-if="((docSearch == true ? customerGridOptions.data : gridOptions.data).length < 1) && !document.bt_first_name && !document.bt_last_name">
+            <div class="row form-group" id="lookup">
+              <div class="col-xs-12" ng-if="defaultSearchType !== false">
+                <label style="padding-left:10px" data-translate="1561">Search By</label>
+                <customer-mini-lookup id="bt_customer" pos-document="document" is-shipping="isShipping" pos-callback="customerSearchResult" doc-search="docSearch" default-search="defaultSearchType"></customer-mini-lookup>
+              </div>
+            </div>
+          </div>
+          <div ng-if="((docSearch == true ? customerGridOptions.data : gridOptions.data).length > 0) && !document.bt_first_name && !document.bt_last_name">
+            <div class="row" id="results">
+              <div class="col-xs-12">
+                <div class="panel">
+                  <div class="panel-heading">
+                    <span data-translate="790">Customer</span> <span data-translate="1563">Search Results</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="row height50 autoOverflow">
+                      <div class="list-group">
+                        <a name="link0" event-name="customerSearchThisCustomer" class="list-group-item ng-scope" id="searchCustomerResult0" tabindex="100" index="0" data-item-group="" ng-repeat="thisCustomer in (docSearch == true ? customerGridOptions.data : gridOptions.data) track by $index" ng-click="setCustItemPortrait(thisCustomer)" ng-dblclick="editMe($index)">
+                          <div class="row">
+                            <div class="col-xs-12 ng-binding">
+                              <span ng-hide="true">{{thisCustomer.sid}}</span>
+                              <strong data-translate="751" class="ng-scope">Customer Name</strong> {{thisCustomer.firstname}} {{thisCustomer.lastname}}
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-xs-12 ng-binding">
+                              <strong data-translate="536" class="ng-scope">Address</strong> {{thisCustomer.address}}
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-xs-12 ng-binding">
+                              <strong data-translate="524" class="ng-scope">Email</strong> {{thisCustomer.emailaddress}}
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-xs-6 ng-binding">
+                              <strong data-translate="639" class="ng-scope">ID</strong> {{thisCustomer.custid}}
+                            </div>
+                            <div class="col-xs-6">
+                              <input type="checkbox" ng-model="thisCustomer.active" disabled="disabled" class="ng-pristine ng-valid">
+                              <strong data-translate="586" class="ng-scope">Active</strong>
+                            </div>
+                          </div>
+                        </a><!-- end ngRepeat: thisCustomer in searchFields.customerList -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div ng-if="document.bt_first_name || document.bt_last_name">
+            <div class="row" id="cust1">
+              <div class="col-xs-12">
+                <div class="panel">
+                  <div class="panel-body">
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label" data-translate="637">First Name</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.bt_first_name}}</span>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label" data-translate="636">Last Name</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.bt_last_name}}</span>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label" data-translate="536">Address 1</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.bt_address_line1}}</span>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label" data-translate="538">Address 2</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.bt_address_line2}}</span>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label" data-translate="541">Postal Code</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.bt_postal_code}}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="!showTab1 && document">
+      <div class="modal-body height70 autoOverflow">
+        <div class="container-fluid">
+          <div ng-if="((docSearch == true ? (isShipping ? shippingCustomerGridOptions.data : customerGridOptions.data) : gridOptions.data).length < 1) && !document.st_first_name && !document.st_last_name">
+            <div class="row form-group" id="lookup">
+              <div class="col-xs-12" ng-if="defaultSearchType !== false">
+                <label style="padding-left:10px" data-translate="1561">Search By</label>
+                <customer-mini-lookup id="bt_customer" pos-document="document" is-shipping="isShipping" pos-callback="customerSearchResult" doc-search="docSearch" default-search="defaultSearchType"></customer-mini-lookup>
+              </div>
+            </div>
+          </div>
+          <div ng-if="((docSearch == true ? (isShipping ? shippingCustomerGridOptions.data : customerGridOptions.data) : gridOptions.data).length > 0) && !document.st_first_name && !document.st_last_name">
+            <div class="row" id="results">
+              <div class="col-xs-12">
+                <div class="panel">
+                  <div class="panel-heading">
+                    <span data-translate="790">Customer</span> <span data-translate="1563">Search Results</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="row height50 autoOverflow">
+                      <div class="list-group">
+                        <a name="link0" event-name="customerSearchThisCustomer" class="list-group-item ng-scope" id="searchCustomerResult0" tabindex="100" index="0" data-item-group="" ng-repeat="thisCustomer in (docSearch == true ? customerGridOptions.data : gridOptions.data) track by $index" ng-click="setCustItemPortrait(thisCustomer)" ng-dblclick="editMe($index)">
+                          <div class="row">
+                            <div class="col-xs-12 ng-binding">
+                              <span ng-hide="true">{{thisCustomer.sid}}</span>
+                              <strong data-translate="751" class="ng-scope">Customer Name</strong> {{thisCustomer.firstname}} {{thisCustomer.lastname}}
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-xs-12 ng-binding">
+                              <strong data-translate="536" class="ng-scope">Address</strong> {{thisCustomer.address}}
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-xs-12 ng-binding">
+                              <strong data-translate="524" class="ng-scope">Email</strong> {{thisCustomer.emailaddress}}
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-xs-6 ng-binding">
+                              <strong data-translate="639" class="ng-scope">ID</strong> {{thisCustomer.custid}}
+                            </div>
+                            <div class="col-xs-6">
+                              <input type="checkbox" ng-model="thisCustomer.active" disabled="disabled" class="ng-pristine ng-valid">
+                              <strong data-translate="586" class="ng-scope">Active</strong>
+                            </div>
+                          </div>
+                        </a><!-- end ngRepeat: thisCustomer in searchFields.customerList -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div ng-if="document.st_first_name || document.st_last_name">
+            <div class="row" id="cust2">
+              <div class="col-xs-12">
+                <div class="panel">
+                  <div class="panel-body">
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label" data-translate="637">First Name</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.st_first_name}}</span>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label" data-translate="636">Last Name</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.st_last_name}}</span>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label"><span data-translate="1392">Address</span> 1</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.st_address_line1}}</span>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label"><span data-translate="1392">Address</span> 2</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.st_address_line2}}</span>
+                      </div>
+                    </div>
+                    <div ng-if="document.st_address_line3">
+                      <div class="form-group row">
+                        <label class="col-xs-4 control-label"><span data-translate="1392">Address</span> 3</label>
+                        <div class="col-xs-8">
+                          <span class="form-control-static">{{document.st_address_line3}}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div ng-if="document.st_address_line4">
+                      <div class="form-group row">
+                        <label class="col-xs-4 control-label"><span data-translate="1392">Address</span> 4</label>
+                        <div class="col-xs-8">
+                          <span class="form-control-static">{{document.st_address_line4}}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div ng-if="document.st_address_line5">
+                      <div class="form-group row">
+                        <label class="col-xs-4 control-label"><span data-translate="1392">Address</span> 5</label>
+                        <div class="col-xs-8">
+                          <span class="form-control-static">{{document.st_address_line5}}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div ng-if="document.st_address_line6">
+                      <div class="form-group row">
+                        <label class="col-xs-4 control-label"><span data-translate="1392">Address</span> 6</label>
+                        <div class="col-xs-8">
+                          <span class="form-control-static">{{document.st_address_line6}}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-xs-4 control-label" data-translate="541">Postal Code</label>
+                      <div class="col-xs-8">
+                        <span class="form-control-static">{{document.st_postal_code}}</span>
+                      </div>
+                    </div>
+                    <div ng-if="document.st_country">
+                      <div class="form-group row">
+                        <label class="col-xs-4 control-label" data-translate="3563">Country</label>
+                        <div class="col-xs-8">
+                          <span class="form-control-static">{{document.st_country}}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-form>

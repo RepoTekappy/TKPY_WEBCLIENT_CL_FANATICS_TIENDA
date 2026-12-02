@@ -1,0 +1,93 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="modal-content">
+  <div class="modal-header">
+    <h4 data-translate="758">Quick Customer</h4>
+  </div>
+  <div class="modal-body" style="max-height:70vh;overflow:auto;">
+    <ng-form name="form.customer">
+      <div ng-repeat="field in form">
+        <div>
+          <div class="row form-group" ng-if="field.input==='image'&&!field.optional">
+            <div class="col-xs-12">
+                <div class="input-group">
+                    <span class="input-group-btn">
+                        <button type="button" event-name="customerAddImage" ng-click="editCustomerImage()" class="btn btn-info">
+                          <span class="glyphicon glyphicon-user" style="padding-right:5px;"></span>
+                          <span data-translate="6340">Add Image</span>
+                        </button>
+                    </span>
+                    <input type="text" class="form-control" ng-if="!form[0].required" placeholder="{{ '6804' | translate }}" readonly="readonly">
+                    <input type="text" class="form-control" ng-if="form[0].required" placeholder="{{ '6805' | translate }}" readonly="readonly">
+                    <span class="input-group-addon glyphicon glyphicon-exclamation-sign" ng-if="!customerImageData && form[0].required" style="color:red;position: initial;"></span>
+                    <span class="input-group-addon glyphicon glyphicon-ok" ng-if="customerImageData" style="color:green;position: initial;"></span>
+                </div>
+            </div>
+          </div>
+          <div class="row form-group" ng-if="field.input==='text'&&!field.optional">
+            <div class="col-xs-12">
+              <input ng-required="field.required" id="{{field.model}}" ng-if="field.model.indexOf('.')===-1" ng-model="customerService.active[field.model]" type="text" class="form-control" placeholder="{{field.transid | translate}}">
+              <input ng-required="field.required" id="{{field.model}}" ng-if="field.model.indexOf('.')!==-1" ng-model="customerService.active[field.model.split('.')[0]][field.model.split('.')[1]]" class="form-control" placeholder="{{field.transid | translate}}" type="text">
+            </div>
+          </div>
+          <div class="row form-group" ng-if="field.input==='select'&&field.options.length>0&&!field.optional">
+            <div class="col-xs-12">
+              <div class="input-group">
+                <span class="input-group-addon" data-translate="{{field.transid}}">{{field.text}}</span>
+                <select ng-required="field.required" id="{{field.model}}" class="form-control" ng-if="field.model.indexOf('.')!==-1" ng-model="customerService.active[field.model.split('.')[0]][field.model.split('.')[1]]" ng-options="x.val as x.txt for x in field.options">
+                  <option value="">Select...</option>
+                </select>
+                <select ng-required="field.required" id="{{field.model}}" class="form-control" ng-if="field.model.indexOf('.')===-1" ng-model="customerService.active[field.model]" ng-options="x.val as x.txt for x in field.options">
+                  <option value="">Select...</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="row form-group" ng-if="field.input==='country'">
+            <div class="col-xs-12">
+              <label class="control-label">
+                <span data-translate="{{field.transid}}">{{field.text}}</span>
+              </label>
+              <div style="margin-left:-5px;">
+                <rp-select-input suppress-translate="countryTypeObj.suppressTranslate" call-back="countryTypeObj.http()" repeater-data="countryTypeObj.listData" is-last-page="countryTypeObj.isLastPage" page="countryTypeObj.page" filter-string="countryTypeObj.searchString" default-obj="countryTypeObj.defaultCountry" ng-model="customerService.active[field.model.split('.')[0]][field.model.split('.')[1]]" key-string="countryTypeObj.textKey" value-key="countryTypeObj.valueKey">
+                </rp-select-input>
+              </div>
+            </div>
+          </div>
+          <div class="row form-group" ng-if="field.input==='selectEnum'&&field.options.length>0&&!field.optional">
+            <div class="col-xs-12">
+              <div class="input-group">
+                <span class="input-group-addon" data-translate="{{field.transid}}">{{field.text}}</span>
+                <select ng-required="field.required" id="{{field.model}}" class="form-control" ng-if="field.model.indexOf('.')!==-1" ng-model="customerService.active[field.model.split('.')[0]][field.model.split('.')[1]]" ng-options="x.value as x.name disable when x.disabled for x in field.options"></select>
+                <select ng-required="field.required" id="{{field.model}}" class="form-control" ng-if="field.model.indexOf('.')===-1" ng-model="customerService.active[field.model]" ng-options="x.value as x.name disable when x.disabled for x in field.options"></select>
+              </div>
+            </div>
+          </div>
+          <div class="row form-group" ng-if="field.input==='textarea'&&!field.optional">
+            <div class="col-xs-12">
+              <textarea class="form-control" id="{{field.model}}" ng-required="field.required" placeholder="{{field.transid | translate}}" ng-if="field.model.indexOf('.')!==-1" ng-model="customerService.active[field.model.split('.')[0]][field.model.split('.')[1]]">
+              </textarea>
+              <textarea class="form-control" id="{{field.model}}" ng-required="field.required" placeholder="{{field.transid | translate}}" ng-if="field.model.indexOf('.')===-1" ng-model="customerService.active[field.model]">
+              </textarea>
+            </div>
+          </div>
+          <div class="row form-group" ng-if="field.input==='postal'">
+            <div class="col-xs-12">
+              <postal-code-lookup address="customerService.active.address" ng-required="field.required" ng-model="customerService.active.address.postalcode"></postal-code-lookup>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-form>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-default" ng-disabled="!form.customer.$valid || imageRequired" data-translate="547" ng-click="save()" event-name="customerNewSave" id="okButton">Save</button>
+    <button class="btn btn-default" data-translate="1.2" ng-click="$close()" event-name="customerNewCancel" id="cancelButton">Cancel</button>
+  </div>
+</div>

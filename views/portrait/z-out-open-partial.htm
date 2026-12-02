@@ -1,0 +1,147 @@
+<div class="container-fluid">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <form novalidate="" id="zOutOpenForm" name="zOutOpenForm" class="form-horizontal relative" ng-init="initialize()">
+      <div class="col-xs-12">
+        <div ng-switch="" on="state.step">
+          <div ng-switch-when="0">
+            <div class="panel panel-default">
+              <div class="panel-heading">
+                <div class="row">
+                  <div class="col-xs-6">
+                    <h4 class="panel-title" data-translate="2243">Open Register</h4>
+                  </div>
+                </div>
+              </div>
+              <div class="panel-body height80 autoOverflow">
+                <div class="row">
+                  <div class="col-xs-12">
+                    <p class="text-center" data-translate="2264">
+                      Select the location of the register you would like to open.
+                      Click Next to continue.
+                    </p>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xs-12">
+                    <div class="panel panel-default">
+                      <div class="panel-heading">
+                        <h4 class="panel-title" data-translate="2265">
+                          Register Criteria
+                        </h4>
+                      </div>
+                      <div class="panel-body height55 autoOverflow" ng-class="(requireDenominationCounts) ? 'height70' : 'height30'">
+                        <div class="col-xs-12">
+                          <div class="form-group">
+                            <label class="control-label" data-translate="2232">Start Date:</label>
+                            <input type="text" ng-model="startDateDisplay" class="form-control" disabled="disabled">
+                          </div>
+
+                          <div class="form-group">
+                            <label class="control-label" for="subsName" data-translate="2233">Subsidiary:</label>
+                            <input type="text" id="subsName" ng-model="state.subsidiaryName" class="form-control" ng-disabled="true">
+                          </div>
+
+                          <div class="form-group">
+                            <label class="control-label" for="storeName" data-translate="2234">Store:</label>
+                            <input type="text" id="storeName" ng-model="state.storeName" class="form-control" disabled="disabled">
+                          </div>
+
+                          <div class="form-group" ng-class="{'has-error': !zOutOpenForm.workstation.$valid }">
+                            <label class="control-label" for="workstation" data-translate="2235">Workstation:</label>
+                            <select id="workstation" name="workstation" ng-model="filter.workstation" ng-change="changeWorkstation(filter.workstation,'{{filter.workstation}}')" class="form-control" ng-options="w.sid as w.workstation_number + ' :' + w.workstation_name for w in workstations" ng-disabled="state.workstationDisabled" ng-required="!state.workstationDisabled">
+                              <option value="" selected="selected" hidden>
+                            </select>
+                          </div>
+
+                          <div class="form-group" ng-class="{'has-error': !zOutOpenForm.drawer.$valid }">
+                            <label class="control-label" for="drawer" data-translate="2236">Drawer:</label>
+                            <select id="drawer" name="drawer" ng-model="filter.drawer" ng-change="changeFilter()" class="form-control" ng-disabled="state.drawerDisabled" ng-required="!state.drawerDisabled">
+                              <option value="" selected="selected" hidden>
+                              <option value="1">1</option>
+                              <option value="2">2</option>
+                            </select>
+                          </div>
+
+                          <div class="form-group" ng-class="{'has-error': !zOutOpenForm.till.$valid }">
+                            <label class="control-label" for="till" data-translate="2237">Till:</label>
+                            <select id="till" name="till" ng-model="filter.till" class="form-control" ng-options="t.sid as t.till_name for t in tills" ng-disabled="state.tillDisabled" ng-required="!state.tillDisabled">
+                              <option value="" selected="selected" hidden>
+                            </select>
+                          </div>
+
+                          <div class="form-group" ng-class="{'has-error': !zOutOpenForm.cashier.$valid }">
+                            <label class="control-label" for="cashier" data-translate="622">Cashier:</label>
+                            <select id="cashier" name="cashier" ng-model="filter.cashier" ng-change="changeFilter()" class="form-control" ng-options="e.value as e.name for e in employees" ng-disabled="state.cashierDisabled" ng-required="!state.cashierDisabled">
+                              <option value="" selected="selected" hidden>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="row">
+                          &nbsp;
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="panel panel-default height30 autoOverflow" ng-hide="requireDenominationCounts">
+                    <div class="panel-heading">
+                      <h4 class="panel-title" data-translate="961">Currency</h4>
+                    </div>
+                    <div class="panel-body">
+                      <table class="table table-bordered table-striped col-xs-12">
+                        <thead>
+                          <tr>
+                            <th data-translate="961">
+                              Currency
+                            </th>
+                            <th data-translate="964">
+                              Open Amount
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr ng-repeat="currency in currencies" ng-init="openAmounts[currency.sid] = { amount:0 }">
+                            <td>
+                              {{currency.alphabetic_code }} : {{
+                              currency.currency_name }}
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" ng-model="openAmounts[currency.sid].amount" ng-blur="updateOpenTotal()" foreign-currency-formatter="currency">
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div class="col-xs-12">
+                        <div class="form-group" ng-class="{'has-error': !zOutOpenForm.totalOpenAmount.$valid && requireOpenCounts }">
+                          <label class="control-label"><span data-translate="2239">Total Open Amount -</span>
+                            {{base_currency.name}}:</label>
+                          <input type="text" class="form-control" ng-model="totalOpenAmount" name="totalOpenAmount" ng-disabled="true" foreign-currency-formatter="base_currency" ng-required="{{requireOpenCounts}}">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div ng-switch-when="1">
+            <div ng-include="templates.pos.register.zout_currency_media_counts()"></div>
+          </div>
+          <div ng-switch-when="2">
+            <div ng-include="templates.pos.register.zout_non_currency_media_counts()"></div>
+          </div>
+          <div ng-switch-when="3">
+            <div ng-include="templates.pos.register.zout_close_summary_partial()"></div>
+          </div>
+        </div>
+      </div>
+  </form>
+  <button-bar button-view="nav-z-out-open-buttons-partial.htm"></button-bar>
+  </div>

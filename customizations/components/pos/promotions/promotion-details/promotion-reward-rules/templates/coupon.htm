@@ -1,0 +1,46 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="form-group">
+  <div class="row" ng-if="!service.active.reward_coupon_type">
+    <div class="col-xs-12">
+      <label for="coupon_code" data-translate="4362">
+        Coupon Code
+      </label>
+      <input type="text" class="form-control uppercase" id="coupon_code" required-box="" required-status="{{service.isFormInvalid('reward_coupon')}}" ng-disabled="service.saving" ng-model="service.active.reward_coupon_code" enter-blur="undefined">
+    </div>
+  </div>
+  <div class="row form-group" ng-if="service.active.reward_coupon_type">
+    <div class="col-xs-12">
+      <div class="form-group">
+        <div class="row">
+          <div class="col-xs-12">
+            <label for="couponSet" data-translate="6424">
+              Coupon Set
+            </label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="input-group">
+              <select id="couponSet" name="couponSet" class="form-control" ng-disabled="service.saving" ng-options="c.setid as c.setname for c in couponSetList" ng-model="service.active.reward_coupon_setid">
+                <option value="-1" data-translate="3655">None</option>
+              </select>
+              <span class="input-group-btn">
+                    <button class="btn btn-default" type="button" ng-disabled="service.saving" ng-click="createCoupon()">
+                      <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                    </button>
+                  </span>
+            </div><!-- /input-group -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

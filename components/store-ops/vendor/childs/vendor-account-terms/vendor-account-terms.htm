@@ -1,0 +1,57 @@
+<div class="vendor-account-terms">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="col-xs-12 no-padding">
+        <div class="row row-container mobile-screen-title md">
+            <div class="col-xs-12">
+                <div class="text-with-elipsis">
+                    <span data-translate="4968">Vendor Account and Terms</span>
+                </div>
+            </div>
+        </div>
+        <div class="row row-container vendor-tab-content">
+            <div class="col-xs-12 padding-20">
+                <div class="form-group">
+                    <label for="vat-account" data-translate="4969">Account #</label>
+                    <input ng-disabled="state.disableOnReadOnlyMode()" maxlength="200" type="text" ng-model="vendor.accountno" class="form-control" id="vat-account">
+                </div>
+                <div class="form-group">
+                    <label data-translate="4970">Accounts Payable</label>
+                    <select ng-disabled="state.disableOnReadOnlyMode()" class="form-control" ng-model="vendor.apflag" ng-options="opt.value as opt.name for opt in state.accountsPaybleOptions">
+                        <option value="?"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-translate="3834">Payment Terms</label>
+                    <vendor-payment-terms-button terms="terms" on-payment-terms-change="updateVendor" manual-save-mode="state.paymentTermsMode" vendor="vendor" disable="state.disableOnReadOnlyMode()"></vendor-payment-terms-button>
+                </div>
+                <div class="form-group">
+                    <label for="vat-trade-discount" data-translate="4971">Trade Discount %</label>
+                    <input ng-disabled="state.disableOnReadOnlyMode()" type="text" ng-model="vendor.tradediscperc" numberonly="" min="0" max="100" class="form-control" id="vat-trade-discount">
+                </div>
+                <div class="form-group">
+                    <label data-translate="961">Currency</label>
+                    <select-currency ng-model="vendor.currencysid" is-disabled="state.disableOnReadOnlyMode()"></select-currency>
+                </div>
+                <div class="form-group">
+                    <label data-translate="4972">Regional Vendor</label>
+                    <!-- change the ng-disabled attribute when regions are enabled to ng-disabled="state.disableOnReadOnlyMode()" -->
+                    <select ng-disabled="true" class="form-control" ng-model="vendor.regional" ng-options="opt.value as opt.name for opt in state.regionalVendorOptions">
+                        <option value="?"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-translate="594">Notes</label>
+                    <textarea ng-disabled="state.disableOnReadOnlyMode()" class="form-control" rows="6" ng-model="vendor.notes"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

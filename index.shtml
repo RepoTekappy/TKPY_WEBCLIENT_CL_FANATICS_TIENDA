@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html ng-app="loginApp"  ng-controller="baseController">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="cache-control" content="no-cache">
+        <meta http-equiv="pragma" content="no-cache">
+        <meta http-equiv="expires" content="0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <script src="scripts/55a9fd4c.loginmodules.js"></script>
+        <script src="scripts/ea77e52d.loginscripts.js"></script>
+        <link rel="stylesheet" ng-href="styles/external/{{theme}}">
+        <link href="styles/customer.css" rel="stylesheet" />
+      <link rel="stylesheet" href="styles/login-main.css">
+
+    </head>
+    <body>
+        <div ui-view></div>
+    </body>
+</html>

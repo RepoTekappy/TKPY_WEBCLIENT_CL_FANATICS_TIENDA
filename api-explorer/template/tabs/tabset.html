@@ -1,0 +1,19 @@
+<div>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <ul class="nav nav-{{type || 'tabs'}}" ng-class="{'nav-stacked': vertical, 'nav-justified': justified}" ng-transclude></ul>
+    <div class="tab-content">
+        <div class="tab-pane"
+             ng-repeat="tab in tabs"
+             ng-class="{active: tab.active}"
+             tab-content-transclude="tab">
+        </div>
+    </div>
+</div>

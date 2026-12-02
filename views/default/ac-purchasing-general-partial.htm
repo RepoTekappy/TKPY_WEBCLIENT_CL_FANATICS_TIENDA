@@ -1,0 +1,57 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="pref_form" ng-controller="formStatEmitter">
+<div ng-controller="ac_purchasing_general_ctrl">
+  <div class="alert alert-danger" ng-show="!isSubsidiary" role="alert" data-translate="7405">Voucher cost preferences require your context be set to the Subsidiary Level</div>
+  <div class="row" ng-if="isSubsidiary">
+    <div class="col-xs-6">
+      <div class="row">
+        <div class="col-xs-12">
+          <label data-translate="4314">Cost to Use for POs and Vouchers</label>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-6">
+          <select class="form-control" ng-model="pData.purchasing_cost_to_use.value" ng-options="s.value as s.text | translate for s in costTypes">
+            <option style="display:none"><span data-translate="1358">Select...</span></option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <label data-translate="4315">Inventory Costing Method</label>
+        </div>
+      </div>
+      <div class="row form-group">
+        <div class="col-xs-6">
+          <select class="form-control" ng-model="pData.purchasing_inventory_costing_method.value" ng-options="s.value as s.text | translate for s in inventoryCostingMethods">
+            <option style="display:none"><span data-translate="1358">Select...</span></option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+    <div class="col-xs-6">
+      <label class="control-label">
+        <input type="checkbox" ng-model="pData.purchasing_restrict_one_vendor_per_po_voucher.value">
+        <span data-translate="4316">Restrict to one vendor per PO/voucher</span>
+      </label>
+      <label class="control-label" ng-if="false">
+        <input type="checkbox" ng-model="pData.purchasing_require_all_specified_packages_to_be_received.value">
+        <span data-translate="4317">Require all specified packages to be received</span>
+      </label>
+      <label class="control-label" ng-if="false">
+        <input type="checkbox" ng-model="pData.purchasing_require_number_of_packages_to_be_received.value">
+        <span data-translate="4318">Require number of packages to be received</span>
+      </label>
+    </div>
+  </div>
+  <br>
+</div>
+</ng-form>

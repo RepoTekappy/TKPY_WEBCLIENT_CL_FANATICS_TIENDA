@@ -1,0 +1,14 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="col-xs-4">
+    <label onload="$ctrl.addThousandSeparator()" data-translate="845">Store OH Qty</label>
+</div>
+<div class="col-xs-8">
+  <input class="form-control" id="imi-ohqty" type="text" numberonly min="{{$ctrl.minimumQty}}" max="9999999" data-currency-formatter="number" ng-disabled="$ctrl.service.disableOnReadOnlyMode()||$ctrl.service.isPermissionDenied('ohqty')||(!$ctrl.service.item.active)||($ctrl.service.item.kittype > 0 && $ctrl.service.item.kittype < 3)||$ctrl.service.item.noninventory" enter-blur ng-blur="$ctrl.service.onQtyBlur($event)" ng-model="$ctrl.service.item.actstrohqty" ng-focus="$ctrl.service.ohQtyFocus=true" decimals="{{$ctrl.service.item.useqtydecimals||0}}">
+</div>

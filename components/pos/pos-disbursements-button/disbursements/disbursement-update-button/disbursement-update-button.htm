@@ -1,0 +1,13 @@
+<button class="btn btn-lg btn-default" ng-if="disbursements.isEdit||!disbursements.active.finalized" ng-disabled="(!disbursements.isEdit&&disbursements.active.finalized)||sharedData.disableUpdate||!disbursement.form.$valid||(disbursements.active.event_type!==4&&(!disbursements.active.currency_total||disbursements.active.currency_total===0))" ng-click="update();" type="button">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <span ng-if="!this.disbursements.active.finalized" data-translate="1301">Update Only</span>
+  <span ng-if="this.disbursements.active.finalized" data-translate="951">Update</span>
+</button>

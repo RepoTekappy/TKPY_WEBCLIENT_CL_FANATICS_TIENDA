@@ -1,0 +1,19 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<form name="customer.form" parent-validation>
+  <div class="detail-float" ng-if="customer.heldTransactions && customer.sid && !customer.portrait">
+    <button class="btn btn-warning btn-block bounceItem bounceInDown" ng-click="customer.service.openCustomerHeldTransactions(customer.sid);">
+      <span data-translate="6200">Held Transactions</span>
+    </button>
+  </div>
+  <split-panel-ui ng-if="!customer.portrait" config="customer.config"></split-panel-ui>
+  <div ng-if="customer.portrait">
+    <customer-portrait-details edit="customer.startEdit()" save="customer.saveEdit()" close="customer.close(null)" mode="customer.mode"></customer-portrait-details>
+  </div>
+</form>

@@ -1,0 +1,198 @@
+<h1><code ng:non-bindable="">TenderModel</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.models</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-models-tendermodel-page"><p>Business Object that handles CRUD operations on server side Tender.<br />
+In addition it contains convenience methods for accessing child Business Objects.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> ModelService.get(&#39;Tender&#39;).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Getting specific Tender requires parameters including the sid<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Tender&#39;,{sid:#######}).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Also supports filters and specifying requested columns.<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Tender&#39;,{cols:&#39;*&#39;,filter:&#39;field,eq,value&#39;}).then(function(data){
+   console.log(data[0])
+ });
+</code></pre>
+</div></div>
+<h2 id="dependencies">Dependencies</h2>
+<ul class="dependencies"><li><code ng:non-bindable=""><a href="#/api/prismApp.common.models.BaseModel">BaseModel</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.prismSessionInfo">prismSessionInfo</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.PrismUtilities">PrismUtilities</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$http">$http</a></code>
+</li>
+</ul>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_availabletenders">availableTenders(customerModel, TenderMode, ExistingTenders)</h3>
+<div class="availabletenders"><div class="tendermodel-availabletenders-page"><p>Sets the available Tender Types based on Customer allowed Tender Types and Document Tender Types.<br /></p>
+<h4 id="methods_availabletenders_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Tender
+ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  var custRec = ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;});
+  // run availableTenders function on model object
+  test.availableTenders(custRec,&#39;take&#39;,document.tenders);
+});
+</code></pre>
+</div><h5 id="methods_availabletenders_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>customerModel</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="tendermodel-availabletenders-page"><ul>
+<li>customerModelObject</li>
+</ul>
+</div></td></tr><tr><td>TenderMode</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="tendermodel-availabletenders-page"><ul>
+<li>string stating tender mode (give/take)</li>
+</ul>
+</div></td></tr><tr><td>ExistingTenders</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="tendermodel-availabletenders-page"><ul>
+<li>object containing the existing tenders on the document</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_availabletenders_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-availabletenders-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_centralgiftcardactivate">centralGiftCardActivate(params)</h3>
+<div class="centralgiftcardactivate"><div class="tendermodel-centralgiftcardactivate-page"><p>Activates the Central Gift Card for the entered card number.<br /></p>
+<h4 id="methods_centralgiftcardactivate_usage-example">Usage Example</h4>
+<pre><code class="lang-js">         // get specific Tender
+         ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;}).then(function(data){
+          // run centralGiftCardActivate function on model object
+              test.centralGiftCardActivate(params);
+          });
+</code></pre>
+</div><h5 id="methods_centralgiftcardactivate_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="tendermodel-centralgiftcardactivate-page"><p>object literal with centralCardNumber, invoiceSid and optionally key</p>
+</div></td></tr></tbody></table><h5 id="methods_centralgiftcardactivate_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-centralgiftcardactivate-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_centralgiftcardbalance">centralGiftCardBalance(params)</h3>
+<div class="centralgiftcardbalance"><div class="tendermodel-centralgiftcardbalance-page"><p>Retrieves the Central Gift Card balance for the entered card number.<br /></p>
+<h4 id="methods_centralgiftcardbalance_usage-example">Usage Example</h4>
+<pre><code class="lang-js">          // get specific Tender
+          ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;}).then(function(data){
+            // run centralGiftCardBalance function on model object
+             test.centralGiftCardBalance(params);
+          });
+</code></pre>
+</div><h5 id="methods_centralgiftcardbalance_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="tendermodel-centralgiftcardbalance-page"><p>object literal with centralCardNumber, invoiceSid and optionally key</p>
+</div></td></tr></tbody></table><h5 id="methods_centralgiftcardbalance_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-centralgiftcardbalance-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_centralgiftcardchangeexpire">centralGiftCardChangeExpire(params)</h3>
+<div class="centralgiftcardchangeexpire"><div class="tendermodel-centralgiftcardchangeexpire-page"><p>Update expiration date for Central Gift Card.<br /></p>
+</div><h5 id="methods_centralgiftcardchangeexpire_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="tendermodel-centralgiftcardchangeexpire-page"><p>object literal with centralCardNumber, invoiceSid</p>
+</div></td></tr></tbody></table><h5 id="methods_centralgiftcardchangeexpire_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-centralgiftcardchangeexpire-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_centralgiftcardchangevalue">centralGiftCardChangeValue(params)</h3>
+<div class="centralgiftcardchangevalue"><div class="tendermodel-centralgiftcardchangevalue-page"><p>Activates the Central Gift Card for the entered card number.<br /></p>
+<h4 id="methods_centralgiftcardchangevalue_usage-example">Usage Example</h4>
+<pre><code class="lang-js">         // get specific Tender
+         ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;}).then(function(data){
+          // run centralGiftCardChangeValue function on model object
+              test.centralGiftCardChangeValue(params);
+          });
+</code></pre>
+</div><h5 id="methods_centralgiftcardchangevalue_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="tendermodel-centralgiftcardchangevalue-page"><p>object literal with centralCardNumber, invoiceSid and optionally key</p>
+</div></td></tr></tbody></table><h5 id="methods_centralgiftcardchangevalue_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-centralgiftcardchangevalue-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_centralgiftcardvalidate">centralGiftCardValidate(params)</h3>
+<div class="centralgiftcardvalidate"><div class="tendermodel-centralgiftcardvalidate-page"><p>Pre-authorizes the Central Gift Card with a valid card number.<br /></p>
+</div><h5 id="methods_centralgiftcardvalidate_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="tendermodel-centralgiftcardvalidate-page"><p>object literal with centralCardNumber, invoiceSid and optionally key</p>
+</div></td></tr></tbody></table><h5 id="methods_centralgiftcardvalidate_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-centralgiftcardvalidate-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_generatecentralgiftcardid">generateCentralGiftCardID()</h3>
+<div class="generatecentralgiftcardid"><div class="tendermodel-generatecentralgiftcardid-page"><p>Generates ID for central gift cards.<br /></p>
+<h4 id="methods_generatecentralgiftcardid_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Tender
+ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   // run generateCentralGiftCardID function on model object
+   test.generateCentralGiftCardID();
+});
+</code></pre>
+</div><h5 id="methods_generatecentralgiftcardid_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-generatecentralgiftcardid-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_insert">insert()</h3>
+<div class="insert"><div class="tendermodel-insert-page"><p>Inserts the current instance of TenderModel to the server. Generating an HTTP POST request to the endpoint /Tender/<br /></p>
+<h4 id="methods_insert_usage-example">Usage Example</h4>
+<pre><code class="lang-js">var test = ModelService.create(&#39;Tender&#39;); // create new instance of the model object
+test.insert(); // run insert function on created model object
+</code></pre>
+</div><h5 id="methods_insert_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-insert-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_namefromtype">nameFromType(tenderType)</h3>
+<div class="namefromtype"><div class="tendermodel-namefromtype-page"><p>Gets the name of the tender using the tender type<br /></p>
+<h4 id="methods_namefromtype_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Tender
+ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  // run nameFromType function on model object
+  test.nameFromType(tenderType);
+});
+</code></pre>
+</div><h5 id="methods_namefromtype_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>tenderType</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="tendermodel-namefromtype-page"><p>string containing the tender type (optional) if tenderType is not sent, it will use the .tender_type of the tender model object</p>
+</div></td></tr></tbody></table><h5 id="methods_namefromtype_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-namefromtype-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_printname">printName(param)</h3>
+<div class="printname"><div class="tendermodel-printname-page"><p>Returns requested tendername for printing.<br /></p>
+<h4 id="methods_printname_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Tender
+ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   // run printName function on model object
+   test.printName(&#39;Test Print&#39;);
+});
+</code></pre>
+</div><h5 id="methods_printname_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>param</td><td><a href="" class="label type-hint type-hint-number">number/string</a></td><td><div class="tendermodel-printname-page"><p>either a string or digit representing the tendername to be formatted for printing.</p>
+</div></td></tr></tbody></table><h5 id="methods_printname_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-printname-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_remove">remove()</h3>
+<div class="remove"><div class="tendermodel-remove-page"><p>Removes the current instance of TenderModel from the server. Generating an HTTP DELETE request to the endpoint /Tender/:sid<br /></p>
+<h4 id="methods_remove_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Tender
+ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;}).then(function(data){
+    var test = data[0];
+    test.remove();
+});
+</code></pre>
+</div><h5 id="methods_remove_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-remove-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_save">save()</h3>
+<div class="save"><div class="tendermodel-save-page"><p>Saves the current instance of TenderModel to the server. Generating an HTTP PUT request to the endpoint /Tender/:sid<br /></p>
+<h4 id="methods_save_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Tender
+ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;,cols:&#39;*&#39;}).then(function(data){
+  var test = data[0]; // assign returned data to variable&lt;br /&gt;
+  test.field = &#39;value&#39;;// change value in returned data &lt;br /&gt;
+  test.save(); // run function on variable&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_save_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-save-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_typefromname">typeFromName(tenderName)</h3>
+<div class="typefromname"><div class="tendermodel-typefromname-page"><p>Gets the tender type from the database by using the tender name.<br /></p>
+<h4 id="methods_typefromname_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Tender
+ModelService.get(&#39;Tender&#39;,{sid:&#39;123456&#39;}).then(function(data){
+  // run typeFromName function on model object
+  test.typeFromName(tenderName);
+});
+</code></pre>
+</div><h5 id="methods_typefromname_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>tenderName</td><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="tendermodel-typefromname-page"><ul>
+<li>string containing the tenderName (optional) if the tenderName is not included will use the .name of the tender model object</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_typefromname_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="tendermodel-typefromname-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

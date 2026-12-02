@@ -1,0 +1,80 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default portrait-panel no-margin">
+    <div class="panel-heading portrait-panel-header">
+        <div class="row">
+            <div class="col-xs-12">
+                <h4 data-translate="5601">Serial Number Lookup</h4>
+            </div>
+            <!--<div class="col-xs-12" ng-if="isSublocationEnabled">
+                <label class="col-xs-3" data-translate="7481">Sublocation</label>
+                <div class="col-xs-9">
+                    <sublocation-combobox sublocation-id="sublocid" on-change="onSublocationChange(value)" ng-disabled="isSublocationSelectionDisabled"></sublocation-combobox>
+                </div>
+            </div>-->
+        </div>
+    </div>
+    <div class="panel-body" style="height:73vh; overflow:auto">
+      <div class="row form-group">
+        <div class="col-xs-12 btn-group btn-group-justified" role="group" aria-label="..." ng-if="showTab1">
+          <div class="btn-group">
+            <button style="background-color:transparent !important;font-weight : bold" class="btn btn-outline-info" id="FiltersBtnInact" ng-click="changeTabs(2)" data-translate="826">Filters</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-info" id="ResultsBtnAct" ng-click="changeTabs(1)" data-translate="6335">Results</button>
+          </div>
+        </div>
+        <div class="col-xs-12 btn-group btn-group-justified" role="group" aria-label="..." ng-if="!showTab1">
+          <div class="btn-group">
+            <button type="button" class="btn btn-info" id="FiltersBtnAct" ng-click="changeTabs(2)" data-translate="826">Filters</button>
+          </div>
+          <div class="btn-group">
+            <button style="background-color:transparent !important;font-weight : bold" type="button" class="btn btn-outline-info" id="ResultsBtnInact" ng-click="changeTabs(1)" data-translate="6335">Results</button>
+          </div>
+        </div>
+        <div ng-if="showTab1">
+          <div class="col-xs-12">
+            <advanced-search-filter params="filterSettings" bool-active="true"></advanced-search-filter>
+          </div>
+        </div>
+        <div ng-hide="showTab1">
+          <div class="col-xs-12" ui-i18n="{{lang}}">
+            <div id="grid1" class="grid" ui-grid="snGridOptions" ui-grid-resize-columns ui-grid-edit ui-grid-selection>
+              <prism-ajax-loader ng-if="state.gridLoadMsg.showLoader" loader-title="state.gridLoadMsg.title" loader-message="state.gridLoadMsg.message"></prism-ajax-loader>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div ng-hide="showTab1">
+        <div class="row">
+          <div class="col-xs-12 text-center">
+            <paging-control ng-if="showPaging()" grid-reference="gridApi" total-records="totalRecords" results-per-page="pageSize" call-back="getData"></paging-control>
+          </div>
+          <div class="col-xs-12">
+            <div ng-if="snGridOptions.data"><span data-translate="2893">Total Records: </span> {{totalRecords}}</div>
+            <div ng-if="snGridOptions.data.length===0"><span data-translate="2894">No records found.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer text-right">
+        <button ng-show="gridApi.selection.getSelectedRows().length===0" event-name="invnSnNewSerNo" type="button" id="invnSnNewSerNo" name="invnSnNewSerNo" class="btn btn-info" data-permission="inventoryitemalloweditserialandlotnumber" data-permission-disabled="!allowEdit" ng-click="newSerNo()">
+                <span data-translate="581">New</span>
+        </button>
+        <button ng-hide="showTab1 || gridApi.selection.getSelectedRows().length===0" event-name="invnSnEditSerNo" type="button" id="invnSnEditSerNo" name="invnSnEditSerNo" class="btn btn-info" data-permission="inventoryitemalloweditserialandlotnumber" data-permission-disabled="!allowEdit||gridApi.selection.getSelectedRows().length===0" ng-click="editSerNo()">
+                <span data-translate="774">Edit</span>
+        </button>
+        <button ng-hide="showTab1" event-name="snLookupSelectItem" type="button" id="snLookupSelectItem" name="snLookupSelectItem" class="btn btn-info" ng-disabled="gridApi.selection.getSelectedRows().length!==1" ng-click="selectSnItem()">
+                <span data-translate="5759">Select Serial</span>
+        </button>
+        <button class="btn btn-info" type="button" ng-click="$close('NoAction')">
+                <span data-translate="583">Close</span>
+        </button>
+    </div>
+</div>

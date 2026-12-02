@@ -1,0 +1,28 @@
+<div style="font-size:.9em">
+  <div class="row lr-padding5">
+    <div class="col-xs-7" style="margin-top:6px">
+      <strong ng-if="!$ctrl.isStruct"><span data-translate="964">Open Amount</span></strong>
+    </div>
+    <div class="col-xs-5">
+      <input style="font-size:1em; height:30px" class="form-control" onfocus="this.select()" ng-if="!$ctrl.isStruct" ng-model="$ctrl.zOut.activeCurrency.openAmount" foreign-currency-formatter="$ctrl.zOut.activeCurrency">
+    </div>
+  </div>
+
+  <div class="row lr-padding5">
+    <div class="col-xs-7" style="margin-top:13px">
+      <strong><span data-translate="979">Total</span> {{$ctrl.zOut.activeCurrency.currency_name}}</strong>
+    </div>
+    <div class="col-xs-5 top-margin">
+      <input style="font-size:1em; height:30px" class="form-control" onfocus="this.select()" id="totals" ng-disabled="$ctrl.zOut.entryMode===1" ng-focus="$ctrl.zOut.processing=true;" ng-blur="$ctrl.convertCurrency()" ng-model="$ctrl.zOut.activeCurrency.totalValue" foreign-currency-formatter="$ctrl.zOut.activeCurrency">
+      </div>
+    </div>
+
+  <div class="row lr-padding5">
+    <div class="col-xs-7" style="margin-top:13px">
+      <strong ng-if="$ctrl.mode==='close'"><span data-translate="965">Leave Amount</span></strong>
+    </div>
+    <div class="col-xs-5 top-margin" ng-if="$ctrl.mode==='close'">
+      <input style="font-size:1em; height:30px" class="form-control" onfocus="this.select()" ng-model="$ctrl.zOut.activeCurrency.leaveAmount" foreign-currency-formatter="$ctrl.zOut.activeCurrency">
+    </div>
+  </div>
+</div>

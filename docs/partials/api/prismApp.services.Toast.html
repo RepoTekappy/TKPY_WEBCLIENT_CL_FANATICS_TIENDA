@@ -1,0 +1,153 @@
+<h1><code ng:non-bindable="">Toast</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-services-toast-page"><p>Used to display toast notifications on the screen. Each notification may be dismissed individually, regardless of the order in which it appears.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;Toast&#39;,
+ function($scope, Toast){
+
+}]);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_error">Error(title, message, delay, forceRead, onclose)</h3>
+<div class="error"><div class="prismapp-services-toast-error-page"><p>This will generate a toast message in the bottom right corner of the screen using the error color scheme</p>
+</div><h5 id="methods_error_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>title</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-error-page"><ul>
+<li>The header text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>message</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-error-page"><ul>
+<li>The body text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>delay <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-number">number</a></td><td><div class="prismapp-services-toast-error-page"><ul>
+<li>The number of milliseconds for the toast to be visible. Parameter can be passed as seconds, as anything under 1000 is multiplied by 1000.</li>
+</ul>
+</div></td></tr><tr><td>forceRead <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-boolean">boolean</a></td><td><div class="prismapp-services-toast-error-page"><ul>
+<li>setting this value will force the toast to remain visible until clicked. This can also be done by setting delay to 0.</li>
+</ul>
+</div></td></tr><tr><td>onclose <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-function">function</a></td><td><div class="prismapp-services-toast-error-page"><ul>
+<li>function to run when Toast message is closed.</li>
+</ul>
+</div></td></tr></tbody></table><h4 id="methods_error_example">Example</h4>
+<div class="example"><div class="prismapp-services-toast-error-page"><h5 id="methods_error_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       Toast.Error(&#39;Header&#39;,&#39;Text&#39;);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_info">Info(title, message, delay, forceRead, onclose)</h3>
+<div class="info"><div class="prismapp-services-toast-info-page"><p>This will generate a toast message in the bottom right corner of the screen using the info color scheme</p>
+</div><h5 id="methods_info_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>title</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-info-page"><ul>
+<li>The header text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>message</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-info-page"><ul>
+<li>The body text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>delay <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-number">number</a></td><td><div class="prismapp-services-toast-info-page"><ul>
+<li>The number of milliseconds for the toast to be visible</li>
+</ul>
+</div></td></tr><tr><td>forceRead <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-boolean">boolean</a></td><td><div class="prismapp-services-toast-info-page"><ul>
+<li>setting this value will force the toat to remain visible until clicked</li>
+</ul>
+</div></td></tr><tr><td>onclose <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-function">function</a></td><td><div class="prismapp-services-toast-info-page"><ul>
+<li>function to run when Toast message is closed.</li>
+</ul>
+</div></td></tr></tbody></table><h4 id="methods_info_example">Example</h4>
+<div class="example"><div class="prismapp-services-toast-info-page"><h5 id="methods_info_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       Toast.Info(&#39;Header&#39;,&#39;Text&#39;);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_primary">Primary(title, message, delay, forceRead, onclose)</h3>
+<div class="primary"><div class="prismapp-services-toast-primary-page"><p>This will generate a toast message in the bottom right corner of the screen using the primary color scheme</p>
+</div><h5 id="methods_primary_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>title</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-primary-page"><ul>
+<li>The header text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>message</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-primary-page"><ul>
+<li>The body text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>delay <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-number">number</a></td><td><div class="prismapp-services-toast-primary-page"><ul>
+<li>The number of milliseconds for the toast to be visible</li>
+</ul>
+</div></td></tr><tr><td>forceRead <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-boolean">boolean</a></td><td><div class="prismapp-services-toast-primary-page"><ul>
+<li>setting this value will force the toat to remain visible until clicked</li>
+</ul>
+</div></td></tr><tr><td>onclose <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-function">function</a></td><td><div class="prismapp-services-toast-primary-page"><ul>
+<li>function to run when Toast message is closed.</li>
+</ul>
+</div></td></tr></tbody></table><h4 id="methods_primary_example">Example</h4>
+<div class="example"><div class="prismapp-services-toast-primary-page"><h5 id="methods_primary_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       Toast.Primary(&#39;Header&#39;,&#39;Text&#39;);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_success">Success(title, message, delay, forceRead, onclose)</h3>
+<div class="success"><div class="prismapp-services-toast-success-page"><p>This will generate a toast message in the bottom right corner of the screen using the success color scheme</p>
+</div><h5 id="methods_success_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>title</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-success-page"><ul>
+<li>The header text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>message</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-success-page"><ul>
+<li>The body text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>delay <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-number">number</a></td><td><div class="prismapp-services-toast-success-page"><ul>
+<li>The number of milliseconds for the toast to be visible. Parameter can be passed as seconds, as anything under 1000 is multiplied by 1000.</li>
+</ul>
+</div></td></tr><tr><td>forceRead <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-boolean">boolean</a></td><td><div class="prismapp-services-toast-success-page"><ul>
+<li>setting this value will force the toast to remain visible until clicked. This can also be done by setting delay to 0.</li>
+</ul>
+</div></td></tr><tr><td>onclose <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-function">function</a></td><td><div class="prismapp-services-toast-success-page"><ul>
+<li>function to run when Toast message is closed.</li>
+</ul>
+</div></td></tr></tbody></table><h4 id="methods_success_example">Example</h4>
+<div class="example"><div class="prismapp-services-toast-success-page"><h5 id="methods_success_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       Toast.Success(&#39;Header&#39;,&#39;Text&#39;);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods_warning">Warning(title, message, delay, forceRead, onclose)</h3>
+<div class="warning"><div class="prismapp-services-toast-warning-page"><p>This will generate a toast message in the bottom right corner of the screen using the warning color scheme</p>
+</div><h5 id="methods_warning_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>title</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-warning-page"><ul>
+<li>The header text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>message</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="prismapp-services-toast-warning-page"><ul>
+<li>The body text or translationID to be displayed (required.)</li>
+</ul>
+</div></td></tr><tr><td>delay <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-number">number</a></td><td><div class="prismapp-services-toast-warning-page"><ul>
+<li>The number of milliseconds for the toast to be visible. Parameter can be passed as seconds, as anything under 1000 is multiplied by 1000.</li>
+</ul>
+</div></td></tr><tr><td>forceRead <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-boolean">boolean</a></td><td><div class="prismapp-services-toast-warning-page"><ul>
+<li>setting this value will force the toast to remain visible until clicked. This can also be done by setting delay to 0.</li>
+</ul>
+</div></td></tr><tr><td>onclose <div><em>(optional)</em></div></td><td><a href="" class="label type-hint type-hint-function">function</a></td><td><div class="prismapp-services-toast-warning-page"><ul>
+<li>function to run when Toast message is closed.</li>
+</ul>
+</div></td></tr></tbody></table><h4 id="methods_warning_example">Example</h4>
+<div class="example"><div class="prismapp-services-toast-warning-page"><h5 id="methods_warning_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       Toast.Warning(&#39;Header&#39;,&#39;Text&#39;);
+</code></pre>
+</div></div>
+</div>
+</li>
+<li><h3 id="methods__handlehttperror">_handleHttpError(error, version)</h3>
+<div class="_handlehttperror"><div class="prismapp-services-toast-handlehttperror-page"><p>This will generate a toast message in the bottom right corner of the screen using the warning color scheme</p>
+</div><h5 id="methods__handlehttperror_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>error</td><td><a href="" class="label type-hint type-hint-object">object</a></td><td><div class="prismapp-services-toast-handlehttperror-page"><ul>
+<li>Object containing the HTTP error message</li>
+</ul>
+</div></td></tr><tr><td>version</td><td><a href="" class="label type-hint type-hint-number">number</a></td><td><div class="prismapp-services-toast-handlehttperror-page"><ul>
+<li>Number indicating which Prism REST version generated the error 1 or 2</li>
+</ul>
+</div></td></tr></tbody></table><h4 id="methods__handlehttperror_example">Example</h4>
+<div class="example"><div class="prismapp-services-toast-handlehttperror-page"><h5 id="methods__handlehttperror_example_usage-example">Usage Example</h5>
+<pre><code class="lang-js">       Toast.Warning(&#39;Header&#39;,&#39;Text&#39;);
+</code></pre>
+</div></div>
+</div>
+</li>
+</ul>
+</div>
+</div>

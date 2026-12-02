@@ -1,0 +1,16 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+<div class="row form-group">
+  <div class="col-xs-12" ng-if="field.service.active.storesid">
+    <label class="control-label" data-translate="683">Store</label>
+    <rp-select-input suppress-translate="true" ng-required="true" repeater-data="field.storesList" key-string="'store_code'" default-obj="field.defaultObj" value-key="'sid'" ng-model="field.service.active.storesid" ng-disabled="!field.service.active.sbssid">
+    </rp-select-input>
+  </div>
+</div>

@@ -1,0 +1,102 @@
+<ng-form name="$ctrl.zOutForm">
+  <div class="panel no-border panel-default" style="height:85vh; margin:0; background-color: #222222; overflow: auto">
+    <div class="panel-heading no-border height10">
+      <h4 class="top-padding15">{{$stateParams.mode}} Register</h4>
+    </div>
+    <div class="panel-body">
+      <div class="row tb-padding10">
+        <div class="col-xs-3 text-right">
+          <label style="color:white"><span data-translate="961">Currency</span></label>
+        </div>
+        <div class="col-xs-8">
+          <button type="button" class="btn" style="width:100%; border: 1px solid #cbcbcb; font-weight:normal; color:#222222;background-color: white; border-radius: 7px;height:26px" ng-click="$ctrl.zOut.selectingCurrency= !$ctrl.zOut.selectingCurrency">
+            <div style="position:absolute;top:2.5px;left:10px;border-left:none;border-bottom-left-radius: 0;border-top-left-radius: 0">
+              {{$ctrl.zOut.activeCurrency.currency_name}}
+            </div>
+            <div style="position:absolute;top:3px;right:10px;border-left:none;border-bottom-left-radius: 0;border-top-left-radius: 0">
+              <span ng-hide="$ctrl.zOut.selectingCurrency" class="glyphicon glyphicon-chevron-down"></span>
+              <span ng-show="$ctrl.zOut.selectingCurrency" class="glyphicon glyphicon-chevron-up"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12" ng-show="$ctrl.zOut.selectingCurrency">
+          <div class="panel portrait-panel-no-heading panel-default" style="margin-left:5px; margin-right: 5px; border-radius: 7px">
+            <currencies-list></currencies-list>
+          </div>
+        </div>
+        <div class="col-xs-12" ng-hide="$ctrl.zOut.selectingCurrency">
+          <div class="panel portrait-panel panel-default" style="margin-left:5px; margin-right: 5px; border-radius: 14px 14px 7px 7px">
+            <div class="panel-heading portrait-panel-header no-padding" style="border-radius: 7px 7px 0 0">
+              <div class="row">
+                <div class="col-xs-12 no-padding btn-group btn-group-justified">
+                  <div class="btn-group" style="padding-left: 5px;" ng-show="$ctrl.zOut.entryMode===2">
+                    <button class="btn no-border" style="background-color: white; color:#222222; border-radius: 7px 7px 0 0">
+                      <span data-translate="7697">Totals</span>
+                    </button>
+                  </div>
+                  <div class="btn-group" ng-hide="$ctrl.zOut.entryMode===2">
+                    <button class="btn no-border" style="background-color: transparent !important; border-radius: 7px 7px 0 0; color:white" ng-click="$ctrl.setEntryMode(2)">
+                      <span data-translate="7697">Totals</span>
+                    </button>
+                  </div>
+                  <div class="btn-group" style="padding-right: 5px;" ng-show="$ctrl.zOut.entryMode===1">
+                    <button class="btn no-border" style="background-color: white; color:#222222; border-radius: 7px 7px 0 0">
+                      <span data-translate="7696">Denominations</span>
+                    </button>
+                  </div>
+                  <div class="btn-group" ng-hide="$ctrl.zOut.entryMode===1">
+                    <button class="btn no-border" style="background-color: transparent !important; color:white; border-radius: 7px 7px 0 0" ng-click="$ctrl.setEntryMode(1)">
+                      <span data-translate="7696">Denominations</span>
+                    </button>
+                  </div>
+               <!-- <div class="col-xs-12">
+                  <h4><span data-translate="4443">Currency Media Counts</span> {{$ctrl.zOut.activeCurrency.alphabetic_code}} : {{$ctrl.zOut.activeCurrency.currency_name}}</h4>
+                </div>-->
+                </div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="row" ng-if="$ctrl.zOut.entryMode===1">
+                <div class="col-xs-12">
+                  <currency-denominations></currency-denominations>
+                </div>
+              </div>
+              <div class="row padding-5 top-margin" ng-if="$ctrl.zOut.entryMode===2">
+                <div class="col-xs-12">
+                  <currency-totals></currency-totals>
+                </div>
+                <!--<div class="col-xs-4">
+                  <div class="row">
+                    <div class="col-xs-12 text-right">
+                      <ul class="nav nav-tabs">
+                        <li ng-class="{'active':$ctrl.zOut.entryMode===1}"><a ng-click="$ctrl.setEntryMode(1)">Enter Denominations</a></li>
+                        <li ng-class="{'active':$ctrl.zOut.entryMode===2}"><a ng-click="$ctrl.setEntryMode(2)">Enter Totals</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <currency-totals ng-if="$ctrl.zOut.activeCurrency"></currency-totals>
+                </div>-->
+              </div>
+            </div>
+            <div class="panel-footer portrait-panel-footer padding-10" style="color:#222222; left:10px" ng-show="$ctrl.zOut.entryMode===1">
+              <div class="row">
+                <div class="col-xs-12">
+                  <currency-totals></currency-totals>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="navbar navbar-fixed-bottom">
+    <currency-summary></currency-summary>
+    <div>
+      <action-button-bar ng-if="$ctrl.actionButtonsOpen&&$ctrl.mode==='open'" action-bar="$ctrl.actionButtonsOpen"></action-button-bar>
+      <action-button-bar ng-if="$ctrl.actionButtonsClose&&$ctrl.mode==='close'" action-bar="$ctrl.actionButtonsClose"></action-button-bar>
+    </div>
+  </div>
+  </div>
+</ng-form>

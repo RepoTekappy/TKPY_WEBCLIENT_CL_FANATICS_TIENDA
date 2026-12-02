@@ -1,0 +1,273 @@
+<form novalidate="" id="transactionForm" name="transactionForm" class="form-horizontal simpleTransactionForm" style="height:100vh; background-color:#202020">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+  <div style="position:absolute; height:87vh;width:100vw; background-color:rgba(255,255,255,0.68); z-index:1038" ng-show="showFullChargesPortrait" ng-click="showFullChargesPortrait = false">
+  </div>
+  <div class="container">
+    <nav class="navbar navbar-fixed-bottom" style="z-index: 1039; background-color:#202020">
+      <div class="container">
+        <div class="navbar-header navbar-portrait">
+          <div class="panel no-padding" style="background-color: #222222">
+            <div class="row col-xs-12 no-padding" style="height:0; position: relative; top: -4vh; right:5px">
+              <button ng-show="showFullChargesPortrait" class="btn pull-right" style="background-color: #222222; color: white; border: none; font-size:.9em; height: 4vh; border-radius: 5px 5px 0 0; padding-top: 8px" ng-click="showFullChargesPortrait = false">
+                <label data-translate="1522">Details</label> <span class="glyphicon glyphicon-minus"></span>
+              </button>
+            </div>
+            <div class="row top-margin" style="margin-left:5px;margin-right: 5px">
+              <!-- Customer Panel -->
+              <div class="col-xs-12 top-margin" style="margin-bottom:10px" ng-show="showFullChargesPortrait">
+                <div>
+                  <div class="panel panel-body" style="padding:5px">
+                    <div class="rightsquare col-xs-9" ng-class="{'border-red': hasOrderItems && (!document.bt_first_name && !document.bt_last_name)}">
+                      <div class="row">
+                        <div class="col-xs-4"><strong data-translate="7120">Bill To</strong></div>
+                        <div class="col-xs-8 noOverflow noWrap" ng-show="document.bt_first_name || document.bt_last_name">{{document.bt_first_name}} {{document.bt_last_name}}</div>
+                      </div>
+                      <div class="row top-margin">
+                        <div class="col-xs-4"><strong data-translate="7121">Ship To</strong></div>
+                        <div class="col-xs-8 noOverflow noWrap" ng-show="document.st_first_name || document.st_last_name">{{document.st_first_name}} {{document.st_last_name}}</div>
+                      </div>
+                    </div>
+                    <div class="col-xs-3 no-padding input-group" style="height:100%; display:flex; flex-direction: row-reverse; align-items: center">
+                      <!--<button ng-if="document.bt_first_name || document.bt_last_name" type="button"  style="height: 6vh;" class="btn btn-info leftsquare" id="custRemoveIcon" ng-click="removeCustomer()"><span class="glyphicon glyphicon-remove"></span></button>-->
+                      <button type="button" style="height:55px;width:55px; border-radius: 5px;vertical-align:middle" class="btn btn-info pull-right" id="custLookupIcon" ng-disabled="portraitcustbutton" ng-click="portraitCustMenu()"><span class="glyphicon glyphicon-user"></span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="simple-tenders" ng-show="showFullChargesPortrait">
+                <div class="row lr-padding5">
+                  <div class="col-xs-4">
+                    <button style="border: 1px solid #cbcbcb; font-size: 1.1em" event-name="posTransactionTransactionDetails" tabindex="719" type="button" class="btn btn-info btn-block large-text" id="TransactionDetailsButton" ng-disabled="transactionDetailsButton" ng-click="transactionDetails()">
+                      <span data-translate="779">Transaction Details</span>
+                    </button>
+                  </div>
+                  <div class="col-xs-4">
+                    <order-details-button style="border: 1px solid #cbcbcb; font-size: 1.1em"></order-details-button>
+                  </div>
+                  <div class="col-xs-4">
+                    <transaction-coupon-button style="border: 1px solid #cbcbcb; font-size: 1.1em"></transaction-coupon-button>
+                  </div>
+                </div>
+              </div>
+              <!-- Charges Panel -->
+              <div class="row top-margin" style="margin-left: 5px; margin-right:5px">
+                <div class="col-xs-12 no-padding">
+                  <div class="panel input-group col-xs-12" style="margin-top: 8px; margin-bottom:8px">
+                    <div class="panel-body" style="padding:5px 15px;; max-height:35vh; overflow:auto; border-bottom:1px solid #222222" ng-show="showFullChargesPortrait && (document.sold_qty || document.order_qty || document.return_qty)">
+                      <div ng-show="document.sold_qty">
+                        <div class="row top-margin" style="background-color: #e1e1e1">
+                          <div class="col-xs-12 portrait-list-h1">
+                            <span data-translate="746">Sale</span>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-h2">
+                            <span data-translate="623">Sold Qty</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-h2">{{document.sold_qty | number}}</div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-h2">
+                            <span data-translate="3070">Sales Subtotal</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-h2" id="documentTotal">{{document.sale_subtotal | currency}}</div>
+                        </div>
+                        <div class="row" ng-show="document.discount_amount">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="3071">Sales Discount</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentDiscount">{{document.discount_amount | currency}}</div>
+                        </div>
+                        <div class="row" ng-show="document.lty_redeem_amt">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="5371">Loyalty Discount</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentLtyDiscount">{{document.lty_redeem_amt | currency}}</div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="2150">Sales Tax</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentTax">{{document.sale_total_tax_amt_rounded|tax}}</div>
+                        </div>
+                        <div class="row" ng-show="document.fee_amt1">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="3072">Sales Fees</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentFeeAmt1">{{document.fee_amt1 | currency}}</div>
+                        </div>
+                        <div class="row" ng-show="document.shipping_amt">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="784">Shipping</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentShippingAmt">{{document.shipping_amt | currency}}</div>
+                        </div>
+                      </div>
+                      <div ng-show="document.order_qty">
+                        <div class="row top-margin" style="background-color: #e1e1e1">
+                          <div class="col-xs-12 portrait-list-h1">
+                            <span data-translate="749" ng-show="!hasSendSaleItems">Order</span>
+                            <span data-translate="991" ng-show="hasSendSaleItems">Send Sale</span>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-h2">
+                            <span data-translate="624" ng-show="!hasSendSaleItems">Order Qty</span>
+                            <span data-translate="6233" ng-show="hasSendSaleItems">Send Sale Qty</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-h2">{{document.order_qty | number}}</div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-h2">
+                            <span data-translate="3074" ng-show="!hasSendSaleItems">Order Subtotal</span>
+                            <span data-translate="6234" ng-show="hasSendSaleItems">Send Sale Subtotal</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-h2" id="documentOrderTotal">{{document.order_subtotal | currency}}</div>
+                        </div>
+                        <div class="row" ng-show="document.order_discount_amount">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="2896" ng-show="!hasSendSaleItems">Order Discount</span>
+                            <span data-translate="6235" ng-show="hasSendSaleItems">Send Sale Discount</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentOrderDiscount">{{document.order_discount_amount | currency}}</div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="3075" ng-show="!hasSendSaleItems">Order Tax</span>
+                            <span data-translate="6236" ng-show="hasSendSaleItems">Send Sale Tax</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentOrderTax">{{document.order_total_tax_amt|tax}}</div>
+                        </div>
+                        <div class="row" ng-show="document.order_fee_amt1">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="692.1" ng-show="!hasSendSaleItems">Order Fee</span>
+                            <span data-translate="6237" ng-show="hasSendSaleItems">Send Sale Fee</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentOrderFeeAmt1">{{document.order_fee_amt1 | currency}}</div>
+                        </div>
+                        <div class="row" ng-show="document.order_shipping_amt">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="3077" ng-show="!hasSendSaleItems">Order Shipping</span>
+                            <span data-translate="6238" ng-show="hasSendSaleItems">Send Sale Shipping</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentOrderShippingAmt">{{document.order_shipping_amt | currency}}</div>
+                        </div>
+                      </div>
+                      <div ng-show="document.return_qty">
+                        <div class="row top-margin" style="background-color: #e1e1e1">
+                          <div class="col-xs-12 portrait-list-h1">
+                            <span data-translate="747">Return</span>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-h2">
+                            <span data-translate="625">Return Qty</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWra portrait-list-h2">{{document.return_qty | number}}</div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-h2">
+                            <span data-translate="3345">Return Subtotal</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-h2" id="documentReturnTotal">-{{document.return_subtotal | currency}}</div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-item">
+                            <span data-translate="3346">Return Tax</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-item" id="documentReturnTax">-{{document.return_total_tax_amt_rounded|tax}}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="panel-body" ng-show="showFullChargesPortrait" style="padding:5px 15px;">
+                      <div>
+                        <div class="row top-margin">
+                          <div class="col-xs-12 portrait-list-h1">
+                            <span data-translate="1833">Total</span>
+                          </div>
+                        </div>
+                        <hr style="margin-top:2px;margin-bottom:2px">
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-h2">
+                            <span data-translate="764">Qty</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-h2" id="totalQty1">{{(document.sold_qty + document.order_qty + document.return_qty)}}</div>
+                        </div>
+                        <div class="row">
+                          <div class="col-xs-8 portrait-list-h2">
+                            <span data-translate="1524">Subtotal</span>
+                          </div>
+                          <div class="col-xs-4 text-right noOverflow noWrap portrait-list-h2" id="totalSubtotal1">{{(document.sale_subtotal + document.order_subtotal - document.return_subtotal) | currency}}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="panel-body" ng-show="!showFullChargesPortrait" style="padding:5px 15px;">
+                      <div class="row col-xs-12 no-padding" style="height:0; position: relative; top: -4vh; right: -21px">
+                        <button ng-show="!showFullChargesPortrait" class="btn pull-right" style="background-color: white; color: #222222; border: none; font-size:.9em; height: 4.5vh; border-radius: 5px 5px 0 5px" ng-click="showFullChargesPortrait = true">
+                          <strong data-translate="1522">Details</strong> <span class="glyphicon glyphicon-plus"></span>
+                        </button>
+                      </div>
+                      <div class="row top-margin">
+                        <div class="col-xs-8">
+                          <strong data-translate="764">Qty</strong>
+                        </div>
+                        <div class="col-xs-4 text-right noOverflow noWrap" id="totalQty"><strong>{{((document.sold_qty + document.order_qty + document.return_qty) > 0 ? (document.sold_qty + document.order_qty + document.return_qty) : 0)}}</strong></div>
+                      </div>
+                      <div class="row top-margin">
+                        <div class="col-xs-8">
+                          <strong data-translate="1524">Subtotal</strong>
+                        </div>
+                        <div class="col-xs-4 text-right noOverflow noWrap" id="totalSubtotal"><strong>{{(document.sale_subtotal + document.order_subtotal - document.return_subtotal) | currency}}</strong></div>
+                      </div>
+                    </div>
+                    <div class="panel-footer">
+                      <div class="row">
+                        <div class="col-xs-8">
+                          <strong data-translate="626">Transaction Total</strong>
+                        </div>
+                        <div class="col-xs-4 text-right noOverflow noWrap" id="amtDue"><strong>{{document.transaction_total_amt | currency}}</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <action-button-bar ng-class="{'col-xs-9' : (!showEditButton), 'col-xs-12' : (showEditButton)}" ng-if="iosButtons" action-bar="iosButtons" tender="true"></action-button-bar>
+          <div class="btn-group col-xs-3" ng-hide="showEditButton" style="padding-right: 10px">
+            <button ng-disabled="tenderbutton" ng-click="tenderTransaction()" style="line-height:12px; height:57px;" id="tenderButtonPortrait" type="button" tabindex="799" event-name="posTransactionTenderTransaction" class="btn btn-success col-xs-12">
+              <span style="font-size:26px;" class="glyphicon glyphicon-credit-card"></span><br>
+              <span style="font-size:10px; right:1px;font-weight: normal">{{654 | translate}} </span>
+            </button>
+          </div>
+        </div>
+        <div class="navbar-header pull-right"></div>
+      </div>
+    </nav>
+
+    <div class="row lr-padding5" style="margin-top:5vh">
+      <div class="col-xs-12">
+        <div class="input-group">
+          <item-search ng-if="!itemLookup" ng-disabled="{{(stateParams.mode !== 'edit' && stateParams.mode !== 'new')||(!document.sid)||(document.is_held)||(document.status === 1)||(document.status === 2)||(document.status === 4 && !finalizedOrder)}}"></item-search>
+          <input type="text" id="itemLookup" class="form-control" ng-disabled="true" ng-if="itemLookup" placeholder="{{ '1415' | translate }}">
+          <span class="input-group-btn">
+            <pos-advanced-item-search-button default-item-type="default.item_type" item-process-list="itemsToProcess" doc-selected-item="selectedItem" document="document" doc-items="document.items" adjust-qty="adjustQuantity" process-batch-items="processBatchItems()" btn-permission-disabled="(stateParams.mode !== 'edit' && stateParams.mode !== 'new')||(!document.sid)||(document.status === 1)||(document.status === 2)||(document.status === 4 && !finalizedOrder)"></pos-advanced-item-search-button>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row top-margin lr-padding5">
+      <div class="col-xs-12">
+        <div ng-include="'/views/portrait/simple-transactions-partial.htm'"></div>
+      </div>
+    </div>
+  </div>
+</form>

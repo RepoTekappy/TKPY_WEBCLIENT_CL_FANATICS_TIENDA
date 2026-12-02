@@ -1,0 +1,14 @@
+{    
+	"E-1" : "Número de Folio",
+	"E-2" : "Tipo de Documento",
+	"E-3" : "Nro Cuenta",
+	"E-4" : "Código Transacción",
+	"E-5" : "Nro. Conf. Transferencia",
+	"E-6" : "Banco",
+	"E-7" : "Canal",
+	"E-8" : "Deposito",
+	"E-9" : "Tipo Cuenta",
+	"E-10" : "Omnicanalidad",
+	"E-11" : "Reserva en Otra Tienda",
+	"E-12" : "Despacho Domicilio"
+}

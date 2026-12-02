@@ -1,0 +1,32 @@
+<div class="modalouter">
+  <div class="modal-header">
+    <div class="row-fluid">
+      <div class="span12">
+        <h4 data-translate="{{title | translate}}">Options Menu</h4>
+      </div>
+    </div>
+  </div>
+  <div class="modal-body">
+    <div class="row-fluid">
+      <div class="span12">
+        <div class="row top-margin">
+          <div class="col-xs-12">
+            <to-generate-slips-button close="$ctrl.close" transfer-order="$ctrl.to" disable="!$ctrl.to.sid||!$ctrl.to.active" transfer-order-items="$ctrl.to.torditem" ajax-loader-handler="$ctrl.ajaxLoaderHandler"></to-generate-slips-button>
+          </div>
+        </div>
+        <div class="row top-margin">
+          <div class="col-xs-12">
+            <to-lookup-button layout="1" close="$ctrl.close"></to-lookup-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <div class="row-fluid">
+      <div class="span12 rightalign">
+        <button class="btn btn-lg btn-default" type="button" ng-click="$ctrl.close(false)"><span data-translate="1.2">cancel</span></button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,213 @@
+<ng-form name="pref_form" ng-controller="formStatEmitter" class="pref_form">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="row-fluid">
+        <div class="span6">
+            <fieldset class="fieldset">
+                <legend data-translate="500">Point of Sale</legend>
+                <div class="padding20" id="docs-pos">
+                    <div class="row-fluid">
+                        <div class="span6">
+                            <label data-translate="1650">Next Transaction Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                    <div class="row-fluid wip">
+                        <div class="span12">
+                            <input type="checkbox"> <span class="checkbox_label" data-translate="1651">Use separate sequences for disbursements</span>
+                        </div>
+                    </div>
+                    <div class="row-fluid wip">
+                        <div class="span6">
+                            <label data-translate="1652">Next Disbursement Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                    <div class="row-fluid wip">
+                        <div class="span12">
+                            <input type="checkbox"> <span class="checkbox_label" data-translate="1653">Use sequencing for high security transactions</span>
+                        </div>
+                    </div>
+                    <div class="row-fluid wip">
+                        <div class="span6">
+                            <label data-translate="1654">Next High Security Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="span6 wip">
+            <fieldset class="fieldset">
+                <legend data-translate="1655">Adjustments</legend>
+                <div class="padding20">
+                    <div class="row-fluid">
+                        <div class="span12">
+                            <input type="radio" name="adjustments"> <span class="checkbox_label" data-translate="1656">Single sequence for all adjustment memos</span>
+                        </div>
+                    </div>
+                    <div class="row-fluid">
+                        <div class="span6">
+                            <label data-translate="1657">Next Memo Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                    <div class="row-fluid">
+                        <div class="span12">
+                            <input type="radio" name="adjustments"> <span class="checkbox_label" data-translate="1658">Separate sequence for all memo types</span>
+                        </div>
+                    </div>
+                    <div class="row-fluid">
+                        <div class="span6">
+                            <label data-translate="1659">Next Cost Memo Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                    <div class="row-fluid">
+                        <div class="span6">
+                            <label data-translate="1660">Next Price Memo Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                    <div class="row-fluid">
+                        <div class="span6">
+                            <label data-translate="1661">Next Quantity Memo Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row-fluid wip">
+        <div class="span6">
+            <div class="row-fluid">
+            <fieldset class="fieldset">
+                <legend data-translate="1176">Vouchers</legend>
+                <div class="padding20">
+                    <div class="row-fluid">
+                        <div class="span12">
+                            <input type="checkbox"> <span class="checkbox_label" data-translate="1662">Use separate sequence for for receiving and return vouchers</span>
+                        </div>
+                    </div>
+                    <div class="row-fluid">
+                        <div class="span6">
+                            <label data-translate="1663">Next Voucher Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                    <div class="row-fluid">
+                        <div class="span6">
+                            <label data-translate="1664">Next Return Voucher Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            </div>
+            <div class="row-fluid">
+                <fieldset class="fieldset">
+                    <legend data-translate="1665">Slips</legend>
+                    <div class="padding20">
+                        <div class="row-fluid">
+                            <div class="span6">
+                                <label data-translate="1666">Next Transfer Slip Number: </label>
+                            </div>
+                            <div class="span6">
+                                <input class="span12" type="text">
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="row-fluid">
+                <fieldset class="fieldset">
+                    <legend data-translate="1667">ASNs</legend>
+                    <div class="padding20">
+                        <div class="row-fluid">
+                            <div class="span6">
+                                <label data-translate="1668">Next ASN: </label>
+                            </div>
+                            <div class="span6">
+                                <input class="span12" type="text">
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="row-fluid">
+                <fieldset class="fieldset">
+                    <legend data-translate="1669">Customer ID</legend>
+                    <div class="padding20">
+                        <div class="row-fluid">
+                            <div class="span12">
+                                <input type="checkbox"> <span class="checkbox_label" data-translate="1670">Append installation to customer ID</span>
+                            </div>
+                        </div>
+                        <div class="row-fluid">
+                            <div class="span6">
+                                <label data-translate="1671">Next Customer ID: </label>
+                            </div>
+                            <div class="span6">
+                                <input class="span12" type="text">
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="span6">
+            <fieldset class="fieldset">
+                <legend data-translate="1672">Purchase Orders</legend>
+                <div class="padding20">
+                    <div class="row-fluid">
+                        <div class="span6">
+                            <label data-translate="1673">Next PO Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                    <div class="row-fluid">
+                        <div class="span6">
+                            <label data-translate="1674">Next Multi PO Number: </label>
+                        </div>
+                        <div class="span6">
+                            <input class="span12" type="text">
+                        </div>
+                    </div>
+                    <div class="row-fluid">
+                        <div class="span12">
+                            <input type="checkbox"> <span class="checkbox_label" data-translate="1675">Auto generate PO number</span>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</ng-form>

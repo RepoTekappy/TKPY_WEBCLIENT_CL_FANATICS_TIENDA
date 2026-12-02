@@ -1,0 +1,13 @@
+<label for="itemRegionalFlag" class="checkbox-container">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <input name="itemRegionalFlag" id="itemRegionalFlag" tabindex="18" type="checkbox" ng-disabled="$ctrl.service.disableOnReadOnlyMode()||(($ctrl.service.item.kittype===1||$ctrl.service.item.kittype===2)&&$ctrl.service.item.regional)" ng-change="$ctrl.verifyChange()" class="large-input-field margin-right-5" ng-model="$ctrl.service.item.regional" data-permission="regionalinventoryeditinvnregionalflag">
+  <span data-translate="3176">Regional Inventory</span>
+</label>

@@ -1,0 +1,28 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="form">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 data-translate="3685">Set PI filter for store</h4>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <resource-lookup-filters resource-name="'pi_create_sheet'" disable-operators="false" hide-operators="false" no-header="true" no-footer="true" on-search-column-selection="pisheetService.prepareSpecialColumns">
+        </resource-lookup-filters>
+      </div>
+    </div>
+
+    <div class="modal-footer right">
+      <button class="btn btn-info" type="button" ng-click="clear()"><span data-translate="1335">Clear</span></button>
+      <button class="btn btn-info" type="button" ng-click="close()"><span data-translate="1.1">Ok</span></button>
+      <button class="btn btn-default" type="button" ng-click="cancel()"><span data-translate="1.2">Cancel</span></button>
+    </div>
+  </div>
+</ng-form>

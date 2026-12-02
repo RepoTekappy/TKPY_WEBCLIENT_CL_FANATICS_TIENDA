@@ -1,0 +1,37 @@
+<div class="panel panel-default" ng-controller="rpc_ctrl">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="panel-heading">
+    <h4>Method: {{rpcName}}</h4>
+  </div>
+  <div class="panel-body">
+    <div>
+      <br />
+      <p>
+        <strong>Description: </strong> {{rpcData.comments}}</p>
+      <ul class="nav nav-tabs">
+        <li ng-class="isActiveTab('params')">
+          <a href="javascript:void(0);" ng-click="setTab('params')">Parameters</a>
+        </li>
+        <li ng-class="isActiveTab('call')">
+          <a href="javascript:void(0);" ng-click="setTab('call')">Call</a>
+        </li>
+      </ul>
+      <br />
+      <div ng-if="activeTab=='params'" class="form-group" ng-repeat="x in rpcData.params">
+        <div style="height:85px" ng-if="parse(x).name" ui-grid="{data:getRPCData(x),enableGridMenu:false,
+                enableColumnResizing:true}" ui-grid-resize-columns="" class="rpcGridStyle"></div>
+      </div>
+      {{rpcConfig.data.params.lookupvalue}}
+      <response-format-tabs ng-if="activeTab=='payload'&&rpc.rpcResponse" response="rpcConfig"></response-format-tabs>
+      <response-format-tabs ng-if="activeTab=='rpcresponse'&&rpc.rpcResponse" response="rpc.rpcResponse"></response-format-tabs>
+    </div>
+  </div>
+</div>

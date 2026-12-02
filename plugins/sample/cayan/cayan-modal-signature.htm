@@ -1,0 +1,36 @@
+<!--
+==============================================================================================================
+
+Copyright © 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form autocomplete="off">
+  <div class="modal-lg" style="height:100%">
+    <div class="modal-header">
+      <div class="row">
+        <h3 data-translate="6715">Cayan</h3>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-header text-center">
+        <h4 data-translate="1341">Signature required</h4>
+      </div>
+      <div class="row">
+        <div class="col-xs-3">
+        </div>
+        <div class="col-xs-9">
+          <sigpad ng-model="$ctrl.user.signature" clearBtn="#clearrSignature" name="signature"></sigpad>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="clearrSignature" class="btn btn-lg btn-primary pull-left"><span data-translate="1335">Clear</span></button>
+      <div class="pull-right">
+        <button type="button" id="cancelSignature" class="btn btn-lg btn-primary" ng-click="$ctrl.cancelSignature()"><span data-translate="1.2">Cancel</span></button>
+        <button type="button" id="acceptSignature" class="btn btn-lg btn-success" ng-disabled="!$ctrl.user.signature" ng-click="$ctrl.acceptSignature()"><span data-translate="1342">Accept</span></button>
+      </div>
+    </div>
+  </div>
+</ng-form>

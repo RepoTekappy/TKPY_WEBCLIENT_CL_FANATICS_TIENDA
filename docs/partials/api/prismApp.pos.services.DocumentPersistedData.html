@@ -1,0 +1,93 @@
+<h1><code ng:non-bindable="">DocumentPersistedData</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.pos.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-pos-services-documentpersisteddata-page"><p>Service that handles storage and retrieval of document (transaction) data between controllers.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js">prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;DocumentPersistedData&#39;,
+    function($scope, DocumentPersistedData){
+
+}]);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_blankbillto">BlankBillTo()</h3>
+<div class="blankbillto"><div class="documentpersisteddata-blankbillto-page"><p>Resets the data contained in <strong>BillToCustomerData</strong> to the default (blank) values.<br /></p>
+<h4 id="methods_blankbillto_usage-example">Usage Example</h4>
+<pre><code class="lang-js">  DocumentPersistedData.BlankBillTo();
+</code></pre>
+</div><h5 id="methods_blankbillto_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentpersisteddata-blankbillto-page"><p>Object representing the customer data.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_blankdocinfo">BlankDocInfo()</h3>
+<div class="blankdocinfo"><div class="documentpersisteddata-blankdocinfo-page"><p>Resets the data contained in <strong>DocumentInformation</strong> to the default (blank) values.<br /></p>
+<h4 id="methods_blankdocinfo_usage-example">Usage Example</h4>
+<pre><code class="lang-js">  DocumentPersistedData.BlankDocInfo();
+</code></pre>
+</div><h5 id="methods_blankdocinfo_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentpersisteddata-blankdocinfo-page"><p>Object representing the document data.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_blankprintdata">BlankPrintData()</h3>
+<div class="blankprintdata"><div class="documentpersisteddata-blankprintdata-page"><p>Resets the data contained in <strong>PrintData</strong> to the default (blank) values.<br /></p>
+<h4 id="methods_blankprintdata_usage-example">Usage Example</h4>
+<pre><code class="lang-js">  DocumentPersistedData.BlankPrintData();
+</code></pre>
+</div><h5 id="methods_blankprintdata_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentpersisteddata-blankprintdata-page"><p>Object representing the document data.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_storeforeft">StoreForEFT()</h3>
+<div class="storeforeft"><div class="documentpersisteddata-storeforeft-page"><p>Sets the values for <strong>BillToCustomerData</strong> and <strong>DocumentInformation</strong> into local storage
+in the browser for later retrieval. The primary use of this function is for preserving
+this data when the browser must change from displaying Prism to the card processors web
+portal and then retrieving it automatically (if it exists) when Prism loads again upon
+return.<br /></p>
+<h4 id="methods_storeforeft_usage-example">Usage Example</h4>
+<pre><code class="lang-js">  DocumentPersistedData.StoreForEFT();
+</code></pre>
+</div><h5 id="methods_storeforeft_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentpersisteddata-storeforeft-page"><p>Objects representing the bill to customer and document information.</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+<div class="member property"><h2 id="properties">Properties</h2>
+<ul class="properties"><li><h3 id="properties_billtocustomerdata">BillToCustomerData</h3>
+<div class="billtocustomerdata"><div class="documentpersisteddata-billtocustomerdata-page"><p>Gets or Sets data related to the Bill-To customer on a document. The default fields are:
+StoreCredit, AllowedTenders, EmailAddress, LastName, Sid, ID, Address1, Address2, Address3,
+PostalCode, Phone, Loyalty, LastPurchase, and FullName. Other fields may be added to the data
+as needed, but they will be lost when the data is reset when <strong>BlankBillTo()</strong> is called.<br /></p>
+<h4 id="properties_billtocustomerdata_usage-example">Usage Example</h4>
+<pre><code class="lang-js">  var bt_cuid = DocumentPersistedData.BillToCustomerData.Sid;
+</code></pre>
+</div><h5 id="properties_billtocustomerdata_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentpersisteddata-billtocustomerdata-page"><p>Object representing the customer data.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="properties_documentinformation">DocumentInformation</h3>
+<div class="documentinformation"><div class="documentpersisteddata-documentinformation-page"><p>Gets or Sets data related to the desired document without changing that document. The default
+fields are: Sid, EftInvoiceNumber, TenderSource, DepositAmountRequired, DepositTaken, DepositUsed, DepositTendered,
+DuplicateTransaction, OrderBalanceDue, NewDocument, NewFlag,OverriddenPermissions, RowVersion, SelectedItem, Items,
+Tenders (Given, Taken, Default, CurrentType, CurrentAmt, CurrentMode, forceCreditAuth, StoreCreditPromptShown).
+Other fields may be added to the data as needed, but they will be lost when the data is
+reset when <strong>BlankDocInfo()</strong> is called.<br /></p>
+<h4 id="properties_documentinformation_usage-example">Usage Example</h4>
+<pre><code class="lang-js">  var document_sid = DocumentPersistedData.DocumentInformation.Sid;
+</code></pre>
+</div><h5 id="properties_documentinformation_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentpersisteddata-documentinformation-page"><p>Object representing the document data.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="properties_printdata">PrintData</h3>
+<div class="printdata"><div class="documentpersisteddata-printdata-page"><p>Gets or Sets data related to the Custom Print design portion of the document designer.
+The default fields are: Payload, PrintType, Title, Design, Printer, Copies.
+The following fields are used for tag printing: TagCopyType, ItemSids, StoreSid, SeasonSid, PriceLevel
+Other fields may be added to the data as needed, but they will be lost when the data
+is reset when <strong>BlankPrintData()</strong> is called.<br /></p>
+<h4 id="properties_printdata_usage-example">Usage Example</h4>
+<pre><code class="lang-js">  var payload = DocumentPersistedData.PrintData.Payload;
+</code></pre>
+</div><h5 id="properties_printdata_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="documentpersisteddata-printdata-page"><p>Object representing the custom print design payload data.</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

@@ -1,0 +1,139 @@
+<form name="tenderTypesDialog" id="tenderTypesDialog" class="form-horizontal">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="row">
+                <div class="col-xs-12">
+                    <h4 data-translate="1490">Change Tender Type</h4>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row" ng-if="tenderInformationReady">
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.cashButtonDisabled">
+                              <!-- CASH -->
+                                <button event-name="posTenderTypesCash" type="button" id="CashButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('Cash')">
+                                  <span data-translate="571">Cash</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.centralGiftCardDisabled">
+                              <!-- CENTRAL GIFT CARD -->
+                                <button event-name="posTenderTypesCheck" type="button" id="CentralGiftCardButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('Central Gift Card')">
+                                  <span data-translate="1028">Central Gift Card</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.checkButtonDisabled">
+                              <!-- CHECK -->
+                                <button event-name="posTenderTypesCheck" type="button" id="CheckButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('Check')">
+                                  <span data-translate="572">Check</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.creditButtonDisabled">
+                              <!-- CREDIT -->
+                                <button event-name="posTenderTypesCredit" type="button" id="CreditButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('CreditCard')">
+                                  <span data-translate="573">Credit</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.debitButtonDisabled">
+                              <!-- DEBIT -->
+                                <button event-name="posTenderTypesDebit" type="button" id="DebitCardButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('Debit Card')">
+                                  <span data-translate="574">Debit</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.codButtonDisabled">
+                              <!-- COD -->
+                                <button event-name="posTenderTypesCOD" type="button" id="CodButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('COD')">
+                                  <span>{{codName}}</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.chargeButtonDisabled">
+                              <!-- CHARGE -->
+                                <button event-name="posTenderTypesCharge" type="button" id="ChargeButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('Charge')">
+                                  <span data-translate="1089">Charge</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.depositButtonDisabled&&!noDeposit">
+                              <!-- DEPOSIT -->
+                                <button event-name="posTenderTypesDeposit" type="button" id="DepositButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('Deposit')">
+                                  <span data-translate="578">Deposit</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.foreignCurrencyButtonDisabled">
+                              <!-- FOREIGN CURRENCY -->
+                                <button event-name="posTenderTypesForeignCurrency" type="button" id="ForeignCurrencyButton" class="btn btn-lg btn-info btn-block minusPadding" ng-click="setTender('Foreign Currency')">
+                                  <span data-translate="579">Foreign Currency</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.giftCardButtonDisabled">
+                              <!-- GIFT CARD -->
+                                <button event-name="posTenderTypesGiftCard" type="button" id="GiftCardButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('Gift Card')">
+                                  <span data-translate="575">Gift Card</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="!AvailableTenders.giftCertButtonDisabled">
+                              <!-- GIFT CERTIFICATE -->
+                                <button event-name="posTenderTypesGiftCert" type="button" id="GiftCertButton" class="btn btn-lg btn-info btn-block" ng-click="setTender('Gift Certificate')">
+                                  <span data-translate="576">Gift Certificate</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="(!centralCreditEnabled) && (!AvailableTenders.storeCreditButtonDisabled)">
+                              <!-- STORE CREDIT -->
+                                <button event-name="posTenderTypesStoreCredit" ng-disabled="!checkCreditBalance()" type="button" id="StoreCreditButton" class="btn btn-lg btn-info btn-block minusPadding" ng-click="setTender('Store Credit')">
+                                  <span data-translate="577">Store Credit</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="centralCreditEnabled && (!AvailableTenders.storeCreditButtonDisabled)">
+                              <!-- CENTRAL STORE CREDIT -->
+                                <button event-name="posTenderTypesCentralCredit" type="button" id="CentralCreditButton" class="btn btn-lg btn-info btn-block minusPadding" ng-click="setTender('Central Credit')">
+                                  <span data-translate="577">Store Credit</span>
+                                </button>
+                            </div>
+
+                            <div class="col-xs-4 panel-body" ng-if="otherTendersButtonEnabled && (document.transaction_total_amt<0)">
+                              <!-- OTHER TENDERS -->
+                              <button event-name="posTenderTypesOtherTenders" data-permission="AllowOtherTendersForReturns" type="button" id="OtherTendersButton" class="btn btn-lg btn-info btn-block minusPadding" ng-click="allowOtherTenders()">
+                                <span data-translate="5562">Other Tenders</span></button>
+                            </div>
+                        </div>
+
+                        <div class="row" ng-if="!tenderInformationReady">
+                            <span data-translate="3748">loading tender types</span>...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <button event-name="posTenderTypesCancel" id="cancelTenderChangeButton" type="button" class="btn btn-lg btn-default" ng-click="cancel()">
+                      <span data-translate="1.2">Cancel</span>
+                    </button> 
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

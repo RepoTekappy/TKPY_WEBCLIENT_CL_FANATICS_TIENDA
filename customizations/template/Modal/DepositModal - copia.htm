@@ -1,0 +1,100 @@
+
+
+<div class="modal-header">
+  <h3>{{modalOptions.headerText}}</h3>
+</div>
+<div class="modal-body" >
+  <p>{{modalOptions.bodyText1}}</p>
+  <table >
+	<tr>
+        <td align=right><strong>Banco :&nbsp;</strong>
+        </td>
+        <td>
+          <select required="required" class="form-control" id="banco"
+													name="banco" ng-model="BankName">
+													<option value="Banco de Chile">Banco de Chile</option>
+													<option value="Banco Internacional">Banco Internacional</option>
+													<option value="Dresdner Bank Lateinamerika">Dresdner Bank Lateinamerika</option>
+													<option value="Banco del Estado de Chile">Banco del Estado de Chile</option>
+													<option value="Banco ScotiaBank">Banco ScotiaBank</option>
+													<option value="Banco Crédito e Inversiones">Banco Crédito e Inversiones</option>
+													<option value="Banco Do Brasil S.A.">Banco Do Brasil S.A.</option>
+													<option value="Corpbanca">Corpbanca</option>
+													<option value="Banco Bice">Banco Bice</option>
+													<option value="HSBC Bank Chile">HSBC Bank Chile</option>
+													<option value="Citibank N.A.">Citibank N.A.</option>
+													<option value="Banco Santander-Chile">Banco Santander-Chile</option>
+													<option value="Itaú Corpbanca">Itaú Corpbanca</option>
+													<option value="JP Morgan Chase Bank">JP Morgan Chase Bank</option>
+													<option value="American Express Bank">American Express Bank</option>
+													<option value="The Bank Of Tokyo – Mitsubishi">The Bank Of Tokyo – Mitsubishi</option>
+													<option value="ABN AMRO Bank (Chile)">ABN AMRO Bank (Chile)</option>
+													<option value="Banco Security">Banco Security</option>
+													<option value="Banco Falabella">Banco Falabella</option>
+													<option value="Deutsche Bank (Chile)">Deutsche Bank (Chile)</option>
+													<option value="Banco Ripley">Banco Ripley</option>
+													<option value="HNS Banco">HNS Banco</option>
+													<option value="Banco Monex">Banco Monex</option>
+													<option value="Banco BBVA">Banco BBVA</option>
+													<option value="Banco del Desarrollo">Banco del Desarrollo</option>
+													<option value="Banco Conosur">Banco Conosur</option>
+												</select>
+          
+        &nbsp;
+        </td>
+      </tr>
+      <tr>
+        <td align=right><strong>Nro de Depósito :&nbsp;</strong><br>
+        </td>
+        <td><input type="text"  width="130"  ng-model="DepositoNro" maxlength="30" size="35" required/><br>
+        </td>
+      </tr>
+      
+	  <tr>
+        <td align=right><strong>Cuenta :&nbsp;</strong><br>
+        </td>
+        <td><input type="text"  width="130"  ng-model="Cuenta" maxlength="30" size="35" required /><br>
+        </td>
+      </tr>
+	  <tr>
+        <td align=right><strong>Sucursal :&nbsp;</strong>
+        </td>
+        <td><input type="text"  width="130"  ng-model="Sucursal" maxlength="30" size="35" required/><br>
+        </td>
+      </tr>
+      <tr>
+        <td align=right><strong>Monto :&nbsp;</strong>
+        </td>
+        <td><input type="text"  width="130" id="Monto" ng-model="Monto" maxlength="30" size="35"  required/><br>
+        </td>
+      </tr>
+	  <tr>
+        <td align=right><strong>Observación :&nbsp;</strong>
+        </td>
+        <td><input type="text"  width="130"  ng-model="Observacion" maxlength="30" size="35"/><br>
+        </td>
+      </tr>
+	  
+      <tr><td></td><td ><font color="red"><div ng-bind-html="formattedMessage"><p>{{modalOptions.errorValidacion}}</p></div></font></td></tr>
+ </table>
+ 
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn" 
+          data-ng-click="modalOptions.close()">{{modalOptions.closeButtonText}}</button>
+  <button class="btn btn-primary" 
+          data-ng-click="modalOptions.ok(DepositoNro,BankName,Cuenta,Sucursal,Monto,Observacion);">{{modalOptions.actionButtonText}}</button>
+</div>
+
+<script>
+const montoInput = document.getElementById('Monto');
+
+montoInput.addEventListener('blur', function() {
+  const monto = parseFloat(this.value); // Obtener el valor numérico del campo de entrada
+
+  if (!isNaN(monto)) { // Verificar si es un número válido
+    this.value = monto.toLocaleString('es-CL', { style: 'currency', currency: 'CLP' });
+  }
+});
+
+</script>

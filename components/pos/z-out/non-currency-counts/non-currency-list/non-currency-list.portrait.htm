@@ -1,0 +1,15 @@
+<div class="panel portrait-panel panel-default">
+  <div class="panel-heading portrait-panel-header">
+    <div class="row">
+      <h4 data-translate="4053">Currencies</h4>
+    </div>
+  </div>
+  <div class="panel-body currency-list" style="height:49vh;overflow:auto;overflow-x: hidden">
+    <div class="input-group form-group" ng-repeat="currency in $ctrl.zOut.nonCurrencies">
+      <button ng-class="{'active-currency':currency.index===$ctrl.zOut.activeNonCurrency.index}" class="form-control text-left fs-medium" style="border-right:none;font-size: 1em; height:30px !important; padding-top: 3px;padding-bottom:3px" ng-click="$ctrl.setActiveCurrency(currency)">
+        <span class="badge fs-medium">{{currency.tenders.length || 0}}</span> <span style="position:relative;top:2px">{{currency.translation | translate}}</span>
+      </button>
+      <span style="border-left:none;font-size: .9em; height:30px !important; padding-top: 3px;padding-bottom:3px" class="input-group-addon currency-amount"><span class="badge">{{currency.total | currency}}</span></span>
+    </div>
+  </div>
+</div>

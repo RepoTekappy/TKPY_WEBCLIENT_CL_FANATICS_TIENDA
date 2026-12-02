@@ -1,0 +1,39 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="service.form">
+  <div class="row">
+    <div class="col-xs-12">
+      <div class="form-group">
+        <label for="promo-name" data-translate="4353">Promotion Name</label>
+        <input type="text" tabindex="1" class="form-control tabindex uppercase" maxlength="50" id="promo-name" ng-required="true" ng-disabled="service.saving" ng-model="service.active.general_promo_name">
+      </div>
+      <div class="form-group">
+        <label for="promo-description" data-translate="1279">Description</label>
+        <textarea class="form-control tabindex" tabindex="2" id="promo-description" style="resize: vertical; max-height: 250px" maxlength="512" ng-disabled="service.saving" cols="5" rows="5" ng-model="service.active.general_description"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="promo-group" data-translate="4354">Promotion Group</label>
+        <input type="text" tabindex="3" class="form-control tabindex uppercase" id="promo-group" ng-disabled="service.saving" maxlength="50" ng-model="service.active.general_promo_group">
+      </div>
+      <div class="form-group">
+        <label for="promo-discount-reason" data-translate="716">Discount Reason</label>
+        <input ng-if="!usePredefinedDiscReasons" type="text" tabindex="4" class="form-control tabindex uppercase" ng-required="true" maxlength="6" id="promo-discount-reason" ng-disabled="service.saving" ng-model="service.active.general_disc_reason">
+        <select ng-if="usePredefinedDiscReasons && predefinedDiscountReasons" tabindex="4" ng-disabled="service.saving" ng-required="true" ng-model="service.active.general_disc_reason" class="form-control tabindex uppercase" id="promo-discount-reason-dd" ng-options="name for name in predefinedDiscountReasons">
+          <option value="" style="display:none"></option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="promo-type" data-translate="4355">Promotion Type</label>
+        <select class="form-control tabindex" id="promo-type" ng-if="service.promotionTypes.length > 0" tabindex="5" ng-disabled="service.saving" blur-on-change ng-blur="defineTemplate()" ng-required="true" ng-model="service.active.general_promo_type" ng-options="type.value as type.name for type in service.promotionTypes">
+          <option value="" style="display:none"></option>
+        </select>
+      </div>
+    </div>
+  </div>
+</ng-form>

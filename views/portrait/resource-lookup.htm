@@ -1,0 +1,39 @@
+<div class="container" style="border-top:none;">
+  <nav class="navbar navbar-fixed-bottom">
+    <div class="navbar-header navbar-portrait">
+      <div class="btn-group btn-group-sm btn-group-justified">
+        <div ng-if="!rLookup.resourceLookup.resourceData.queryCompleted" class="btn-group"><button class="btn btn-primary" ng-click="rLookup.doDismiss()"><span data-translate="801">Back</span></button></div>
+        <div ng-if="rLookup.resourceLookup.resourceData.queryCompleted" class="btn-group">
+          <div class="col-xs-6" style="border: 0.25px solid #555555; padding:0"><button class="btn btn-primary" ng-click="rLookup.doDismiss()"><span data-translate="801">Back</span></button></div>
+          <div class="btn-group col-xs-6" style="border: 0.25px solid #555555;padding:0"><button class="btn btn-primary" ng-click="rLookup.finish()"><span data-translate="805">Select</span></button></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="container-fluid" style="; padding: 0;">
+    <div class="panel" style="background-color: #222222; height: 95vh">
+        <div class="panel-heading">
+            <h4>{{rLookup.lookupTitle}}</h4>
+        </div>
+        <div class="panel-body" id="search-container">
+            <div class="row" ng-if="rLookup.ready">
+                <div class="col-xs-12" ng-if="rLookup.resourceLookup.resourceData.showOnlyFilters">
+                    <resource-lookup-filters resource-name="rLookup.resourceName" disable-operators="rLookup.disableOperators" static-filter-include="rLookup.staticFilterIncludeConfig" after-search="rLookup.afterSearch"></resource-lookup-filters>
+                </div>
+                <div class="col-xs-12 top-margin" style="margin-bottom: 5vh" ng-if="!rLookup.resourceLookup.resourceData.showOnlyFilters">
+                    <resource-lookup-results resource-name="rLookup.resourceName" grid-settings="rLookup.gridSettings" after-cell-edit="rLookup.afterCellEdit" after-row-selection-changed="rLookup.afterRowSelectionChanged" close="rLookup.close" dismiss="rLookup.dismiss()"></resource-lookup-results>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

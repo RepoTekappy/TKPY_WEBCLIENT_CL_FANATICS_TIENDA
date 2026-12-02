@@ -1,0 +1,156 @@
+<div class="vendor-contact-information">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="col-xs-12 no-padding">
+        <div class="row row-container mobile-screen-title md">
+            <div class="col-xs-12">
+                <div class="text-with-elipsis">
+                    <span data-translate="4981">Vendor and Contact Information</span>
+                </div>
+            </div>
+        </div>
+        <div class="row row-container vendor-tab-content">
+            <div class="col-xs-12 form-horizontal padding-20">
+                <div class="form-group">
+                    <div class="col-sm-4 no-left-padding">
+                        <label for="vci-vendor-code" data-translate="3533">Vendor Code</label>
+                        <input ng-disabled="state.disableVendorCode()" required-box="" maxlength="6" ng-model="vendor.vendcode" type="text" class="form-control uppercase" id="vci-vendor-code">
+                    </div>
+                    <div class="col-sm-8 no-right-padding">
+                        <label for="vci-vendor-name" data-translate="2734">Vendor Name</label>
+                        <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="vendor.vendname" type="text" class="form-control" id="vci-vendor-name" maxlength="25">
+                    </div>
+                </div>
+                <!--<div ng-if="contacts.length > 0" ng-repeat="contact in contacts | filter:{primaryflag:'1'}">-->
+                    <div class="form-group">
+                        <div class="col-sm-4 no-left-padding">
+                            <label data-translate="588">Title</label>
+                            <select ng-disabled="state.disableOnReadOnlyMode()" class="form-control" ng-model="contacts[0].titlesid" ng-options="opt.sid as opt.title for opt in types.titleTypes">
+                                <option value="?"></option>
+                            </select>
+                        </div>
+                        <div class="col-sm-8 no-right-padding">
+                            <label for="vci-first-name" data-translate="637">First Name</label>
+                            <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="contacts[0].firstname" type="text" class="form-control" id="vci-first-name" maxlength="30">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-4 no-left-padding">
+                            <label data-translate="4982">Contact Type</label>
+                            <select ng-disabled="state.disableOnReadOnlyMode()" class="form-control" ng-model="contacts[0].contacttypesid" ng-options="opt.sid as opt.contacttype for opt in types.contactTypes">
+                                <option value="?"></option>
+                            </select>
+                        </div>
+                        <div class="col-sm-8 no-right-padding">
+                            <label for="vci-last-name" data-translate="636">Last Name</label>
+                            <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="contacts[0].lastname" type="text" class="form-control" id="vci-last-name" maxlength="30">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-4 no-left-padding">
+                            <label data-translate="5007">Phone 1 Type</label>
+                            <select ng-disabled="state.disableOnReadOnlyMode()" ng-model="contacts[0].phone1typesid" class="form-control" ng-options="opt.sid as opt.phonetype for opt in types.phoneTypes">
+                                <option value="?"></option>
+                            </select>
+                        </div>
+                        <div class="col-sm-8 no-right-padding">
+                            <label for="vci-phone-1" data-translate="1640">Phone 1</label>
+                            <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="contacts[0].phone1no" type="tel" phone-number="" class="form-control" id="vci-phone-1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-4 no-left-padding">
+                            <label data-translate="5008">Phone 2 Type</label>
+                            <select ng-disabled="state.disableOnReadOnlyMode()" ng-model="contacts[0].phone2typesid" class="form-control" ng-options="opt.sid as opt.phonetype for opt in types.phoneTypes">
+                                <option value="?"></option>
+                            </select>
+                        </div>
+                        <div class="col-sm-8 no-right-padding">
+                            <label for="vci-phone-1" data-translate="1641">Phone 2</label>
+                            <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="contacts[0].phone2no" type="tel" phone-number="" class="form-control" id="vci-phone-2">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-4 no-left-padding">
+                            <label data-translate="590">Email Type</label>
+                            <select ng-disabled="state.disableOnReadOnlyMode()" ng-model="contacts[0].emailtypesid" class="form-control" ng-options="opt.sid as opt.emailtype for opt in types.emailTypes">
+                                <option value="?"></option>
+                            </select>
+                        </div>
+                        <div class="col-sm-8 no-right-padding">
+                            <label for="vci-email" data-translate="524">Email</label>
+                            <input ng-if="!state.disableOnReadOnlyMode()" ng-model="contacts[0].emailaddress" type="text" class="form-control" id="vci-email">
+                            <div ng-if="state.disableOnReadOnlyMode()" class="form-control mailto">
+                                <a href="mailto:{{contacts[0].emailaddress}}?Subject=Prism">
+                                    <span class="glyphicon glyphicon-envelope"></span> {{contacts[0].emailaddress}}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <!--</div>-->
+                <!--<div ng-repeat="address in addresses | filter:{primaryflag:'1'}">-->
+                    <div class="form-group">
+                        <div class="col-xs-4 no-left-padding">
+                            <label data-translate="591">Address Type</label>
+                            <select ng-disabled="state.disableOnReadOnlyMode()" ng-model="addresses[0].addresstypesid" class="form-control" ng-options="opt.sid as opt.typename for opt in types.addressTypes">
+                                <option value="?"></option>
+                            </select>
+                        </div>
+                        <div class="col-xs-8">
+                            <label for="vci-address1" data-translate="536">Address 1</label>
+                            <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="addresses[0].address1" type="text" class="form-control" id="vci-address1">
+                        </div>
+                        </div>
+                    <div class="form-group">
+                        <div class="col-sm-8 col-xs-offset-4 no-right-padding">
+                            <label for="vci-address2" data-translate="538">Address 2</label>
+                            <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="addresses[0].address2" type="text" class="form-control" id="vci-address2">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                      <div class="col-sm-8 col-xs-offset-4 no-right-padding">
+                            <label for="vci-address3" data-translate="540">Address 3</label>
+                            <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="addresses[0].address3" type="text" class="form-control" id="vci-address3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                      <div class="col-sm-8 col-xs-offset-4 no-right-padding">
+                          <label for="vci-address4" data-translate="1637">Address 4</label>
+                            <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="addresses[0].address4" type="text" class="form-control" id="vci-address4">
+                        </div>
+                        </div>
+                    <div class="form-group">
+                      <div class="col-sm-8 col-xs-offset-4 no-right-padding">
+                        <label for="vci-address5" data-translate="1638">Address 5</label>
+                        <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="addresses[0].address5" type="text" class="form-control" id="vci-address5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                      <div class="col-sm-8 col-xs-offset-4 no-right-padding">
+                        <label for="vci-address6" data-translate="2082">Address 6</label>
+                        <input ng-disabled="state.disableOnReadOnlyMode()" ng-model="addresses[0].address6" type="text" class="form-control" id="vci-address6">
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <div class="col-sm-8 col-xs-offset-4 no-right-padding">
+                            <label data-translate="3563">Country</label>
+                            <select ng-disabled="state.disableOnReadOnlyMode()" ng-options="country.value as country.name for country in countries" ng-model="addresses[0].countrysid" class="form-control"></select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-8 col-xs-offset-4 no-right-padding">
+                          <postal-code-lookup address="addresses[0]" ng-disabled="state.disableOnReadOnlyMode()" ng-model="addresses[0].postalcode"></postal-code-lookup>
+                        </div>
+                    </div>
+                <!--</div>-->
+            </div>
+        </div>
+    </div>
+</div>

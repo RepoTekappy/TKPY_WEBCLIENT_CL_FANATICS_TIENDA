@@ -1,0 +1,23 @@
+<ng-form name="$ctrl.form">
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h4 data-translate="Specific Range">Specific Range</h4>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col-xs-12">
+        <rp-select-date-time ng-model="$ctrl.date1" ng-required="true" placeholder format="'mediumDate'" max-date="$ctrl.date2" enable-time="false" show-seconds="false"></rp-select-date-time>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+        <rp-select-date-time ng-model="$ctrl.date2" ng-required="true" format="'mediumDate'" placeholder min-date="$ctrl.date1" enable-time="false" show-seconds="false"></rp-select-date-time>
+      </div>
+    </div>
+  </div>
+  <div class="panel-footer text-right">
+    <button class="btn btn-default" ng-disabled="!$ctrl.form.$valid" ng-click="$ctrl.done()">OK</button>
+    <button class="btn btn-warning" ng-click="$ctrl.close()">Cancel</button>
+  </div>
+</div>
+</ng-form>

@@ -1,0 +1,212 @@
+<ng-form name="pref_form" ng-controller="formStatEmitter" class="pref_form" xmlns="http://www.w3.org/1999/html">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+  <div class="padding20" ng-controller="ACXZController">
+    <div class="row top-margin">
+      <div class="col-xs-12">
+        <div class="row form-group">
+          <div class="col-xs-4">
+            <label class="control-label">
+                <span data-translate="7680">
+                  Default Entry Mode
+                </span>
+            </label>
+            <select class="form-control" ng-model="pData.struct_zout_open_denomination_counts_required.value">
+              <option data-translate="7696" ng-value="true">Denominations</option>
+              <option data-translate="7697" ng-value="false">Totals</option>
+            </select>
+          </div>
+        </div>
+        <div class="row form-group">
+          <div class="col-xs-6">
+            <div class="panel panel-default">
+              <div class="panel-heading" data-translate="7698">
+                Structured Mode
+              </div>
+              <div class="panel-body">
+                <div class="row form-group">
+                  <div class="col-xs-12">
+                    <ul class="list-group" ng-controller="ACXZReconciliationController">
+                      <li class="list-group-item">
+                        <label class="control-label">
+                          <input type="checkbox" valid-levels="corporate,subsidiary,store" ng-change="checkRegisters()" ng-model="pData.struct_zout_mode.value">
+                          <span data-translate="1892">Use structured Z-Outs</span>
+                        </label>
+                      </li>
+                      <li class="list-group-item">
+                        <label class="control-label">
+                          <input type="checkbox" ng-disabled="!pData.struct_zout_mode.value" valid-levels="corporate,subsidiary,store" ng-model="pData.zout_require_finalization_before_reopen.value">
+                          <span data-translate="7729">Require finalization before reopen</span>
+                        </label>
+                      </li>
+                      <li class="list-group-item">
+                        <label class="control-label">
+                          <input ng-disabled="!toBoolean(pData.struct_zout_mode.value)" ng-model="pData.open_drawer_after_close.value" type="checkbox">
+                          <span data-translate="6087">Open Drawer after Close</span>
+                        </label>
+                      </li>
+                      <li class="list-group-item">
+                        <label class="checkbox_label">
+                          <input type="checkbox" valid-levels="corporate,subsidiary,store" title="{{levelValid}}" ng-disabled="!toBoolean(pData.struct_zout_mode.value)||!levelValid" ng-model="pData.struct_zout_blind_close.value">
+                          <span data-translate="1903">Require Blind Close</span>
+                        </label>
+                      </li>
+                      <li class="list-group-item">
+                        <label class="checkbox_label">
+                          <input type="checkbox" valid-levels="corporate,subsidiary,store" title="{{levelValid}}" ng-disabled="!toBoolean(pData.struct_zout_mode.value)||!levelValid" ng-model="pData.zout_maximum_balance_enabled.value" ng-change="resetMaxBalance()">
+                          <span data-translate="6240">Enable Maximum Drawer Balance</span>
+                        </label>
+                        <div class="form-group">
+                          <input class="form-control" numberonly data-format-decimal="2" required convert-to-number ng-disabled="!(toBoolean(pData.struct_zout_mode.value)==true)||!(toBoolean(pData.zout_maximum_balance_enabled.value)==true)" ng-model="pData.zout_maximum_balance.value" ng-change="isBalanceValid()">
+                          <div class="alert alert-danger" role="alert" ng-if="!validBalance&&pData.zout_maximum_balance_enabled.value===true">
+                            <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                            <span class="sr-only">Error:</span>
+                            <span data-translate="6241">Maximum drawer balance must be greater than zero when enabled.</span>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="list-group-item">
+                        <label valid-levels="corporate,subsidiary,store" class="control-label" data-translate="2321">Allowable Reconcile Variance Amt</label>
+                        <input type="text" numberonly="0.00" valid-levels="corporate,subsidiary,store" ng-disabled="!toBoolean(pData.struct_zout_blind_close.value||!levelValid)" ng-model="pData.struct_zout_blind_close_variance.value" class="form-control">
+                      </li>
+                      <li class="list-group-item">
+                        <label class="control-label wip" data-translate="1905">Allowable Number of Attempts</label>
+                        <input type="text" valid-levels="corporate,subsidiary,store" ng-disabled="!toBoolean(pData.struct_zout_blind_close.value||!levelValid)" ng-model="pData.struct_zout_blind_close_attempts.value" class="form-control">
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="row form-group">
+                  <div class="col-xs-12">
+                    <label class="control-label" data-translate="7730">Register Definition</label>
+                    <ul class="list-group" ng-controller="selectMultipleCheckboxGrid">
+                      <li class="list-group-item" ng-repeat="item in registerDefinitions">
+                        <label class="control-label">
+                          <input valid-levels="corporate,subsidiary,store" ng-checked="pData.struct_zout_register_definition.value.indexOf(item.val)>-1" type="checkbox" ng-disabled="!toBoolean(pData.struct_zout_mode.value)||!levelValid" ng-click="toggleSelectMultipleCheckbox($event,item.val,reg_defs, pData.struct_zout_register_definition)">
+                          <span>{{item.txt | translate}}</span>
+                        </label>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-6">
+            <div class="col-xs-12">
+              <div class="panel panel-default">
+                <div class="panel-heading" data-translate="1906">Default Leave Amounts</div>
+                <div class="panel-body">
+                  <ul class="list-group">
+                    <li class="list-group-item" ng-repeat="item in currencies">
+                      <div class="row">
+                        <div class="col-xs-6">
+                          <label class="control-label">
+                            {{item.currency_name | translate}}
+                          </label>
+                        </div>
+                        <div class="col-xs-6">
+                          <input numberonly="0.00" valid-levels="corporate,subsidiary,store" ng-model="leaveAmounts[item.numeric_code]" class="form-control" ng-blur="resolveLeaveAmounts()" type="text">
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-xs-6">
+          <div class="panel panel-default">
+            <div class="panel-heading" data-translate="1909">Report Settings</div>
+            <div class="panel-body">
+              <div class="row">
+                <div class="col-xs-12">
+                  <ul class="list-group">
+                    <li class="list-group-item">
+                      <label class="control-label">
+                        <input type="checkbox" ng-model="pData.struct_zout_print_all_denominations.value">
+                        <span data-translate="6261">Print All Denominations on Z-Out</span>
+                      </label>
+                    </li>
+                    <li class="list-group-item">
+                      <label class="control-label">
+                        <input type="checkbox" ng-model="pData.struct_zout_combine_sales_tax_for_vat.value">
+                        <span data-translate="1923">Combine sales &amp; tax for VAT</span>
+                      </label>
+                    </li>
+                </ul></div>
+              </div>
+              <div class="row form-group">
+                <div class="col-xs-12">
+                  <label data-translate="2322">Sort Transactions By:</label>
+                  <ul class="list-group">
+                    <li class="list-group-item"><label class="control-label"><input ng-model="pData.struct_zout_default_sort_by.value" type="radio" value="date_time" name="sort_by"> <span data-translate="836.1">Date/Time</span></label></li>
+                    <li class="list-group-item"><label class="control-label"><input ng-model="pData.struct_zout_default_sort_by.value" type="radio" value="amount" name="sort_by"> <span data-translate="982">Amount</span></label></li>
+                    <li class="list-group-item"><label class="control-label"><input ng-model="pData.struct_zout_default_sort_by.value" type="radio" value="receipt_no" name="sort_by"> <span data-translate="1921">Receipt Number</span></label></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <br>
+          <div class="panel panel-default" valid-levels="store">
+            <div class="panel-heading">
+              <div class="row">
+                <div class="col-xs-6"><span data-translate="2867">Tills</span>&nbsp;&nbsp;</div>
+                <div class="col-xs-6 text-right"></div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="row top-margin20 dlamargleft">
+                <div class="col-xs-12" ng-if="!isStore">
+                  <div class="alert alert-danger" role="alert" data-translate="2330">This preference can only be set at the store level or lower.</div>
+                </div>
+                <div class="col-xs-12" ng-if="isStore">
+                  <div class="row">
+                    <div class="col-xs-4"><strong data-translate="4052">Till Name</strong></div>
+                    <div class="col-xs-4 text-center"><strong data-translate="586">Active</strong></div>
+                    <div class="col-xs-4 text-right" style="padding-right:21px;"><button ng-if="isStore" type="button" class="btn btn-default" ng-click="newTill()"><span class="glyphicon glyphicon-plus"></span></button></div>
+                  </div>
+                  <ul class="list-group">
+                    <li class="list-group-item" ng-repeat="till in tills">
+                      <div class="row">
+                        <div class="col-xs-4">{{till.till_name}}</div>
+                        <div class="col-xs-4 text-center"><input ng-checked="till.active" type="checkbox" ng-model="till.active" disabled="disabled" ng-click="toggleTillActive($event, till)"></div>
+                        <div class="col-xs-4 text-right"><button class="btn btn-default" ng-click="editTill(till)"><span class="glyphicon glyphicon-pencil" id="tillEditIcon"></span></button></div>
+                      </div>
+                    </li>
+                    <!--<div class="col-xs-1 dlarowcurr"><i class="glyphicon glyphicon-trash" id="tillRemoveIcon" ng-click="removeTill(till)"></i></div>-->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-6">
+          <div class="panel panel-default">
+            <div class="panel-heading" data-translate="5780">Print Non-currency Tenders</div>
+            <div class="panel-body">
+              <ul class="list-group">
+                <li class="list-group-item" ng-repeat="pref in nonCurrencyTenders">
+                  <label class="control-label">
+                    <input type="checkbox" ng-model="pData[pref.preference].value">
+                    {{pref.txt | translate}}
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+</ng-form>

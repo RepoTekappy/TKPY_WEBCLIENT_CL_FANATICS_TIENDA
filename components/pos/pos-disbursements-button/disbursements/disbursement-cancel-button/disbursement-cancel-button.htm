@@ -1,0 +1,13 @@
+<button class="btn btn-lg btn-default" ng-if="!disbursements.isEdit" ng-click="cancelDisbursement();" type="button">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <span data-translate="1.2" ng-if="!disbursements.active.finalized">Cancel</span>
+  <span data-translate="583" ng-if="disbursements.active.finalized">Close</span>
+</button>

@@ -1,0 +1,152 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h3 data-translate="7334" ng-if="!$ctrl.currentSublocation">New Sublocation</h3>
+    <h3 data-translate="7335" ng-if="$ctrl.currentSublocation">Edit Sublocation</h3>
+  </div>
+  <div class="panel-body" style="padding: 1em">
+    <form name="$ctrl.sublocation">
+      <div ng-if="!$ctrl.loading">
+        <div class="row col-xs-12" style="padding: 5px">
+          <div class="col-xs-3">
+            <strong data-translate="7336">Sublocation name</strong>
+          </div>
+          <div class="col-xs-9">
+            <input type="text" class="form-control" ng-model="$ctrl.sublocation.sublocname" maxlength="30" autofocus required ng-disabled="$ctrl.currentSublocation.sublocid === -1">
+          </div>
+        </div>
+        <div class="row col-xs-12" style="padding: 5px">
+          <div class="col-xs-3">
+            <strong data-translate="7337">Sublocation description</strong>
+          </div>
+          <div class="col-xs-9">
+            <input type="text" class="form-control" ng-model="$ctrl.sublocation.sublocdesc" maxlength="30" required ng-disabled="$ctrl.currentSublocation.sublocid === -1">
+          </div>
+        </div>
+
+        <div class="row col-xs-12" style="padding: 5px">
+          <div class="col-xs-3">
+            <strong data-translate="7338">Segment 1#</strong>
+          </div>
+          <div class="col-xs-5">
+            <input id="segment1" type="text" class="form-control" capitalize ng-model="$ctrl.sublocation.segment1value" ng-maxlength="{{$ctrl.sublocation.segment1length}}" ng-required="$ctrl.sublocation.segment1required" ng-change="$ctrl.evalSublocationCode()">
+          </div>
+          <div class="col-xs-4">
+            <i style="color: gray">Segment 1 max length -
+              {{$ctrl.sublocation.segment1length}}</i>
+          </div>
+        </div>
+
+        <div class="row col-xs-12" style="padding: 5px" ng-if="$ctrl.slNumOfSegPrefs>=2">
+          <div class="col-xs-3">
+            <strong data-translate="7339">Segment 2#</strong>
+          </div>
+          <div class="col-xs-5">
+            <input id="segment2" type="text" class="form-control" capitalize ng-model="$ctrl.sublocation.segment2value" ng-maxlength="{{$ctrl.sublocation.segment2length}}" ng-required="$ctrl.sublocation.segment2required" ng-change="$ctrl.evalSublocationCode()">
+          </div>
+          <div class="col-xs-4">
+            <i style="color: gray">Segment 2 max length -
+              {{$ctrl.sublocation.segment2length}}</i>
+          </div>
+        </div>
+
+        <div class="row col-xs-12" style="padding: 5px" ng-if="$ctrl.slNumOfSegPrefs>=3">
+          <div class="col-xs-3">
+            <strong data-translate="7340">Segment 3#</strong>
+          </div>
+          <div class="col-xs-5">
+            <input id="segment3" type="text" class="form-control" capitalize ng-model="$ctrl.sublocation.segment3value" ng-maxlength="{{$ctrl.sublocation.segment3length}}" ng-required="$ctrl.sublocation.segment3required" ng-change="$ctrl.evalSublocationCode()">
+          </div>
+          <div class="col-xs-4">
+            <i style="color: gray">Segment 3 max length -
+              {{$ctrl.sublocation.segment3length}}</i>
+          </div>
+        </div>
+
+        <div class="row col-xs-12" style="padding: 5px" ng-if="$ctrl.slNumOfSegPrefs>=4">
+          <div class="col-xs-3">
+            <strong data-translate="7341">Segment 4#</strong>
+          </div>
+          <div class="col-xs-5">
+            <input id="segment4" type="text" class="form-control" capitalize ng-model="$ctrl.sublocation.segment4value" ng-maxlength="{{$ctrl.sublocation.segment4length}}" ng-required="$ctrl.sublocation.segment4required" ng-change="$ctrl.evalSublocationCode()">
+          </div>
+          <div class="col-xs-4">
+            <i style="color: gray">Segment 4 max length -
+              {{$ctrl.sublocation.segment4length}}</i>
+          </div>
+        </div>
+
+        <div class="row col-xs-12" style="padding: 5px" ng-if="$ctrl.slNumOfSegPrefs>=5">
+          <div class="col-xs-3">
+            <strong data-translate="7342">Segment 5#</strong>
+          </div>
+          <div class="col-xs-5">
+            <input id="segment5" type="text" class="form-control" capitalize ng-model="$ctrl.sublocation.segment5value" ng-maxlength="{{$ctrl.sublocation.segment5length}}" ng-required="$ctrl.sublocation.segment5required" ng-change="$ctrl.evalSublocationCode()">
+          </div>
+          <div class="col-xs-4">
+            <i style="color: gray">Segment 5 max length -
+              {{$ctrl.sublocation.segment5length}}</i>
+          </div>
+        </div>
+
+        <div class="row col-xs-12" style="padding: 5px" ng-if="$ctrl.slNumOfSegPrefs>=6">
+          <div class="col-xs-3">
+            <strong data-translate="7343">Segment 6#</strong>
+          </div>
+          <div class="col-xs-5">
+            <input id="segment6" type="text" class="form-control" capitalize ng-model="$ctrl.sublocation.segment6value" ng-maxlength="{{$ctrl.sublocation.segment6length}}" ng-required="$ctrl.sublocation.segment6required" ng-change="$ctrl.evalSublocationCode()">
+          </div>
+          <div class="col-xs-4">
+            <i style="color: gray">Segment 6 max length -
+              {{$ctrl.sublocation.segment6length}}</i>
+          </div>
+        </div>
+
+        <div class="row col-xs-12" style="padding: 5px">
+          <div class="col-xs-3">
+            <strong data-translate="7344">Sublocation Code</strong>
+          </div>
+          <div class="col-xs-9">
+            <input type="text" class="form-control" ng-model="$ctrl.sublocation.subloccode" disabled="disabled">
+          </div>
+        </div>
+        <div class="checkbox-container">
+          <input type="checkbox" class="large-input-field margin-right-5" ng-model="$ctrl.sublocation.secure">
+          <span data-translate="7345"> Secure </span>
+        </div>
+        <div class="checkbox-container">
+          <input type="checkbox" class="large-input-field margin-right-5" ng-model="$ctrl.sublocation.unsellable">
+          <span data-translate="7346"> Unsellable </span>
+        </div>
+        <div class="checkbox-container">
+          <input type="checkbox" class="large-input-field margin-right-5" ng-model="$ctrl.sublocation.restrictnegative">
+          <span data-translate="7347"> Restrict Negative Qty </span>
+        </div>
+      </div>
+    </form>
+    <div ng-if="$ctrl.loading" style="text-align: center">
+      <img src="/api-explorer/img/ajax-loader.gif" class="glyphicon glyphicon-refresh">
+    </div>
+  </div>
+  <div class="panel-footer">
+    <div class="btn-group btn-group-justified" role="group" aria-label="...">
+      <div class="btn-group" role="group" style="padding-right: 0.5em">
+        <button class="btn btn-lg btn-info" style="border-radius: 0.4em" type="button" data-translate="547" ng-disabled="!$ctrl.sublocation.$dirty || $ctrl.sublocation.$invalid" ng-click="$ctrl.saveSublocation()">
+          Save
+        </button>
+      </div>
+      <div class="btn-group" role="group" style="padding-left: 0.5em">
+        <button class="btn btn-lg btn-default" style="border-radius: 0.4em" type="button" data-translate="1.2" ng-click="$ctrl.dismiss()">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

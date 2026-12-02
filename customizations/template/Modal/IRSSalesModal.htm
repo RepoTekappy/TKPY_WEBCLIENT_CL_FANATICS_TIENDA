@@ -1,0 +1,51 @@
+
+
+<div class="modal-header">
+  <h3>{{modalOptions.headerText}}</h3>
+</div>
+<div class="modal-body"   ng-controller="ItemReturnIRSCtrl" >
+  <p>{{modalOptions.bodyText1}}</p>
+  <table cellpadding=1 cellspacin=1 border=0  with="100%">
+      <tr>
+          <td style='background-color:black;color:white' width="15%" >Folio</td>
+          <td style='background-color:black;color:white'  width="25%">Tipo Documento</td>
+          <td style='background-color:black;color:white'  width="25%">Fecha</td>  
+      </tr>
+      <tr>
+        <td><input type="text"  width="20px"  ng-model="FolioFactOrg" id="FolioFactOrg"/></td>
+        <td>
+          <select style="height:30px;width:100;padding:0px;" ng-model="TipoDocOrig" id="TipoDocOrig" class="form-control ng-pristine ng-untouched ng-valid ng-not-empty">
+            <option label="33 FACTURA ELECT" value="FE">33 FACTURA ELECT</option>
+            <option label="39 BOLETA ELECT" value="BE" selected="selected">39 BOLETA ELECT</option>
+          </select>
+        </td>
+        <td>
+          <input type="date" id="start" name="fechaOrig" ng-model="fechaOrig" width="100" 
+            value="{{modalOptions.Date}}"
+            min="2010-01-01" >
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2"><font color="red">{{modalOptions.errorValidacion}}</td>
+        <td align="right"><button type="button" class="btn btn-primary" data-ng-click="modalOptions.buscar(FolioFactOrg,TipoDocOrig,fechaOrig);">Buscar</button></td>
+      </tr>
+      <tr>
+        <td colspan="3" ng-bind-html="formattedMessage">
+          <div id="textboxIRS-container">
+			
+			
+            {{modalOptions.ItemsIRS}}
+          </div>
+        </td>
+      </tr>
+  </table>
+  
+    
+   
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn" 
+          data-ng-click="modalOptions.close()">{{modalOptions.closeButtonText}}</button>
+  <button class="btn btn-primary" 
+          data-ng-click="modalOptions.ok();">{{modalOptions.actionButtonText}}</button>
+</div>

@@ -1,0 +1,66 @@
+
+
+<div class="modal-header">
+  <h3>{{modalOptions.headerText}}</h3>
+</div>
+<div class="modal-body" >
+  <p>{{modalOptions.bodyText1}}</p>
+  <table >
+	<tr>
+        <td align=right><strong>Banco :&nbsp;</strong>
+        </td>
+        <td>
+          <select required="required" class="form-control" id="banco"
+													name="banco" ng-model="BankName">
+													<option value="Banco de Chile">Banco de Chile</option>
+													<option value="Bci">Bci</option>
+													<option value="Banco ScotiaBank">Banco ScotiaBank</option>
+													<option value="Itaú">Itaú</option>
+												</select>
+          
+        &nbsp;
+        </td>
+      </tr>
+      <tr>
+        <td align=right><strong>Nro de Depósito :&nbsp;</strong><br>
+        </td>
+        <td><input type="text"  width="130"  ng-model="DepositoNro" maxlength="30" size="35" required/><br>
+        </td>
+      </tr>
+      
+	  <tr>
+        <td align=right><strong>Cuenta :&nbsp;</strong><br>
+        </td>
+        <td><input type="text"  width="130"  ng-model="Cuenta" maxlength="30" size="35" required /><br>
+        </td>
+      </tr>
+	  <tr>
+        <td align=right><strong>Sucursal :&nbsp;</strong>
+        </td>
+        <td><input type="text"  width="130"  ng-model="Sucursal" maxlength="30" size="35" required/><br>
+        </td>
+      </tr>
+      <tr>
+        <td align=right><strong>Monto :&nbsp;</strong>
+        </td>
+        <td><input type="text"  width="130" id="Monto" ng-model="Monto" maxlength="30" size="35"  required/><br>
+        </td>
+      </tr>
+	  <tr>
+        <td align=right><strong>Observación :&nbsp;</strong>
+        </td>
+        <td><input type="text"  width="130"  ng-model="Observacion" maxlength="30" size="35"/><br>
+        </td>
+      </tr>
+	  
+      <tr><td></td><td ><font color="red"><div ng-bind-html="formattedMessage"><p>{{modalOptions.errorValidacion}}</p></div></font></td></tr>
+ </table>
+ 
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn" 
+          data-ng-click="modalOptions.close()">{{modalOptions.closeButtonText}}</button>
+  <button class="btn btn-primary" 
+          data-ng-click="modalOptions.ok(DepositoNro,BankName,Cuenta,Sucursal,Monto,Observacion);">{{modalOptions.actionButtonText}}</button>
+</div>
+

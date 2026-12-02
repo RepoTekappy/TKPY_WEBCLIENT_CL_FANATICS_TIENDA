@@ -1,0 +1,164 @@
+<div tabindex="-1" role="dialog">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+  <div class="col-xs-12">
+    <div class="panel">
+      <div class="panel-heading no-margin">
+        <div class="row">
+          <h4 class="col-xs-8" data-translate="3282">Transaction Options</h4>
+        </div>
+      </div>
+      <div class="panel-body overflow-hidden padding-15 top-padding10" style="height:73vh; padding-bottom:0 !important">
+        <div ng-controller="sideButtonsCtrl">
+          <div ng-if="storeActive">
+            <div ng-repeat="button in sideButtons" class="row top-margin">
+              <div class="col-xs-12">
+                <button event-name="sideButtonsCSBO" id="sideButtonsCSBO" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="executeHandler(button.handler)">
+                  <img class="pull-left" src="{{button.icon}}" height="24" width="24">
+                  <span>{{button.label | translate}}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row form-group">
+          <div class="row">
+            <div class="col-xs-12">
+              <button event-name="returnLookup" id="returnButton" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="$close(); returnSearch();">
+                <img class="pull-left" src="/images/pos/item_type_return_32.png" height="24" width="24">
+                <span class="text-left" data-translate="747">Return</span>
+              </button>
+            </div>
+          </div>
+          <div class="row" ng-hide="document.bt_first_name || document.bt_last_name">
+            <div class="col-xs-12">
+              <button event-name="pmAddCustomer" id="AddCustomerButton" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="$close(); custLookup();">
+                <img class="pull-left" src="/images/customer/customer_find_48.png" height="24" width="24">
+                <span class="text-left" data-translate="517">Customer Lookup</span>
+              </button>
+            </div>
+          </div>
+          <div class="row top-margin" ng-hide="quickCustomerButton || document.bt_first_name || document.bt_last_name">
+            <div class="col-xs-12">
+              <button event-name="pmAddCustomer" id="quickCustomerButton" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="$close(); quickCustomerAdd();">
+                <img class="pull-left" src="/images/customer/create_customer_48.png" height="24" width="24">
+                <span data-translate="516">New Customer</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row top-margin" ng-hide="disableCustomerDetailsButton">
+            <div class="col-xs-12">
+              <button event-name="pmCustomerDet" id="CustomerDetailButton" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="$close(); customerDetails();">
+                <img class="pull-left" src="/images/customer/customer_detail.png" height="24" width="24">
+                <span data-translate="592">Customer Detail</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row top-margin" ng-hide="itemDetailButton">
+            <div class="col-xs-12">
+              <button event-name="pmCustomerDet" id="itemDetailButton" type="button" class="btn btn-optMenu RPOptionButton leftalign btn-small col-xs-12" ng-click="$close(); itemDetail();">
+                <img class="pull-left" src="/images/pos/item_details.png" height="24" width="24">
+                <span data-translate="1499">Item Details</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row top-margin" ng-hide="transactionDetailsButton">
+            <div class="col-xs-12">
+              <button event-name="pmCustomerDet" id="transactionDetailButton" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="$close(); transactionDetail();">
+                <img class="pull-left" src="/images/pos/transaction_details.png" height="24" width="24">
+                <span data-translate="779">Transaction Details</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row top-margin" ng-hide="orderDetailsButton">
+            <div class="col-xs-12">
+              <button event-name="pmCustomerDet" id="orderDetailButton" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="$close(); orderDetail();">
+                <img class="pull-left" src="/images/customer/customer48.png" height="24" width="24">
+                <span data-translate="778">Order Details</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row top-margin" ng-hide="transactionLookupButton">
+            <div class="col-xs-12">
+              <button event-name="pmCustomerDet" id="transactionLookupButton" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="$close(); transactionLookup();">
+                <img class="pull-left" src="/images/pos/trans_lookup_48.png" height="24" width="24">
+                <span data-translate="503">Transaction Lookup</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row top-margin" ng-hide="blockPrinting">
+            <div class="col-xs-12">
+              <button event-name="pmPrint" id="printButton" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" data-permission="posprintupdated" data-permission-disabled="blockPrinting" ng-click="$close(); print();">
+                <img class="pull-left" src="/images/pos/print_32.png" height="24" width="24">
+                <span data-translate="607">Print</span>
+              </button>
+            </div>
+          </div>
+
+
+
+          <div class="row top-margin" ng-show="displayHomeButton">
+            <div class="col-xs-12">
+              <button event-name="sideButtonHome" type="button" id="homeButton" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="$close(); goToLanding();">
+                <img class="pull-left" src="/images/Home.png" height="24" width="24">
+                <span data-translate="0.3">Home</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row top-margin" ng-show="displayLogoutButton">
+            <div class="col-xs-12">
+              <button event-name="sideButtonExit" id="exitButton" type="button" class="btn btn-optMenu RPOptionButton leftalign col-xs-12" ng-click="$close(); releaseSeat();">
+                <img class="pull-left" src="/images/USERLOGOUT.png" height="24" width="24">
+                <span data-translate="32">Logout</span>
+              </button>
+            </div>
+          </div>
+
+          <!--order-details-button component is added to this layout inorder to make the 'orderDetails' event available and ng-show is set to false -->
+          <div ng-show="false">
+            <div class="col-xs-4">
+              <order-details-button></order-details-button>
+            </div>
+          </div>
+
+          <!--<div class="row top-margin" ng-show="displayExitButton">
+            <div class="col-xs-12">
+              <button event-name="sideButtonLanding" type="button" id="exitPOSButton" class="btn btn-optMenu RPOptionButton col-xs-12" ng-click="$close(); goToLanding();">
+                <img class="pull-left" src="/images/USERLOGOUT.png" height="24" width="24" />
+                <span data-translate="0.4">Landing</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row top-margin" ng-show="cancelButton">
+            <div class="col-xs-12">
+              <button event-name="cancelMenu" type="button" id="cancelMenuButton" class="btn btn-optMenu RPOptionButton col-xs-12" ng-click="$close();">
+                <span data-translate="1.2">Cancel</span>
+              </button>
+            </div>
+          </div> -->
+        </div>
+      </div>
+      <div class="panel-footer padding-10" style="height: 8.4vh">
+        <div class="row col-xs-12" style="margin-left:auto;margin-right:auto">
+          <button event-name="backButton" id="backButton" type="button" class="btn btn-default col-xs-12 no-margin" ng-click="$close();">Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

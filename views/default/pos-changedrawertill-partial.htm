@@ -1,0 +1,60 @@
+<form novalidate="" id="changeTillDrawer" name="changeTillDrawer" class="form-horizontal relative">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+
+
+	<div class="modalouter">
+		<div class="modal-header">
+			<div class="row">
+				<div class="col-xs-12">
+					<h4 data-translate="1315">Change Drawer / Till</h4>
+				</div>
+			</div>
+		</div>
+		<div class="modal-body">
+			<div class="row">
+				<div class="col-xs-12">
+					<div class="control-group">
+						<label class="control-label" for="employeeName" data-translate="878">Employee</label>
+						<div class="controls">
+							<input id="employeeName" name="employeeName" type="text" class="form-control" ng-model="session.username" readonly="true">
+						</div>
+
+						<label class="control-label" for="selectedDrawer" data-translate="662">Drawer:</label>
+						<div class="controls">
+							<select id="selectedDrawer" name="selectedDrawer" tabindex="1" title="{{ '662' | translate }} " class="form-control" ng-model="employee.drawer" ng-options="d as d for d in drawers">
+								<option value="" style="display:none" data-translate="1358">Select...</option>
+							</select>
+						</div>
+
+						<label class="control-label" for="selectedTill" data-translate="661">Till:</label>
+						<div class="controls">
+							<select id="selectedTill" name="selectedTill" tabindex="1" title="{{ '661' | translate }} " class="form-control" ng-model="employee.tillsid" ng-options="t.sid as t.till_name for t in tills">
+								<option value="" data-translate="1358">Select...</option>
+							</select>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+		</div>
+		<div class="modal-footer">
+			<div class="row">
+				<div class="col-xs-6">
+					<button event-name="posChangeTillSave" class="btn btn-default btn-block" tabindex="15" type="button" id="okButton" ng-click="save()"><img src="/images/pos/save_32.png" class="margin-right"><span data-translate="547">Save</span></button>
+				</div>
+				<div class="col-xs-6">
+					<button event-name="posChangeTillCancel" class="btn btn-default btn-block" tabindex="16" type="button" id="cancelButton" ng-click="cancel()"><img src="/images/pos/delete.png" class="margin-right"><span data-translate="1.2">Cancel</span></button>
+				</div>
+			</div>
+		</div>
+	</div>
+</form>

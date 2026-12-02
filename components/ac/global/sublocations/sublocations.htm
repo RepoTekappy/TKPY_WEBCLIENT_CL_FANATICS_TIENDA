@@ -1,0 +1,46 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <div class="row">
+      <div class="col-xs-12">
+        <h4 data-translate="2859">Sublocations</h4>
+      </div>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="row" style="margin-bottom: 0.5em">
+      <div class="col-xs-1" style="margin: 0.5em">
+        <label data-translate="562">Subsidiary</label>
+      </div>
+      <div class="col-xs-4" ng-if="$ctrl.defaultObj">
+        <rp-select-input ng-required="$ctrl.defaultObj" repeater-data="$ctrl.sbsList" key-string="'name'" suppress-translate="true" filter-string="$ctrl.searchString" default-obj="$ctrl.defaultObj" value-key="'value'" ng-model="$ctrl.subsidiary" ng-change="$ctrl.OnChange()">
+        </rp-select-input>
+      </div>
+    </div>
+
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <span data-translate="685">General</span>
+      </div>
+      <div class="panel-body">
+        <div class="checkbox-container">
+          <input type="checkbox" class="large-input-field margin-right-5" ng-model="$ctrl.enable_sublocations" ng-click="$ctrl.handleToggleSublocations()" ng-disabled="!$ctrl.isPOA">
+          <span data-translate="7352"> Enable Sublocations </span>
+        </div>
+        <div class="alert alert-danger ng-scope" ng-if="!$ctrl.isPOA" role="alert">Sublocations can be enabled/disabled at Point of Authority(POA) level</div>
+      </div>
+    </div>
+    <!--Re-render bottom section based on subsidiary selection & on toggle of enable SL-->
+    <div ng-if="$ctrl.enable_sublocations">
+      <sublocations-general></sublocations-general>
+      <sublocations-management></sublocations-management>
+    </div>
+  </div>
+</div>

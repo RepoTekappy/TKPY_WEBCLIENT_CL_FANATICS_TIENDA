@@ -1,0 +1,25 @@
+<div class="row form-group">
+  <div class="col-xs-8">
+    <label class="control-label" data-translate="1831">Denomination</label>
+  </div>
+  <div class="col-xs-2 text-center">
+    <label class="control-label" data-translate="1832">Count</label>
+  </div>
+  <div class="col-xs-2 text-center">
+    <label class="control-label" data-translate="979">Total</label>
+  </div>
+</div>
+<div class="row" style="border-bottom:solid 1px #CCCCCC;padding-bottom:5px;padding-top:5px;" ng-class="{'alt-bg':$index%2}" ng-repeat="d in $ctrl.zOut.activeCurrency.denominations">
+  <div class="col-xs-8">
+    {{d.denomination_name}}
+  </div>
+  <div class="col-xs-2 text-center">
+    <input type="number" ng-if="$index===0" id="first" ng-model="d.count" ng-focus="$ctrl.focus" placeholder="{{ '7590' | translate }}" min="0" ng-disabled="$ctrl.zOut.entryMode===2" ng-focus="$ctrl.zOut.processing=true;" ng-change="$ctrl.calculateTotal()" ng-blur="$ctrl.convertCurrency()" class="form-control text-center">
+    <input type="number" ng-if="$index!==0" ng-model="d.count" placeholder="{{ '7590' | translate }}" min="0" ng-disabled="$ctrl.zOut.entryMode===2" ng-focus="$ctrl.zOut.processing=true;" ng-change="$ctrl.calculateTotal()" ng-blur="$ctrl.convertCurrency()" class="form-control text-center">
+  </div>
+  <div class="col-xs-2 text-center">
+    {{d.count * d.multiplier | foreign_currency : $ctrl.zOut.activeCurrency }}
+  </div>
+</div>
+<br>
+<br>

@@ -1,0 +1,97 @@
+<div class="panel panel-default">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-xs-1">
+                <div class="row">
+                    <h4 data-translate="4167">Transfer Slip</h4>
+                </div>
+                <div class="row">
+                    <slip-slipno></slip-slipno>
+                </div>
+            </div>
+
+            <div class="col-xs-3 col-xs-offset-1" style="padding: 2px;">
+                <top-filter-change-button asklayout="asklayout" ng-disabled="doDisableTFButton" on-close="updateTopFilter">
+                </top-filter-change-button>
+            </div>
+
+            <div class="col-xs-7">
+                <div class="row" style="padding: 2px;">
+                    <div class="col-xs-4">
+                        <slip-createddatetime></slip-createddatetime>
+                    </div>
+                    <div class="col-xs-4">
+                        <slip-etadate></slip-etadate>
+                    </div>
+                    <div class="col-xs-4">
+                        <slip-arrival-status></slip-arrival-status>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-4">
+                        <slip-modifieddatetime></slip-modifieddatetime>
+                    </div>
+                    <div class="col-xs-4">
+                        <slip-postdate></slip-postdate>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="row form-group">
+                    <div class="col-xs-6">
+                        <div class="col-xs-6">
+                            <slip-fromsbs></slip-fromsbs>
+                        </div>
+                        <div class="col-xs-6">
+                            <slip-tosbs></slip-tosbs>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                      <div class="col-xs-5">
+                        <slip-carrier></slip-carrier>
+                      </div>
+                      <div class="col-xs-5">
+                        <slip-tono></slip-tono>
+                      </div>
+                      <div class="col-xs-2">
+                      </div>
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <div class="col-xs-6">
+                        <div class="col-xs-6">
+                            <slip-fromstore></slip-fromstore>
+                        </div>
+                        <div class="col-xs-6">
+                            <slip-tostore></slip-tostore>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                      <div class="col-xs-5">
+                        <slip-associate></slip-associate>
+                      </div>
+                      <div class="col-xs-4">
+                        <slip-refdoctype></slip-refdoctype>
+                      </div>
+                      <div class="col-xs-3">
+                        <slip-refdocno></slip-refdocno>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

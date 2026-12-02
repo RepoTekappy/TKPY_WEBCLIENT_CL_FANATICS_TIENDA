@@ -1,0 +1,1000 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<form name="form.itemDetailsForm" id="itemDetailsForm" class="form-horizontal" autocomplete="off">
+
+  <div class="container-fluid"></div>
+  <div class="panel">
+    <div class="panel-heading">
+        <div class="row">
+          <div class="col-xs-6">
+            <h4 data-translate="1499">Item Details</h4>
+          </div>
+          <div class="col-xs-6 text-right top-margin">
+            <button event-name="posItemDetailPrevious" type="button" class="btn btn-default" id="showPreviousButton" ng-disabled="showPreviousButtonDisabled" ng-click="showPrevious()">
+              <span class="glyphicon glyphicon-arrow-left"></span>
+            </button>
+             
+            <button event-name="posItemDetailNext" type="button" class="btn btn-default" id="showNextButton" ng-disabled="showNextButtonDisabled" ng-click="showNext()">
+              <span class="glyphicon glyphicon-arrow-right"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    <div class="panel-body no-top-padding">
+      <div class="row no-padding" style="background-color:#787878">
+        <div class="col-xs-12 padding-5" style="vertical-align: middle; padding-right:10px">
+          <rp-select-input ng-click="isItemAtOtherStores()" ng-model="activeSection" default-obj="activeSection" key-string="'name'" value-string="'name'" repeater-data="sections">
+          </rp-select-input>
+        </div>
+      </div>
+      <div class="row autoOverflow" style="height:68vh">
+        <div class="col-xs-12" ng-show="activeSection['section'] == 'summary'">
+          <div class="padding-10">
+            <div class="row">
+              <div class="col-xs-4">
+                <strong data-translate="675">Desc 1</strong>
+              </div>
+              <div class="col-xs-8">{{item.item_description1}}</div>
+            </div>
+            <div class="row" ng-show="item.item_description2">
+              <div class="col-xs-4">
+                <strong data-translate="676">Desc 2</strong>
+              </div>
+              <div class="col-xs-8">{{item.item_description2}}</div>
+            </div>
+            <div class="row">
+              <div class="col-xs-4">
+                <strong data-translate="841">ALU</strong>
+              </div>
+              <div class="col-xs-8">{{item.alu}}</div>
+            </div>
+            <div class="row">
+              <div class="col-xs-4">
+                <strong data-translate="677">UPC</strong>
+              </div>
+              <div class="col-xs-8">{{item.scan_upc|padUPC}}</div>
+            </div>
+            <div class="row" ng-show="item.attribute">
+              <div class="col-xs-4">
+                <strong data-translate="678">Attr</strong>
+              </div>
+              <div class="col-xs-8">{{item.attribute}}</div>
+            </div>
+            <div class="row" ng-show="item.item_size">
+              <div class="col-xs-4">
+                <strong data-translate="679">Size</strong>
+              </div>
+              <div class="col-xs-8">{{item.item_size}}</div>
+            </div>
+            <div class="row" ng-show="item.type_name">
+              <div class="col-xs-4">
+                <strong data-translate="542">Type</strong>
+              </div>
+              <div class="col-xs-8">{{item.type_name}}</div>
+            </div>
+            <hr>
+            <div class="row" ng-show="item.original_price">
+              <div class="col-xs-4">
+                <strong data-translate="773">Inventory Price:</strong>
+              </div>
+              <div class="col-xs-8">{{item.original_price | currency}}</div>
+            </div>
+            <div class="row" ng-show="item.cost">
+              <div class="col-xs-4">
+                <strong data-translate="2494">Inventory Cost:</strong>
+              </div>
+              <div class="col-xs-8">{{item.cost | currency}}</div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-xs-4">
+                <strong data-translate="837">Doc Qty</strong>
+              </div>
+              <div class="col-xs-8">{{item.quantity}}</div>
+            </div>
+            <div class="row" ng-show="item.discount_amt">
+              <div class="col-xs-4">
+                <strong data-translate="3243">Disc Amt</strong>
+              </div>
+              <div class="col-xs-8">{{ item.discount_amt|currency }}</div>
+            </div>
+            <div class="row" ng-show="item.discount_perc">
+              <div class="col-xs-4">
+                <strong data-translate="3244">Disc %</strong>
+              </div>
+              <div class="col-xs-8">{{ item.discount_perc| number }}</div>
+            </div>
+            <div class="row">
+              <div class="col-xs-4">
+                <strong data-translate="3245">Assoc 1</strong>
+              </div>
+              <div class="col-xs-8">{{item.employee1_full_name}}</div>
+            </div>
+            <div class="row">
+              <div class="col-xs-4">
+                <strong data-translate="3246">Assoc 1 %</strong>
+              </div>
+              <div class="col-xs-8">{{item.activity_percent}}</div>
+            </div>
+            <div class="row" ng-show="item.serial_number">
+              <div class="col-xs-4">
+                <strong data-translate="2122">Serial No</strong>
+              </div>
+              <div class="col-xs-8">{{item.serial_number}}</div>
+            </div>
+            <div class="row" ng-show="item.lot_number">
+              <div class="col-xs-4">
+                <strong data-translate="2121">Lot No</strong>
+              </div>
+              <div class="col-xs-8">{{item.lot_number}}</div>
+            </div>
+            <div class="row">
+              <div class="col-xs-4">
+                <strong data-translate="875">OH Qty</strong>
+              </div>
+              <div class="col-xs-8">{{item.inventory_on_hand_quantity}}</div>
+            </div>
+            <div class="row" ng-show="item.note1">
+              <div class="col-xs-12">
+                <strong data-translate="1381">Item Note 1</strong>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xs-12">{{item.note1}}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xs-12" ng-show="activeSection['section'] == 'itemDetails'">
+          <div class="padding-10">
+            <div class="row form-group">
+              <label class="col-xs-6 control-label" for="quantity" data-translate="842">Doc Quantity</label>
+              <div class="col-xs-6">
+                <input tabindex="6" type="text" class="form-control" id="quantity" name="quantity" numberonly decimals="{{item.inventory_use_quantity_decimals}}" min="{{item.order_quantity_filled}}" ng-change="changeQty()" data-permission="EditFormerPOSDetails" data-collect-permission data-permission-disabled="disableEdit || item.kit_flag === 5 || item.item_type === 5 || item.lty_type === 3" data-apply-permission-when="[{permission:'EditFormerPOSDetails',condition:document.status === 4 || disableEdit}]" ng-model="form.quantity" required>
+              </div>
+            </div>
+            <div class="row form-group top-margin">
+              <label class="col-xs-6 control-label" for="inventory_quantity_per_case" data-translate="847">Units/Case</label>
+              <div class="col-xs-6">
+                <input type="text" tabindex="11" class="form-control" id="inventory_quantity_per_case" name="inventory_quantity_per_case" data-format-decimal="0" ng-model="item.inventory_quantity_per_case" ng-readonly="true">
+              </div>
+            </div>
+            <div class="row form-group top-margin">
+              <label class="col-xs-6 control-label" for="inventory_item_type" data-translate="848">Inventory Type</label>
+              <div class="col-xs-6">
+                <input type="text" tabindex="12" class="form-control" id="inventory_item_type" name="inventory_item_type" data-format-decimal="0" ng-model="item.inventory_item_type" ng-readonly="true">
+              </div>
+            </div>
+            <div class="row form-group top-margin">
+              <label class="col-xs-6 control-label" for="order_type" data-translate="844">Order Item Type</label>
+              <div class="col-xs-6">
+                <input type="text" tabindex="12" class="form-control" id="order_type" name="order_type" data-format-decimal="0" ng-model="item.order_type" ng-readonly="true">
+              </div>
+            </div>
+            <div class="form-group row top-margin">
+              <label class="col-xs-6 control-label" for="loyalty_earned" data-translate="4642">Loyalty Earned</label>
+              <div class="col-xs-6">
+                <input type="text" tabindex="13" class="form-control" id="loyalty_earned" name="loyalty_earned" ng-model="item.lty_points_earned" ng-readonly="true">
+              </div>
+            </div>
+            <div class="form-group row top-margin">
+              <label class="col-xs-6 control-label" for="loyalty_redemption" data-translate="4643">Loyalty Redemption</label>
+              <div class="col-xs-6">
+                <input type="text" tabindex="13" class="form-control" id="loyalty_redemption" name="loyalty_redemption" ng-model="item.lty_price_in_points" ng-readonly="true">
+              </div>
+            </div>
+
+            <div class="form-group row top-margin">
+              <label class="col-xs-6 control-label" for="loyalty_redemption" data-translate="5330">Loyalty Gift</label>
+              <div class="col-xs-6">
+                <input ng-if="item.lty_type === 3" type="text" tabindex="13" class="form-control" id="loyalty_gift" name="loyalty_gift" ng-value="'1.5' | translate" ng-readonly="true">
+                <input ng-if="item.lty_type !== 3" type="text" tabindex="13" class="form-control" id="loyalty_gift_not_3" name="loyalty_gift" ng-value="'1.6' | translate" ng-readonly="true">
+              </div>
+            </div>
+            <div class="form-group row top-margin">
+              <label class="col-xs-6 control-label" for="loyalty_pgm_name" data-translate="5331">Loyalty Program</label>
+              <div class="col-xs-6">
+                <input type="text" tabindex="13" class="form-control" id="loyalty_pgm_name" name="loyalty_pgm_name" ng-model="item.lty_pgm_name" ng-readonly="true">
+              </div>
+            </div>
+            <div class="row form-group top-margin">
+              <label class="col-xs-6 control-label" for="fulfillment_location" data-translate="2892">Fulfillment Location</label>
+              <div class="col-xs-6">
+                <input type="text" tabindex="12" class="form-control ng-pristine ng-valid" id="fulfillment_location" name="fulfillment_location" ng-model="fulfillment_location" ng-readonly="true" readonly="readonly">
+              </div>
+            </div>
+            <div class="row form-group top-margin" ng-if="isSublocationEnabled && item.subloc_id">
+              <label class="col-xs-6 control-label" for="sub_location" data-translate="7481">Sublocation</label>
+              <div class="col-xs-6">
+                <sublocation-document-combobox sublocation-area="'document-item'" id="sub_location" sublocation-id="item.subloc_id" on-change="changeSublocationId(value)" ng-disabled="disableEdit"></sublocation-document-combobox>
+              </div>
+            </div>
+            <div class="form-group row top-margin">
+              <label class="col-xs-6 control-label" for="inventory_on_hand_quantity">
+                <span data-translate="845">Store OH Qty</span></label>
+              <div class="col-xs-6">
+                <input tabindex="7" type="text" class="form-control" id="inventory_on_hand_quantity" name="inventory_on_hand_quantity" data-format-decimal="0" ng-model="item.inventory_on_hand_quantity" ng-readonly="true">
+              </div>
+            </div>
+            <div class="row form-group top-margin">
+              <label class="col-xs-6 control-label" for="original_price" data-translate="846">Inventory Price</label>
+              <div class="col-xs-6">
+                <input type="text" tabindex="9" class="form-control" id="original_price" name="original_price" numberonly data-currency-formatter="price" ng-model="item.original_price" ng-readonly="true">
+              </div>
+            </div>
+            <div class="form-group row top-margin" ng-if="isAllow">
+              <label class="col-xs-6 control-label" for="inventory_cost" data-translate="3296">Inventory Cost:</label>
+              <div class="col-xs-6">
+                <input type="text" tabindex="10" class="form-control" id="inventory_cost" name="cost" numberonly data-currency-formatter="cost" ng-model="item.cost" ng-readonly="true">
+              </div>
+            </div>
+            <div class="row form-group top-margin">
+              <label class="col-xs-6 control-label" for="original_price" data-translate="553">Price Level</label>
+              <div class="col-xs-6">
+                <select class="form-control" tabindex="15" id="price_lvl_sid" name="price_lvl_sid" ng-disabled="disableEdit || permissionService.checkDeny('poschangepricelevel')" ng-change="checkPermPriceLevelChange()" ng-model="item.price_lvl_sid" ng-options="p.sid as p.pricelvlname for p in pricelevelList">
+                  <option value style="display: none" data-translate="1358">
+                    Select...
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="row form-group top-margin">
+              <label class="col-xs-6 control-label" for="itemSerialNumber" data-translate="2122">Serial No</label>
+              <div class="form-group" ng-class="(item.serial_type > 0)&&(!item.serial_number) ? 'has-warning' : ''">
+                <ng-form name="serNoForm">
+                  <div ng-class="{'col-xs-4': (serNoForm.itemSerialNumber.$error.unique), 'col-xs-6':(!serNoForm.itemSerialNumber.$error.unique)}">
+                    <input type="text" tabindex="6" class="form-control" id="itemSerialNumber" maxlength="50" name="itemSerialNumber" ng-disabled="disableEdit || item.serial_type === 0" data-permission="EditFormerPOSDetails" data-apply-permission-when="[{permission:'EditFormerPOSDetails', condition:document.status === 4 || disableEdit}]" ng-model="item.serial_number" ng-keydown="checkEnter($event)" ng-blur="validateSerNo(item,serNoForm)" ng-focus="sernoFocus = true" ng-change="serNoChanged(item)" unique>
+                    <i ng-if="!disableEdit && (item.serial_type !== 0)" class="glyphicon glyphicon-search form-control-feedback" ng-click="serNoLookup(item);"></i>
+                  </div>
+                  <div class="col-xs-2 error" ng-show="serNoForm.itemSerialNumber.$error.unique">
+                    <span data-translate="3381">Duplicate</span>
+                  </div>
+                </ng-form>
+              </div>
+            </div>
+            <div class="row form-group top-margin">
+              <label class="col-xs-6 control-label" for="itemLotNumber" data-translate="2121">Lot No</label>
+              <div class="form-group" ng-class="(item.lot_type > 0)&&(!item.lot_number) ? 'has-warning' : ''">
+                <ng-form name="lotNoForm">
+                  <div class="col-xs-6">
+                    <input type="text" tabindex="11" class="form-control" id="itemLotNumber" name="itemLotNumber" ng-disabled="disableEdit || item.lot_type === 0" data-permission="EditFormerPOSDetails" data-apply-permission-when="[{permission:'EditFormerPOSDetails', condition:document.status === 4 || disableEdit}]" ng-model="item.lot_number" ng-keydown="checkEnter($event)" ng-blur="validateLotNo(item)" ng-change="lotNoChanged(item)">
+                    <i ng-if="!disableEdit && (item.lot_type !== 0)" class="glyphicon glyphicon-search form-control-feedback" ng-click="lotNoLookup(item);"></i>
+                  </div>
+                </ng-form>
+              </div>
+            </div>
+            <div class="row form-group top-margin" ng-if="item.kit_type == 7">
+              <label class="col-xs-6 control-label" for="gift_card_number" data-translate="6036">Gift Card Number</label>
+              <div class="col-xs-6">
+                <input maxlength="100" id="gift_card_number" name="gift_card_number" class="form-control ng-pristine ng-valid" type="text" ng-model="item.gift_activation_code" ng-readonly="true" readonly="readonly">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xs-12" ng-show="activeSection['section'] == 'taxes'">
+          <div class="form-group top-margin10">
+            <div class="col-xs-12">
+              <div class="col-xs-12 control-label">
+                <p>
+                  <strong data-translate="7483">Tax Calculation</strong>
+                </p>
+              </div>
+              <div class="col-xs-6">
+                <label class="checkbox-container">
+                  <input id type="radio" class="large-input-field margin-right-5" ng-model="taxCalcMethod" value="auto">
+                  <span data-translate="1362"> Automatic </span>
+                </label>
+              </div>
+              <div class="col-xs-6">
+                <label class="checkbox-container">
+                  <input id type="radio" class="large-input-field margin-right-5" ng-model="taxCalcMethod" value="manual" data-resetvalue="auto" ng-disabled="disableManualTax">
+                  <span data-translate="3928"> Manual </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-12" ng-show="taxCalcMethod === 'auto'">
+            <div class="panel panel-default">
+              <div class="panel-heading">
+                <span data-translate="1362">Automatic</span>
+              </div>
+              <div class="panel-body top-margin">
+                <div class="form-group">
+                  <div class="col-xs-4 control-label">
+                    <p>
+                      <strong data-translate="2772">Tax Code</strong>
+                    </p>
+                  </div>
+                  <div class="col-xs-8" ng-if="taxCalcMethod === 'auto'">
+                    <select class="form-control" tabindex="17" id="item_tax_code" name="item_tax_code" ng-disabled="disableEdit ||  taxCalcMethod!=='auto' || permissionService.checkDeny('poschangeitemtaxcode')" ng-change="checkPermitemTaxCodeChange(1, '{{item.tax_code}}')" ng-model="item.tax_code" ng-options="t.taxcode as t.taxname for t in taxcodeList">
+                      <option value style="display: none" data-translate="1358">
+                        Select...
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-xs-8" ng-if="taxCalcMethod === 'manual'">
+                    <input id type="text" class="form-control" value="OVERRIDE" disabled="disabled">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="col-xs-4 control-label">
+                    <p>
+                      <strong data-translate="4852">Tax Code2</strong>
+                    </p>
+                  </div>
+                  <div class="col-xs-8" ng-if="taxCalcMethod === 'auto'">
+                    <select class="form-control" tabindex="18" id="item_tax_code2" name="item_tax_code2" ng-disabled="disableEdit ||  taxCalcMethod!=='auto' || permissionService.checkDeny('poschangeitemtaxcode') || (session.preferences.taxes_general_tax_method !== '3' && session.preferences.taxes_general_tax_method !== '4' && session.preferences.taxes_general_multi_tax_vat === 'False')" ng-change="checkPermitemTaxCodeChange(2, '{{item.tax_code2}}')" ng-model="item.tax_code2" ng-options="t.taxcode as t.taxname for t in taxcodeList">
+                      <option value style="display: none" data-translate="1358">
+                        Select...
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-xs-8" ng-if="taxCalcMethod === 'manual'">
+                    <input id type="text" class="form-control" value="OVERRIDE" disabled="disabled">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-12" ng-show="taxCalcMethod === 'manual'">
+            <div class="panel panel-default">
+              <div class="panel-heading">
+                <span data-translate="3928">Manual</span>
+              </div>
+              <div class="panel-body">
+                <div class="form-group">
+                  <div class="col-xs-12">
+                    <div class="col-xs-12 control-label">
+                      <p>
+                        <strong data-translate="7484">Tax type</strong>
+                      </p>
+                    </div>
+                    <div class="col-xs-6">
+                      <label class="checkbox-container">
+                        <input id type="radio" class="large-input-field margin-right-5" ng-model="taxType" value="amt" ng-disabled="taxCalcMethod!=='manual' || disableManualTax">
+                        <span data-translate="982"> Amount </span>
+                      </label>
+                    </div>
+                    <div class="col-xs-6">
+                      <label class="checkbox-container">
+                        <input id type="radio" class="large-input-field margin-right-5" ng-model="taxType" value="pct" ng-disabled="taxCalcMethod!=='manual' || disableManualTax">
+                        <span data-translate="6099"> Percentage </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <hr>
+                <div class="form-group">
+                  <div class="col-xs-6">
+                    <label class="col-xs-12 control-label" data-translate="721">Tax Amount</label>
+                    <div class="col-xs-12">
+                      <button ng-if="perm2poschangeitemtaxamount==='OVERRIDE'" type="tel" class="form-control btn btn-info" ng-disabled="taxType!=='amt' || taxCalcMethod!=='manual' || disableManualTax" title="Click Override" ng-click="overrideTrigger('poschangeitemtaxamount')">
+                        <span>{{item.tax_amount | tax}}</span>
+                      </button>
+                      <input ng-if="perm2poschangeitemtaxamount!=='OVERRIDE'" type="tel" tabindex="12" class="form-control" id="tax_amount" name data-currency-formatter="tax" numberonly ng-model="item.tax_amount" ng-disabled="taxType!=='amt' || taxCalcMethod!=='manual' || disableManualTax">
+                    </div>
+                  </div>
+                  <div class="col-xs-6">
+                    <label class="col-xs-12 control-label" data-translate="724">Tax 2 Amount
+                    </label>
+                    <div class="col-xs-12">
+                      <button ng-if="perm2poschangeitemtaxamount==='OVERRIDE'" type="tel" class="form-control btn btn-info" ng-disabled="taxType!=='amt' || taxCalcMethod!=='manual' || disableManualTax" title="Click Override" ng-click="overrideTrigger('poschangeitemtaxamount')">
+                        <span>{{item.tax2_amount | tax}}</span>
+                      </button>
+                      <input ng-if="perm2poschangeitemtaxamount!=='OVERRIDE'" type="tel" tabindex="12" class="form-control" id="tax2_amount" name data-currency-formatter="tax" numberonly ng-model="item.tax2_amount" ng-disabled="taxType!=='amt' || taxCalcMethod!=='manual' || disableManualTax">
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="col-xs-6">
+                    <label class="col-xs-12 control-label" data-translate="720">Tax %</label>
+                    <div class="col-xs-12">
+                      <button ng-if="perm2poschangeitemtaxamount==='OVERRIDE'" type="tel" class="form-control btn btn-info" ng-disabled="taxType!=='pct' || taxCalcMethod!=='manual' || disableManualTax" title="Click Override" ng-click="overrideTrigger('poschangeitemtaxamount')">
+                        <span>{{item.tax_percent | number:precision}}</span>
+                      </button>
+                      <input ng-if="perm2poschangeitemtaxamount!=='OVERRIDE'" type="tel" tabindex="12" class="form-control" id="tax_percent" name data-currency-formatter="number" numberonly ng-model="item.tax_percent" ng-disabled="taxType!=='pct' || taxCalcMethod!=='manual' || disableManualTax">
+                    </div>
+                  </div>
+                  <div class="col-xs-6">
+                    <label class="col-xs-12 control-label" data-translate="723">Tax 2%</label>
+                    <div class="col-xs-12">
+                      <button ng-if="perm2poschangeitemtaxamount==='OVERRIDE'" type="tel" class="form-control btn btn-info" ng-disabled="taxType!=='pct' || taxCalcMethod!=='manual' || disableManualTax" title="Click Override" ng-click="overrideTrigger('poschangeitemtaxamount')">
+                        <span>{{item.tax2_percent | number:precision}}</span>
+                      </button>
+                      <input ng-if="perm2poschangeitemtaxamount!=='OVERRIDE'" type="tel" tabindex="12" class="form-control" id="tax2_percent" name data-currency-formatter="number" numberonly ng-model="item.tax2_percent" ng-disabled="taxType!=='pct' || taxCalcMethod!=='manual' || disableManualTax">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xs-12" ng-show="((activeSection['section'] == 'discounts') && item.kit_type !== 7)">
+          <div class="lr-padding5" ng-if="(!isCustomerRequiredForDiscount||(isCustomerRequiredForDiscount&&document.bt_cuid.length>0))">
+            <div style="padding-bottom: 0.5em">
+              <div class="row top-margin">
+                <label class="col-xs-12 control-label"><span data-translate="1150">Discount Type</span></label>
+              </div>
+              <div class="row top-margin">
+                <div class="col-xs-12 no-padding btn-group btn-group-justified">
+                  <div class="col-xs-4">
+                    <button event-name="posItemDetailDiscountAmount" onclick="setTimeout(function(){document.getElementById('discountInput1').focus();document.getElementById('discountInput1').select()},100)" ng-click="changeDiscType('amt')" type="button" class="btn btn-info btn-block" ng-model="form.discountType" ng-disabled="(form.discountType === 'amt') || disableEditLimited || form.editOrderItem || (form.viewMode && !disableEdit)" data-collect-permission data-permission="EditFormerPOSDetails" data-apply-permission-when="[{permission:'EditFormerPOSDetails', condition:document.status === 4}]">
+                      <span data-translate="982">Amount</span>
+                    </button>
+                  </div>
+                  <div class="col-xs-4">
+                    <button event-name="posItemDetailDiscountPercent" onclick="setTimeout(function(){document.getElementById('discountInput2').focus();document.getElementById('discountInput2').select()},100)" ng-click="changeDiscType('pct')" type="button" class="btn btn-info btn-block" ng-model="form.discountType" ng-disabled="(form.discountType === 'pct') || disableEditLimited || form.editOrderItem || (form.viewMode && !disableEdit)" data-collect-permission data-permission="EditFormerPOSDetails" data-apply-permission-when="[{permission:'EditFormerPOSDetails', condition:document.status === 4}]">
+                      <span data-translate="3930">Percent</span>
+                    </button>
+                  </div>
+                  <div class="col-xs-4">
+                    <button event-name="posItemDetailPrice" onclick="setTimeout(function(){document.getElementById('discountInput1').focus();document.getElementById('discountInput1').select()},100)" ng-click="changeDiscType('price')" type="button" class="btn btn-info btn-block" ng-model="form.discountType" ng-disabled="(form.discountType === 'price') || disableEditLimited || form.editOrderItem || (form.viewMode && !disableEdit)" data-collect-permission data-permission="EditFormerPOSDetails" data-apply-permission-when="[{permission:'EditFormerPOSDetails', condition:document.status === 4}]">
+                      <span data-translate="773.1">Price</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row top-margin">
+              <label class="col-xs-7 control-label" data-translate="1933">Specify the amount of discount....</label>
+              <!--Discount input fields are shown conditionally using ng-show(don't remove),so at all times those input fields are present in DOM which are being used for automation testing. disableEditLimited || form.editOrderItem || form.viewMode -->
+              <div class="col-xs-5 top-padding15" ng-if="discAmtInput" ng-class="{'has-error' : (form.discountType==='price' && form.discountInput < 0)}">
+                <input type="tel" autofocus name="discountInput" id="discountInput1" class="form-control" numberonly min="0" ng-model="form.discountInput" data-currency-formatter data-permission-disabled="disableEditLimited || form.editOrderItem || (form.viewMode && !disableEdit)" data-collect-permission data-permission="GiveItemDiscount,EditFormerPOSDetails" data-apply-permission-when="[{permission:'EditFormerPOSDetails', condition:document.status === 4 || disableEdit}]">
+              </div>
+              <div class="col-xs-5 top-padding15" ng-if="!discAmtInput">
+                <input type="text" autofocus onclick="setTimeout(setSelectionRange(0, 9999),0);" name="discountInput" id="discountInput2" class="form-control" ng-model="form.discountInput" percent-field min="0" placeholder="{{ '5395' | translate }}" data-permission-disabled="disableEditLimited || form.editOrderItem || (form.viewMode && !disableEdit)" data-collect-permission data-permission="GiveItemDiscount,EditFormerPOSDetails" data-apply-permission-when="[{permission:'EditFormerPOSDetails', condition:document.status === 4 || disableEdit}]">
+              </div>
+            </div>
+
+            <div class="row top-margin10">
+              <label class="col-xs-7 top-margin" data-translate="716">Discount Reason</label>
+              <div class="col-xs-5">
+                <select ng-model="form.manual_disc_reason" ng-required="isDiscReasonReq && ((form.discountInput>0&&form.discountType!=='price')||(form.discountInput!==item.price&&form.discountType==='price'))" class="form-control" tabindex="14" id="discount_reason" name="discount_reason" data-permission-disabled="form.editOrderItem || form.viewMode || item.kit_flag == 5" data-collect-permission data-permission="GiveItemDiscount,EditFormerPOSDetails" data-apply-permission-when="[{permission:'EditFormerPOSDetails', condition:document.status === 4}]" ng-options="r.name as r.name for r in reasonList">
+                  <option value style="display: none" data-translate="1358">
+                    Select...
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row" ng-if="isCustomerRequiredForDiscount&&!document.bt_cuid.length">
+              <div class="col-xs-12">
+                <div class="well well-sm">
+                  <em data-translate="5729">A customer is required to perform manual
+                    discounts.</em>
+                </div>
+              </div>
+            </div>
+
+            <div class="row top-margin10 padding" style="background-color: #dddddd">
+              <div class="form-group">
+                <label class="col-xs-7 control-label" data-translate="715">Discount Amount</label>
+                <div class="col-xs-5 ng-binding form-control-static">
+                  {{ item.total_discount_amount|currency }}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-xs-7 control-label" data-translate="714">Discount %</label>
+                <div class="col-xs-5 ng-binding form-control-static">
+                  {{ item.total_discount_percent| number:precision }}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-xs-7 control-label" data-translate="1935">Price with Discount</label>
+                <div class="col-xs-5 ng-binding form-control-static">{{ item.price|price }}</div>
+              </div>
+              <div class="form-group">
+                <label class="col-xs-7 control-label" data-translate="716">Discount Reason</label>
+                <div class="col-xs-5 ng-binding form-control-static">
+                  {{ item.total_discount_reason }}
+                </div>
+              </div>
+              <div ng-hide="origSalePriceDisabled" ng-if="item.orig_sale_price" class="form-group">
+                <label class="col-xs-7 control-label" data-translate="4775">Original Sale Price</label>
+                <div class="col-xs-5 form-control-static">
+                  {{ item.orig_sale_price|price }}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="col-xs-5 col-xs-offset-7 no-padding top-margin10">
+                <button event-name="posItemSaleDiscountDetail" ng-click="showItemDiscount()" type="button" class="btn btn-info btn-block">
+                  <span data-translate="3931">Show Discount</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xs-12" ng-show="activeSection['section'] == 'shipping'">
+          <div class="row">
+            <div class="panel panel-default margin-5" ng-show="document.bt_first_name">
+              <div class="panel-heading lr-padding5 text-right col-xs-12">
+                <div class="col-xs-7">
+                  <span class="pull-left form-control-static" data-translate="1376">Bill to Customer</span>
+                </div>
+                <div class="col-xs-5">
+                  <div class="btn-group pull-right">
+                    <button event-name="expandBillToCust" tabindex="14" type="button" class="btn btn-info" id="billToButton" ng-click="$scope.isBillToExpanded = !$scope.isBillToExpanded">
+                      <span ng-if="!$scope.isBillToExpanded" class="glyphicon glyphicon-plus"></span>
+                      <span ng-if="$scope.isBillToExpanded" class="glyphicon glyphicon-minus"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="panel-body" ng-hide="$scope.isBillToExpanded">
+                <strong class="top-margin">{{document.bt_first_name}} {{document.bt_last_name}}</strong>
+              </div>
+              <div class="panel-body" ng-show="$scope.isBillToExpanded">
+                <div class="row">
+                  <label class="col-xs-6 top-margin" data-translate="637">First Name</label>
+                  <div class="col-xs-6 top-margin">
+                    <p>{{document.bt_first_name}}</p>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6" data-translate="636">Last Name</label>
+                  <div class="col-xs-6">
+                    <p>{{document.bt_last_name}}</p>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6" data-translate="536">Address 1</label>
+                  <div class="col-xs-6">
+                    <p>{{document.bt_address_line1}}</p>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6" data-translate="538">Address 2</label>
+                  <div class="col-xs-6">
+                    <p>{{document.bt_address_line2}}</p>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6" data-translate="541">Postal Code</label>
+                  <div class="col-xs-6">
+                    <p>{{document.bt_postal_code}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="top-margin">
+            <div class="panel panel-default">
+              <div class="panel-heading lr-padding5 text-right col-xs-12">
+                <div class="col-xs-7">
+                  <span class="pull-left form-control-static" data-translate="1377">
+                    Ship to Customer
+                  </span>
+                </div>
+                <div class="col-xs-5">
+                  <div class="pull-right btn-group-justified">
+                    <div class="btn-group">
+                      <button event-name="posItemDetailCustomerLookup" tabindex="14" type="button" class="btn btn-info" id="shippingCustomerLookupButton" data-permission="EditFormerPOSCustomer" data-collect-permission data-permission-disabled="form.viewMode || item.kit_flag == 5 || disableEdit" data-apply-permission-when="[{permission:'EditFormerPOSCustomer', condition:document.status === 4 || disableEdit}]" ng-click="shippingCustomer()">
+                        <span class="glyphicon glyphicon-search"></span>
+                      </button>
+                    </div>
+                    <div class="btn-group">
+                      <button event-name="posItemDetailShippingAddressLookup" tabindex="14" type="button" class="btn btn-info" id="shippingAddressLookupButton" data-permission="EditFormerPOSCustomer" data-collect-permission data-permission-disabled="form.viewMode || item.kit_flag == 5 || !item.st_cuid" data-apply-permission-when="[{permission:'EditFormerPOSCustomer', condition:document.status === 4 || disableEdit}]" ng-click="shippingAddress()">
+                        <span class="glyphicon glyphicon-edit"></span>
+                      </button>
+                    </div>
+                    <div class="btn-group">
+                      <button event-name="posItemDetailShippingRemove" tabindex="15" type="button" class="btn btn-info" id="itemShippingAddressRemoveBtn" data-permission="EditFormerPOSCustomer" data-collect-permission data-permission-disabled="form.viewMode || item.kit_flag == 5 || !item.st_cuid || disableEdit" data-apply-permission-when="[{permission:'EditFormerPOSCustomer', condition:document.status === 4 || disableEdit}]" ng-click="removeShipToCustomer()">
+                        <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="row">
+                  <label class="col-xs-6 control-label top-margin" data-translate="637">First Name</label>
+                  <div class="col-xs-6 top-margin">
+                    <input tabindex="5" type="text" id="st_first_name" name="st_first_name" class="form-control ng-isolate-scope ng-pristine ng-valid" data-permission="EditFormerPOSCustomer" data-collect-permission data-permission-disabled="form.viewMode || item.kit_flag == 5" data-apply-permission-when="[{permission:'EditFormerPOSCustomer', condition:document.status === 4}]" ng-model="item.st_first_name">
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label" data-translate="636">Last Name</label>
+                  <div class="col-xs-6">
+                    <input tabindex="6" type="text" class="form-control ng-isolate-scope ng-pristine ng-valid" id="st_last_name" name="st_last_name" data-permission="EditFormerPOSCustomer" data-collect-permission data-permission-disabled="form.viewMode || item.kit_flag == 5" data-apply-permission-when="[{permission:'EditFormerPOSCustomer', condition:document.status === 4}]" ng-model="item.st_last_name">
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label" data-translate="536">Address 1</label>
+                  <div class="col-xs-6">
+                    <input tabindex="7" type="text" class="form-control ng-isolate-scope ng-pristine ng-valid" id="st_address_line1" name="st_address_line1" data-permission="EditFormerPOSCustomer" data-collect-permission data-permission-disabled="form.viewMode || item.kit_flag == 5" data-apply-permission-when="[{permission:'EditFormerPOSCustomer', condition:document.status === 4}]" ng-model="item.st_address_line1">
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label" data-translate="538">Address 2</label>
+                  <div class="col-xs-6">
+                    <input tabindex="8" type="text" class="form-control ng-isolate-scope ng-pristine ng-valid" id="st_address_line2" name="st_address_line2" data-permission="EditFormerPOSCustomer" data-collect-permission data-permission-disabled="form.viewMode || item.kit_flag == 5" data-apply-permission-when="[{permission:'EditFormerPOSCustomer', condition:document.status === 4}]" ng-model="item.st_address_line2">
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label" data-translate="541">Postal Code</label>
+                  <div class="col-xs-6">
+                    <input tabindex="9" type="tel" class="form-control ng-isolate-scope ng-pristine ng-valid" id="st_postal_code" name="st_postal_code" data-permission="EditFormerPOSCustomer" data-collect-permission data-permission-disabled="form.viewMode || item.kit_flag == 5" data-apply-permission-when="[{permission:'EditFormerPOSCustomer', condition:document.status === 4}]" ng-model="item.st_postal_code">
+                  </div>
+                </div>
+                <div class="row col-xs-6 col-xs-offset-6 top-margin" ng-show="document.bt_first_name">
+                  <button ng-click="sameAsBilling(document.bt_cuid)" ng-disabled="form.viewMode || ((document.bt_cuid === item.st_cuid) && (document.bt_first_name === item.st_first_name) && (document.bt_last_name === item.st_last_name) && (document.bt_address_line1 === item.st_address_line1) && (document.bt_address_line2 === item.st_address_line2) && (document.bt_postal_code === item.st_postal_code))" class="btn col-xs-12 btn-info" id="sameAsBillingButton" name="sameAsBillingButton">
+                    <span data-translate="7699">Same as Billing</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="top-margin">
+            <div class="panel panel-default">
+              <div class="panel-heading lr-padding10 col-xs-12">
+                <span class="pull-left" style="line-height: 2" data-translate="1378">Shipping Details</span>
+              </div>
+              <div class="panel-body">
+                <div class="row">
+                  <label class="col-xs-6 control-label top-margin" for="so_number" data-translate="860">SO Number</label>
+                  <div class="col-xs-6 top-margin">
+                    <input type="text" tabindex="10" class="form-control ng-pristine ng-valid" id="so_number" name="so_number" ng-disabled="document.status === 4 || item.kit_flag == 5" data-format-decimal="0" ng-model="item.so_number">
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label" for="shipping_perc" data-translate="863">Shipping Amount</label>
+                  <div class="col-xs-6">
+                    <input tabindex="11" type="text" class="form-control" id="shipping_perc" name="shipping_perc" data-currency-formatter="currency" numberonly ng-disabled="disableEdit" ng-model="item.shipping_amt">
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6" data-translate="861">Shipping Method</label>
+                  <div class="col-xs-6">
+                    <select tabindex="12" class="form-control ng-pristine ng-valid" id="ship_method" name="ship_method" ng-disabled="disableEdit" ng-model="item.ship_method_sid" ng-options="sm.sid as sm.method for sm in shipMethods">
+                      <option value style="display: none" data-translate="1358" class>
+                        Select...
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6" data-translate="862">Tracking No.</label>
+                  <div class="col-xs-6">
+                    <input tabindex="13" type="text" class="form-control ng-isolate-scope ng-pristine ng-valid" id="tracking_number" name="tracking_number" data-permission="EditFormerPOSTrackingNumber" data-collect-permission data-permission-disabled="form.viewMode || item.kit_flag == 5" data-apply-permission-when="[{permission:'EditFormerPOSTrackingNo', condition:document.status === 4}]" ng-model="item.tracking_number">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xs-12" ng-show="activeSection['section'] == 'associate'">
+          <div class="panel top-margin panel-default">
+            <div class="panel-heading text-center col-xs-12">
+              <div class="col-xs-2 col-xs-offset-2 no-padding">
+                <div class="btn-group btn-group-justified">
+                  <button event-name="prevAssociate" tabindex="14" type="button" class="btn btn-info col-xs-12" id="prevAssociate" style="font-size: 10px; font-weight: 400" ng-disabled="itemAssociateNumber === 1" ng-click="prevAssociate()">
+                    <span style="right:5px" class="glyphicon glyphicon-arrow-left"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="col-xs-4 text-center top-margin">
+                <span style="right:5px" data-translate="699">Associate</span> {{itemAssociateNumber}}
+              </div>
+              <div class="col-xs-2 no-padding">
+                <div class="btn-group btn-group-justified">
+                  <button event-name="nextAssociate" tabindex="14" type="button" class="btn btn-info col-xs-12" id="nextAssociate" style="font-size: 10px; font-weight: 400" ng-disabled="itemAssociateNumber === 5" ng-click="nextAssociate()">
+                    <span style="right:5px" class="glyphicon glyphicon-arrow-right"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div ng-show="itemAssociateNumber === 1">
+                <div class="col-xs-12">
+                  <div class="input-group row top-margin">
+                    <select ng-show="!lookupEmployee1" id="employee1_sid" name="employee1_sid" tabindex="22" class="form-control" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" ng-change="detectDuplicateAssociates(item.employee1_sid, 0)" ng-model="item.employee1_sid" ng-options="associate.value as associate.name for associate in associateList">
+                      <option value style="display: none" data-translate="1358">
+                        Select...
+                      </option>
+                    </select>
+
+                    <input ng-show="lookupEmployee1" ng-model="associate1" type="text" id="employee1_login_name_lookup" name="employee1_login_name_lookup" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" class="form-control" tabindex="21" uib-typeahead="associate.value as associate.name for associate in associateList | filter:$viewValue | limitTo:8" typeahead-on-select="employeeSelect(1,$item)">
+                    <div class="input-group-btn">
+                      <button type="button" class="btn btn-primary" data-toggle="dropdown" aria-haspopup="true" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||(document.status === 4)||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" aria-expanded="false" ng-click="lookupEmployee1=true">
+                        <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label top-margin" for="activity1_percent"><span class="pull-right" data-translate="701">Associate 1 Act %</span></label>
+                  <div class="col-xs-4 top-margin">
+                    <input tabindex="6" type="text" class="form-control ng-pristine ng-valid" id="activity1_percent" name="activity_percent" data-currency-formatter="number" ng-disabled="item.employee1_sid === ''||disableAssociate" ng-change="updateCommisionAmount('commission_amount', item.activity_percent)" ng-model="item.activity_percent">
+                  </div>
+                  <div class="col-xs-2 top-margin">
+                    <button event-name="removeAssociate1" type="button" class="btn btn-info col-xs-12" ng-disabled="form.viewMode || item.employee1_sid === '' || item.activity_percent>0" ng-click="removeAssociate(1)">
+                      <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div ng-show="itemAssociateNumber === 2">
+                <div class="col-xs-12">
+                  <div class="input-group row top-margin">
+                    <select ng-show="!lookupEmployee2" id="employee2_sid" name="employee2_sid" tabindex="22" class="form-control" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" ng-change="detectDuplicateAssociates(item.employee2_sid, 0)" ng-model="item.employee2_sid" ng-options="associate.value as associate.name for associate in associateList">
+                      <option value style="display: none" data-translate="1358">
+                        Select...
+                      </option>
+                    </select>
+
+                    <input ng-show="lookupEmployee2" ng-model="associate2" type="text" id="employee2_login_name_lookup" name="employee2_login_name_lookup" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" class="form-control" tabindex="22" uib-typeahead="associate.value as associate.name for associate in associateList | filter:$viewValue | limitTo:8" typeahead-on-select="employeeSelect(2,$item)">
+                    <div class="input-group-btn">
+                      <button type="button" class="btn btn-primary" data-toggle="dropdown" aria-haspopup="true" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||(document.status === 4)||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" aria-expanded="false" ng-click="lookupEmployee2=true">
+                        <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label top-margin" for="activity2_percent"><span class="pull-right" data-translate="703">Associate 2 Act %</span></label>
+                  <div class="col-xs-4 top-margin">
+                    <input tabindex="6" type="text" class="form-control ng-pristine ng-valid" id="activity2_percent" name="activity_percent" data-currency-formatter="number" ng-disabled="item.employee2_sid === ''||disableAssociate" ng-change="updateCommisionAmount('commission_amount', item.activity_percent)" ng-model="item.activity_percent">
+                  </div>
+                  <div class="col-xs-2 top-margin">
+                    <button event-name="removeAssociate2" type="button" class="btn btn-info col-xs-12" ng-disabled="form.viewMode || item.employee2_sid === '' || item.activity_percent>0" ng-click="removeAssociate(2)">
+                      <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div ng-show="itemAssociateNumber === 3">
+                <div class="col-xs-12">
+                  <div class="input-group row top-margin">
+                    <select ng-show="!lookupEmployee3" id="employee3_sid" name="employee3_sid" tabindex="22" class="form-control" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" ng-change="detectDuplicateAssociates(item.employee3_sid, 0)" ng-model="item.employee3_sid" ng-options="associate.value as associate.name for associate in associateList">
+                      <option value style="display: none" data-translate="1358">
+                        Select...
+                      </option>
+                    </select>
+
+                    <input ng-show="lookupEmployee3" ng-model="associate3" type="text" id="employee3_login_name_lookup" name="employee3_login_name_lookup" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" class="form-control" tabindex="23" uib-typeahead="associate.value as associate.name for associate in associateList | filter:$viewValue | limitTo:8" typeahead-on-select="employeeSelect(3,$item)">
+                    <div class="input-group-btn">
+                      <button type="button" class="btn btn-primary" data-toggle="dropdown" aria-haspopup="true" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||(document.status === 4)||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" aria-expanded="false" ng-click="lookupEmployee3=true">
+                        <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label top-margin" for="activity3_percent"><span class="pull-right" data-translate="705">Associate 3 Act %</span></label>
+                  <div class="col-xs-4 top-margin">
+                    <input tabindex="6" type="text" class="form-control ng-pristine ng-valid" id="activity3_percent" name="activity_percent" data-currency-formatter="number" ng-disabled="item.employee3_sid === ''||disableAssociate" ng-change="updateCommisionAmount('commission_amount', item.activity_percent)" ng-model="item.activity_percent">
+                  </div>
+                  <div class="col-xs-2 top-margin">
+                    <button event-name="removeAssociate3" type="button" class="btn btn-info col-xs-12" ng-disabled="form.viewMode || item.employee3_sid === '' || item.activity_percent>0" ng-click="removeAssociate(3)">
+                      <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div ng-show="itemAssociateNumber === 4">
+                <div class="col-xs-12">
+                  <div class="input-group row top-margin">
+                    <select ng-show="!lookupEmployee4" id="employee4_sid" name="employee4_sid" tabindex="22" class="form-control" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" ng-change="detectDuplicateAssociates(item.employee4_sid, 0)" ng-model="item.employee4_sid" ng-options="associate.value as associate.name for associate in associateList">
+                      <option value style="display: none" data-translate="1358">
+                        Select...
+                      </option>
+                    </select>
+
+                    <input ng-show="lookupEmployee4" ng-model="associate4" type="text" id="employee4_login_name_lookup" name="employee4_login_name_lookup" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" class="form-control" tabindex="24" uib-typeahead="associate.value as associate.name for associate in associateList | filter:$viewValue | limitTo:8" typeahead-on-select="employeeSelect(4,$item)">
+                    <div class="input-group-btn">
+                      <button type="button" class="btn btn-primary" data-toggle="dropdown" aria-haspopup="true" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||(document.status === 4)||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" aria-expanded="false" ng-click="lookupEmployee4=true">
+                        <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label top-margin" for="activity4_percent"><span class="pull-right" data-translate="707">Associate 4 Act %</span></label>
+                  <div class="col-xs-4 top-margin">
+                    <input tabindex="6" type="text" class="form-control ng-pristine ng-valid" id="activity4_percent" name="activity_percent" data-currency-formatter="number" ng-disabled="item.employee4_sid === ''||disableAssociate" ng-change="updateCommisionAmount('commission_amount', item.activity_percent)" ng-model="item.activity_percent">
+                  </div>
+                  <div class="col-xs-2 top-margin">
+                    <button event-name="removeAssociate4" type="button" class="btn btn-info col-xs-12" ng-disabled="form.viewMode || item.employee4_sid === '' || item.activity_percent>0" ng-click="removeAssociate(4)">
+                      <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div ng-show="itemAssociateNumber === 5">
+                <div class="col-xs-12">
+                  <div class="input-group row top-margin">
+                    <select ng-show="!lookupEmployee5" id="employee5_sid" name="employee5_sid" tabindex="22" class="form-control" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" ng-change="detectDuplicateAssociates(item.employee5_sid, 0)" ng-model="item.employee5_sid" ng-options="associate.value as associate.name for associate in associateList">
+                      <option value style="display: none" data-translate="1358">
+                        Select...
+                      </option>
+                    </select>
+
+                    <input ng-show="lookupEmployee5" ng-model="associate5" type="text" id="employee5_login_name_lookup" name="employee5_login_name_lookup" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" class="form-control" tabindex="25" uib-typeahead="associate.value as associate.name for associate in associateList | filter:$viewValue | limitTo:8" typeahead-on-select="employeeSelect(5,$item)">
+                    <div class="input-group-btn">
+                      <button type="button" class="btn btn-primary" data-toggle="dropdown" aria-haspopup="true" data-permission="EditFormerPOSAssociate,PosChangeAssociate" data-permission-disabled="form.viewMode||(document.status === 4)||disableAssociate" data-apply-permission-when="[{permission:'EditFormerPOSAssociate', condition:document.status === 4},{permission:'PosChangeAssociate', condition:true}]" aria-expanded="false" ng-click="lookupEmployee5=true">
+                        <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="row top-margin">
+                  <label class="col-xs-6 control-label top-margin" for="activity5_percent"><span class="pull-right" data-translate="709">Associate 5 Act %</span></label>
+                  <div class="col-xs-4 top-margin">
+                    <input tabindex="6" type="text" class="form-control ng-pristine ng-valid" id="activity5_percent" name="activity_percent" data-currency-formatter="number" ng-disabled="item.employee5_sid === ''||disableAssociate" ng-change="updateCommisionAmount('commission_amount', item.activity_percent)" ng-model="item.activity_percent">
+                  </div>
+                  <div class="col-xs-2 top-margin">
+                    <button event-name="removeAssociate5" type="button" class="btn btn-info col-xs-12" ng-disabled="form.viewMode || item.employee5_sid === '' || item.activity_percent>0" ng-click="removeAssociate(5)">
+                      <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row top-margin25">
+            <div class="col-xs-12">
+              <div class="panel panel-default">
+                <div class="panel-heading">
+                  <span data-translate="1380">Commission Details</span>
+                </div>
+                <div class="panel-body">
+                  <div class="row">
+                    <label class="col-xs-6 control-label" for="spif" data-translate="873">SPIF</label>
+                    <div class="col-xs-6">
+                      <input tabindex="16" type="text" class="form-control ng-pristine ng-valid" id="spif" name="spif" data-format-decimal="0" ng-disabled="document.status === 4 || item.kit_flag == 5" ng-model="item.spif">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xs-12" ng-show="activeSection['section'] == 'notes'">
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-xs-12">
+                <select class="form-control" ng-change="portraitSetItemNote()" ng-model="portraitNotes.SelectedNote">
+                  <option value default selected="selected" data-translate="805">
+                    Select
+                  </option>
+                  <option value="1">
+                    <span data-translate="1381">Item Note 1</span>
+                    {{hasNote1}}
+                  </option>
+                  <option value="2">
+                    <span data-translate="1382">Item Note 2</span>
+                    {{hasNote2}}
+                  </option>
+                  <option value="3">
+                    <span data-translate="1383">Item Note 3</span>
+                    {{hasNote3}}
+                  </option>
+                  <option value="4">
+                    <span data-translate="1384">Item Note 4</span>
+                    {{hasNote4}}
+                  </option>
+                  <option value="5">
+                    <span data-translate="1385">Item Note 5</span>
+                    {{hasNote5}}
+                  </option>
+                  <option value="6">
+                    <span data-translate="1386">Item Note 6</span>
+                    {{hasNote6}}
+                  </option>
+                  <option value="7">
+                    <span data-translate="1387">Item Note 7</span>
+                    {{hasNote7}}
+                  </option>
+                  <option value="8">
+                    <span data-translate="1388">Item Note 8</span>
+                    {{hasNote8}}
+                  </option>
+                  <option value="9">
+                    <span data-translate="1389">Item Note 9</span>
+                    {{hasNote9}}
+                  </option>
+                  <option value="10">
+                    <span data-translate="1390">Item Note 10</span>
+                    {{hasNote10}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="row top-margin">
+              <div class="col-xs-12">
+                <textarea tabindex="15" id="itemNoteEditor" name="itemNoteEditor" rows="10" class="form-control ng-pristine ng-valid" ui-event="{ blur : 'saveThisNote();'}" data-permission="EditFormerPOSDetails,PosEditItemNotes" data-apply-permission-when="[{permission:'EditFormerPOSDetails', condition:document.status === 4},{permission:'PosEditItemNotes', condition:document.status !== 4}]" ng-model="form.notedetails"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xs-12" ng-show="activeSection['section'] == 'ohQty'">
+          <!--<div class="row top-margin">
+              <button event-name="posItemDetailItemLookup" id="itemLookupButton" type="button" class="btn btn-info" ng-click="isItemAtOtherStores()"><span data-translate="876">Lookup</span></button>
+            </div>-->
+          <div class="row">
+            <table class="table table-striped" id="ohqResults">
+              <thead>
+              <tr>
+                <th style="background-color: #f2f2f2" class="col-xs-1 ng-scope" data-translate="764">
+                  Qty
+                </th>
+                <th style="border-right: 1px solid #cbcbcb" class="col-xs-4 text-left ng-scope" data-translate="1391">
+                  Store
+                </th>
+                <th class="col-xs-7 text-left ng-scope" data-translate="1392">
+                  Address
+                </th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr ng-repeat="thisStore in storeList | filter: filterOutPosOHQty">
+                <td style="color: green; background-color: #f2f2f2; font-weight: bold" class="col-xs-1 text-center ng-binding">
+                  {{thisStore.quantity}}
+                </td>
+                <td style="border-right: 1px solid #cbcbcb" class="col-xs-4 ng-binding">
+                  {{thisStore.store_name}}&nbsp;
+                </td>
+                <td class="col-xs-7 ng-binding">
+                  {{thisStore.address}}&nbsp;
+                </td>
+              </tr>
+              <tr ng-repeat="thisStore2 in storeList | filter: filterOutNullOHQty">
+                <td style="background-color: #f2f2f2" class="col-xs-1 text-center ng-binding">
+                  {{thisStore2.quantity}}
+                </td>
+                <td style="border-right: 1px solid #cbcbcb" class="col-xs-4 ng-binding">
+                  {{thisStore2.store_name}}&nbsp;
+                </td>
+                <td class="col-xs-7 ng-binding">
+                  {{thisStore2.address}}&nbsp;
+                </td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="btn-group btn-group-justified">
+            <div class="btn-group" ng-hide="form.viewMode">
+              <button event-name="posItemDetailOk" type="button" tabindex="50" id="okButton" class="btn btn-lg btn-default" ng-disabled="!okToSave('OK') || sernoFocus" ng-click="saveDetails(true,true)">
+                <span data-translate="1.1" class="ng-scope">Ok</span>
+              </button>
+            </div>
+            <div class="btn-group" ng-hide="form.viewMode">
+              <button event-name="posItemDetailApply" type="button" tabindex="51" id="applyButton" class="btn btn-lg btn-default" ng-disabled="!okToSave('Apply') || sernoFocus" ng-click="saveDetails(false,true)">
+                <span data-translate="1.3" class="ng-scope">Apply</span>
+              </button>
+            </div>
+            <div class="btn-group">
+              <button event-name="posItemDetailCancel" type="button" tabindex="52" id="itemDetailsCancelButton" ng-disabled="sernoFocus" class="btn btn-lg btn-default" ng-click="cancel()">
+                <span data-translate="1.2" class="ng-scope">Cancel</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

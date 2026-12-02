@@ -1,0 +1,282 @@
+<h1><code ng:non-bindable="">CustomerModel</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.models</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-models-customermodel-page"><p>Business Object that handles CRUD operations on server side Customer.<br />
+In addition it contains convenience methods for accessing child Business Objects.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js"> ModelService.get(&#39;Customer&#39;).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Getting specific Customer requires parameters including the sid<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Customer&#39;,{sid:#######}).then(function(data){
+   console.log(data[0]);
+ });
+</code></pre>
+<p>Also supports filters and specifying requested columns.<br /></p>
+<pre><code class="lang-js"> ModelService.get(&#39;Customer&#39;,{cols:&#39;*&#39;,filter:&#39;field,eq,value&#39;}).then(function(data){
+   console.log(data[0])
+ });
+</code></pre>
+</div></div>
+<h2 id="dependencies">Dependencies</h2>
+<ul class="dependencies"><li><code ng:non-bindable=""><a href="#/api/prismApp.common.models.BaseModel">BaseModel</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.ModelService">ModelService</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/prismApp.common.services.PrismUtilities">PrismUtilities</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$http">$http</a></code>
+</li>
+<li><code ng:non-bindable=""><a href="#/api/ng.$q">$q</a></code>
+</li>
+</ul>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_addaddress">addAddress(address)</h3>
+<div class="addaddress"><div class="customermodel-addaddress-page"><p>Adds a new address for the customer. Generating an HTTP POST request to the endpoint /customer/:sid/address<br /></p>
+<h4 id="methods_addaddress_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+    var newCust = data;&lt;br /&gt;
+    var newAdd = ModelService.create(&#39;Address&#39;);&lt;br /&gt;
+    newAdd.field = value;&lt;br /&gt;
+    newCust.addAddress(newAdd);&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_addaddress_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>address</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="customermodel-addaddress-page"><ul>
+<li>Address model object to be added</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_addaddress_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-addaddress-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_addemail">addEmail()</h3>
+<div class="addemail"><div class="customermodel-addemail-page"><p>Adds a new email for the customer. Generating an HTTP POST request to the endpoint /customer/:sid/email<br /></p>
+<h4 id="methods_addemail_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   var newCust = data;&lt;br /&gt;
+   var newEml = ModelService.create(&#39;Email&#39;);&lt;br /&gt;
+   newEml.field = value;&lt;br /&gt;
+   newCust.addPhone(newEml);&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_addemail_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-addemail-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_addphone">addPhone(phone)</h3>
+<div class="addphone"><div class="customermodel-addphone-page"><p>Adds a new phone for the customer. Generating an HTTP POST request to the endpoint /customer/:sid/phone<br /></p>
+<h4 id="methods_addphone_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   var newCust = data;&lt;br /&gt;
+   var newPhn = ModelService.create(&#39;Phone&#39;);&lt;br /&gt;
+   newPhn.field = value;&lt;br /&gt;
+   newCust.addPhone(newPhn);&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_addphone_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>phone</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="customermodel-addphone-page"><ul>
+<li>Phone model object to be added</li>
+</ul>
+</div></td></tr></tbody></table><h5 id="methods_addphone_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-addphone-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_centralcreditbalalanceispositive">centralCreditBalalanceIsPositive()</h3>
+<div class="centralcreditbalalanceispositive"><div class="customermodel-centralcreditbalalanceispositive-page"><p>Checks central credit balance of the requested customer and provides a boolean value in the<br />
+promise resolution. This function uses the CentralCreditCustomerHasPositiveBalance RPC call.<br /></p>
+<h4 id="methods_centralcreditbalalanceispositive_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   var newCust = data;&lt;br /&gt;
+   var isPositive = newCust.centralCreditBalalanceIsPositive(params);&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_centralcreditbalalanceispositive_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-centralcreditbalalanceispositive-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_centralcreditbalalanceispositive">centralCreditBalalanceIsPositive()</h3>
+<div class="centralcreditbalalanceispositive"><div class="customermodel-centralcreditbalalanceispositive-page"><p>Checks central credit balance of the requested customer and provides a boolean value in the<br />
+promise resolution. This function uses the CentralCreditCustomerHasPositiveBalance RPC call.<br /></p>
+<h4 id="methods_centralcreditbalalanceispositive_usage-example">Usage Example</h4>
+<pre><code class="lang-js">           // get specific Customer
+                       ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+               var newCust = data;&lt;br /&gt;
+               var isPositive = newCust.centralCreditBalalanceIsPositive(params);&lt;br /&gt;
+            });
+</code></pre>
+</div><h5 id="methods_centralcreditbalalanceispositive_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-centralcreditbalalanceispositive-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_centralcreditbalance">centralCreditBalance()</h3>
+<div class="centralcreditbalance"><div class="customermodel-centralcreditbalance-page"><p>Gets the central credit balance of the requested customer or credit ID. If a credit ID is supplied<br />
+this function uses the CentralCreditGetValueByID RPC call. If no credit ID is supplied the SID of<br />
+the current customer is used and this function uses the CentralCreditGetBalanceByCustomer RPC call.<br />
+This function requires that the current user have the appropriate permission.<br /></p>
+<h4 id="methods_centralcreditbalance_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   var newCust = data;&lt;br /&gt;
+   newCust.centralCreditBalance(params);&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_centralcreditbalance_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-centralcreditbalance-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_centralcreditbalance">centralCreditBalance()</h3>
+<div class="centralcreditbalance"><div class="customermodel-centralcreditbalance-page"><p>Gets the central credit balance of the requested customer or credit ID. If a credit ID is supplied<br />
+this function uses the CentralCreditGetValueByID RPC call. If no credit ID is supplied the SID of<br />
+the current customer is used and this function uses the CentralCreditGetBalanceByCustomer RPC call.<br />
+This function requires that the current user have the appropriate permission.<br /></p>
+<h4 id="methods_centralcreditbalance_usage-example">Usage Example</h4>
+<pre><code class="lang-js">           // get specific Customer
+           ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+             var newCust = data;&lt;br /&gt;
+             newCust.centralCreditBalance(params);&lt;br /&gt;
+          });
+</code></pre>
+</div><h5 id="methods_centralcreditbalance_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-centralcreditbalance-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_copycustomerfromcentral">copyCustomerFromCentral(customerID)</h3>
+<div class="copycustomerfromcentral"><div class="customermodel-copycustomerfromcentral-page"><p>Retrieves customer information from the Central server and places it in the local database.<br />
+Uses the CentralCopyCustomerFromCentral RPC call.<br /></p>
+<h4 id="methods_copycustomerfromcentral_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   var newCust = data;&lt;br /&gt;
+   newCust.copyCustomerFromCentral(&#39;123456789&#39;);&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_copycustomerfromcentral_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>customerID</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="customermodel-copycustomerfromcentral-page"><p>customer sid of the customer to copy from Centrals. If not provided, the
+current customer sid will be used.</p>
+</div></td></tr></tbody></table><h5 id="methods_copycustomerfromcentral_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-copycustomerfromcentral-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_copycustomerfromcentral">copyCustomerFromCentral(customerID)</h3>
+<div class="copycustomerfromcentral"><div class="customermodel-copycustomerfromcentral-page"><p>Retrieves customer information from the Central server and places it in the local database.<br />
+Uses the CentralCopyCustomerFromCentral RPC call.<br /></p>
+<h4 id="methods_copycustomerfromcentral_usage-example">Usage Example</h4>
+<pre><code class="lang-js">           // get specific Customer
+           CustomerApi.get(sid}).then(function(data){
+             var newCust = data;&lt;br /&gt;
+             CustomerApi.copyCustomerFromCentral(sid, newCust);&lt;br /&gt;
+            });
+</code></pre>
+</div><h5 id="methods_copycustomerfromcentral_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>customerID</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="customermodel-copycustomerfromcentral-page"><p>customer sid of the customer to copy from Centrals. If not provided, the
+current customer sid will be used.</p>
+</div></td></tr></tbody></table><h5 id="methods_copycustomerfromcentral_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-copycustomerfromcentral-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_copycustomertocentral">copyCustomerToCentral(customerSid)</h3>
+<div class="copycustomertocentral"><div class="customermodel-copycustomertocentral-page"><p>Transmits the indicated customer from the local Prism database up to Centrals.<br />
+Uses the CentralCopyCustomerToCentral RPC call.<br /></p>
+<h4 id="methods_copycustomertocentral_usage-example">Usage Example</h4>
+<pre><code class="lang-js">           // get specific Customer
+           CustomerApi.get(sid}).then(function(data){
+             var newCust = data;&lt;br /&gt;
+             CustomerApi.copyCustomerToCentral(sid);&lt;br /&gt;
+            });
+</code></pre>
+</div><h5 id="methods_copycustomertocentral_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>customerSid</td><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="customermodel-copycustomertocentral-page"><p>customer sid of the customer to copy to Centrals. If not provided, the
+current customer sid will be used.</p>
+</div></td></tr></tbody></table><h5 id="methods_copycustomertocentral_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-copycustomertocentral-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_fullname">fullName()</h3>
+<div class="fullname"><div class="customermodel-fullname-page"><p>Concatenating the customers first and last names together.<br /></p>
+<h4 id="methods_fullname_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   var newCust = data;&lt;br /&gt;
+   var fullname = newCust.fullname();&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_fullname_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">string</a></td><td><div class="customermodel-fullname-page"><p>Customers fullname string.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getaddresses">getAddresses(params)</h3>
+<div class="getaddresses"><div class="customermodel-getaddresses-page"><p>Retrieve the all addresses for the customer. Generating an HTTP GET request to the endpoint /customer/:sid/address<br /></p>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+    var addresses = test.getAddresses(params);&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_getaddresses_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="customermodel-getaddresses-page"><p>object literal of filtering parameters <code>{ filter: &#39;active,eq,true&#39;, sort: &#39;field1, field2&#39; }</code></p>
+</div></td></tr></tbody></table><h5 id="methods_getaddresses_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-getaddresses-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getemails">getEmails(params)</h3>
+<div class="getemails"><div class="customermodel-getemails-page"><p>Retrieve the all emails for the customer. Generating an HTTP GET request to the endpoint /customer/:sid/email<br /></p>
+<h4 id="methods_getemails_usage-example">Usage Example</h4>
+<pre><code class="lang-js"> // get specific Customer
+ ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+     var emails = test.getEmails(params);&lt;br /&gt;
+ });
+</code></pre>
+</div><h5 id="methods_getemails_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="customermodel-getemails-page"><p>object literal of filtering parameters <code>{ filter: &#39;active,eq,true&#39;, sort: &#39;field1, field2&#39; }</code></p>
+</div></td></tr></tbody></table><h5 id="methods_getemails_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-getemails-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getphones">getPhones(params)</h3>
+<div class="getphones"><div class="customermodel-getphones-page"><p>Retrieve the all phones for the customer. Generating an HTTP GET request to the endpoint /customer/:sid/phone<br /></p>
+<h4 id="methods_getphones_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   var phones = test.getPhones(params);&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_getphones_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>params</td><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="customermodel-getphones-page"><p>object literal of filtering parameters <code>{ filter: &#39;active,eq,true&#39;, sort: &#39;field1, field2&#39; }</code></p>
+</div></td></tr></tbody></table><h5 id="methods_getphones_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-getphones-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_insert">insert()</h3>
+<div class="insert"><div class="customermodel-insert-page"><p>Inserts the current instance of CustomerModel to the server. Generating an HTTP POST request to the endpoint /customer/<br /></p>
+<h4 id="methods_insert_usage-example">Usage Example</h4>
+<pre><code class="lang-js">var test = ModelService.create(&#39;Customer&#39;); // create new instance of the model object
+test.insert(); // run insert function on created model object
+</code></pre>
+</div><h5 id="methods_insert_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-insert-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_remove">remove()</h3>
+<div class="remove"><div class="customermodel-remove-page"><p>Removes the current instance of CustomerModel from the server. Generating an HTTP DELETE request to the endpoint /customer/:sid<br /></p>
+<h4 id="methods_remove_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+    var test = data[0];
+    test.remove();
+});
+</code></pre>
+</div><h5 id="methods_remove_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-remove-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_save">save()</h3>
+<div class="save"><div class="customermodel-save-page"><p>Saves the current instance of CustomerModel to the server. Generating an HTTP PUT request to the endpoint /customer/:sid<br /></p>
+<h4 id="methods_save_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;,cols:&#39;*&#39;}).then(function(data){
+  var test = data[0]; // assign returned data to variable
+  test.field = &#39;value&#39;;// change value in returned data
+  test.save(); // run function on variable
+});
+</code></pre>
+</div><h5 id="methods_save_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-save-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_toggleactive">toggleActive()</h3>
+<div class="toggleactive"><div class="customermodel-toggleactive-page"><p>Toggles the active state of a customer.<br /></p>
+<h4 id="methods_toggleactive_usage-example">Usage Example</h4>
+<pre><code class="lang-js">// get specific Customer
+ModelService.get(&#39;Customer&#39;,{sid:&#39;123456&#39;}).then(function(data){
+   var newCust = data;&lt;br /&gt;
+   newCust.toggleActive();&lt;br /&gt;
+});
+</code></pre>
+</div><h5 id="methods_toggleactive_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="customermodel-toggleactive-page"><p>Promise object representing the result of the HTTP operation</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

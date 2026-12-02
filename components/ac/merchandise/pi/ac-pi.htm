@@ -1,0 +1,81 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="row">
+  <div class="col-xs-5">
+    <ul class="list-parent">
+      <li>
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" ng-change="state.merchandise_pi_use_pagination_count.onChange()" ng-model="state.merchandise_pi_use_pagination_count.value">
+            <span data-translate="7363">Enable Page Numbers and Item Counts in Pagination</span>
+          </label>
+        </div>
+      </li>
+      <li>
+        <label for="physical_inventory_type"><span data-translate="6858">Physical Inventory Type</span></label>
+        <select class="form-control" id="physical_inventory_type" ng-model="pData.physical_inventory_type.value">
+          <option value="0">{{6859 | translate}}</option><!--Simple-->
+          <option value="1">{{6860 | translate}}</option><!--Zone-->
+        </select>
+      </li>
+      <li>
+        <label><span data-translate="7719">Physical Inventory Send Destination</span></label>
+        <rp-select-input suppress-translate="true" ng-disabled="objControllers.isDisabled" repeater-data="objControllers.listData" value-key="objControllers.valueKey" key-string="objControllers.textKey" filter-string="objControllers.searchString" default-obj="objControllers.defaultObj" ng-model="pData.physical_inventory_send_destination.value" ng-change="objControllers.onChange()">
+        </rp-select-input>
+      </li>
+      <!-- NOTE: PIUpdate - This preference is INTENTIONALLY hidden from the UI but considered at back-end
+      <li>
+          <div class="checkbox">
+              <label>
+                  <input type="checkbox" ng-change="state.physical_inventory_activate_inactive_items_during_piupdate.onChange()"
+                      ng-model="state.physical_inventory_activate_inactive_items_during_piupdate.value">
+                  <span data-translate="7300">Activate inactive items during PI Update</span>
+              </label>
+          </div>
+      </li>
+      -->
+    </ul>
+  </div>
+  <div class="col-xs-5" ng-show="showSNLNPrefs">
+    <ul class="list-parent">
+      <li>
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" ng-change="state.physical_inventory_enable_sn_counts.onChange()" ng-model="state.physical_inventory_enable_sn_counts.value">
+            <span data-translate="7301">Enable Serial Number counts</span>
+          </label>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" ng-change="state.physical_inventory_allow_sn_discrepancies.onChange()" ng-model="state.physical_inventory_allow_sn_discrepancies.value">
+            <span data-translate="7302">Allow Serial Number count discrepancies</span>
+          </label>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" ng-change="state.physical_inventory_enable_ln_counts.onChange()" ng-model="state.physical_inventory_enable_ln_counts.value">
+            <span data-translate="7303">Enable Lot Number counts</span>
+          </label>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" ng-change="state.physical_inventory_allow_ln_discrepancies.onChange()" ng-model="state.physical_inventory_allow_ln_discrepancies.value">
+            <span data-translate="7304">Allow Lot Number count discrepancies</span>
+          </label>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,220 @@
+<h1><code ng:non-bindable="">PrismUtilities</code>
+<div><span class="hint">service in module <code ng:non-bindable="">prismApp.common.services</code>
+</span>
+</div>
+</h1>
+<div><h2 id="description">Description</h2>
+<div class="description"><div class="prismapp-common-services-prismutilities-page"><p>A collection of utility functions used throughout Prism.<br /></p>
+<h3 id="description_proper-usage-formatting">Proper Usage Formatting</h3>
+<pre><code class="lang-js">prismApp.controller(&#39;myController&#39;, [&#39;$scope&#39;, &#39;PrismUtilities&#39;,
+    function($scope, PrismUtilities){
+
+}]);
+</code></pre>
+</div></div>
+<div class="member method"><h2 id="methods">Methods</h2>
+<ul class="methods"><li><h3 id="methods_add">Add()</h3>
+<div class="add"><div class="add-page"><p>Used to add a plugin event to the list of events to resolve.<br /></p>
+<h4 id="methods_add_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.PluginEvents.Add(eventArray);
+</code></pre>
+</div></div>
+</li>
+<li><h3 id="methods_list">List()</h3>
+<div class="list"><div class="list-page"><p>Used to get the list of events to resolve.<br /></p>
+<h4 id="methods_list_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.PluginEvents.List();
+</code></pre>
+</div><h5 id="methods_list_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-array">Array</a></td><td><div class="list-page"><p>An array of properly formed plugin events.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_resolve">Resolve()</h3>
+<div class="resolve"><div class="resolve-page"><p>Resolves the plugin events in FIFO order.<br /></p>
+<h4 id="methods_resolve_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.PluginEvents.Resolve(eventName,targetObject,dependencyObject);
+</code></pre>
+</div><h5 id="methods_resolve_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-promise">Promise</a></td><td><div class="resolve-page"><p>Promise object.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_addelement">addElement()</h3>
+<div class="addelement"><div class="addelement-page"><p>Used to add an element to the filters array.<br /></p>
+<h4 id="methods_addelement_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.RPSFilters.addElement(&#39;field&#39;,&#39;operator&#39;,&#39;term&#39;;
+</code></pre>
+</div></div>
+</li>
+<li><h3 id="methods_addmultiple">addMultiple()</h3>
+<div class="addmultiple"><div class="addmultiple-page"><p>Used to add multiple elements to the filters array.<br /></p>
+<h4 id="methods_addmultiple_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.RPSFilters.addMultiple(&#39;filter&#39;);
+</code></pre>
+</div></div>
+</li>
+<li><h3 id="methods_convertjsdateobjtodbdateval">convertJSDateObjToDBDateVal()</h3>
+<div class="convertjsdateobjtodbdateval"><div class="convertjsdateobjtodbdateval-page"><p>Used to convert javascript date object to prism database date value<br /></p>
+<h4 id="methods_convertjsdateobjtodbdateval_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.convertJSDateObjToDBDateVal(dateObject);
+</code></pre>
+</div><h5 id="methods_convertjsdateobjtodbdateval_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-dbdatestringvalue">DBDateStringValue</a></td><td><div class="convertjsdateobjtodbdateval-page"><p>date string value that is accepted by DB.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_generateguid">generateGUID()</h3>
+<div class="generateguid"><div class="generateguid-page"><p>Generates a random GUID.<br /></p>
+<h4 id="methods_generateguid_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.generateGUID();
+</code></pre>
+</div><h5 id="methods_generateguid_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="generateguid-page"><p>String containing the generated GUID value.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_getfilter">getFilter()</h3>
+<div class="getfilter"><div class="getfilter-page"><p>Used to combine all elements in the filters array into a string. This process places quotes around any
+string characters, but not around dates or numbers, and eliminates the useless filter value for the null
+and notNull operators.<br /></p>
+<h4 id="methods_getfilter_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.RPSFilters.getFilter(&#39;joiner&#39;);
+</code></pre>
+</div><h5 id="methods_getfilter_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="getfilter-page"><p>A property formatted filter string for RPS server use.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_gettimezoneoffset">getTimeZoneOffset(flg)</h3>
+<div class="gettimezoneoffset"><div class="gettimezoneoffset-page"><p>Determines and returns the appropriate string for displaying the time zone offset<br /></p>
+<h4 id="methods_gettimezoneoffset_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.getTimeZoneOffset(true);
+</code></pre>
+</div><h5 id="methods_gettimezoneoffset_usage-example_parameters">Parameters</h5><table class="variables-matrix table table-bordered table-striped"><thead><tr><th>Param</th><th>Type</th><th>Details</th></tr></thead><tbody><tr><td>flg</td><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="gettimezoneoffset-page"><p>Boolean value for whether to override the preference to show the offset. (optional - defaults to false)</p>
+</div></td></tr></tbody></table><h5 id="methods_gettimezoneoffset_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="gettimezoneoffset-page"><p>String for displaying the time zone offset.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_isclickinobject">isClickInObject()</h3>
+<div class="isclickinobject"><div class="isclickinobject-page"><p>Used to determine if the mouse event (click) is within the specified element.<br /></p>
+<h4 id="methods_isclickinobject_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.isClickInObject(obj,event);
+</code></pre>
+</div><h5 id="methods_isclickinobject_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="isclickinobject-page"><p>Boolean value indicating if the click was in the element.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_isfloat">isFloat()</h3>
+<div class="isfloat"><div class="isfloat-page"><p>Used to check if a number is a float or not.<br /></p>
+<h4 id="methods_isfloat_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.isFloat(4); // false
+    PrismUtilities.isFloat(5.5); // true
+</code></pre>
+</div><h5 id="methods_isfloat_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="isfloat-page"><p>Boolean value indicating if the value is a float or not.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_isnullorempty">isNullOrEmpty()</h3>
+<div class="isnullorempty"><div class="isnullorempty-page"><p>Used to check if a value is null or empty.<br /></p>
+<h4 id="methods_isnullorempty_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.isNullOrEmpty(&#39;String&#39;);
+</code></pre>
+</div><h5 id="methods_isnullorempty_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="isnullorempty-page"><p>Boolean value indicating if the value is null or empty.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_isnumber">isNumber()</h3>
+<div class="isnumber"><div class="isnumber-page"><p>Used to check if a string contains a number.<br /></p>
+<h4 id="methods_isnumber_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.isNumber(&#39;String&#39;);
+</code></pre>
+</div><h5 id="methods_isnumber_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="isnumber-page"><p>Boolean value indicating if the value is a number.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_makearray">makeArray()</h3>
+<div class="makearray"><div class="makearray-page"><p>Takes the given value and returns it as an array if it is not already one, otherwise returns the given value.<br /></p>
+<h4 id="methods_makearray_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.UtilArray.makeArray(values);
+</code></pre>
+</div><h5 id="methods_makearray_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-array">Array</a></td><td><div class="makearray-page"><p>Array containing the passed values.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_nonnumeric">nonNumeric()</h3>
+<div class="nonnumeric"><div class="nonnumeric-page"><p>Replaces any non-numeric values with an empty space.<br /></p>
+<h4 id="methods_nonnumeric_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.regex.replace.nonNumeric(&#39;String&#39;);
+</code></pre>
+</div><h5 id="methods_nonnumeric_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="nonnumeric-page"><p>Original string with any non-numeric values removed.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_objectarrayindexof">objectArrayIndexOf()</h3>
+<div class="objectarrayindexof"><div class="objectarrayindexof-page"><p>Returns the position of a specific property in an object, or -1 if the property does not exist.<br /></p>
+<h4 id="methods_objectarrayindexof_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.UtilArray.objectArrayIndexOf(arr,val,prop);
+</code></pre>
+</div><h5 id="methods_objectarrayindexof_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-int">Int</a></td><td><div class="objectarrayindexof-page"><p>Integer value of the position of the property in the object.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_operators">operators()</h3>
+<div class="operators"><div class="operators-page"><p>A key/value pair list of all valid filter operators that Prism uses.<br /></p>
+<h4 id="methods_operators_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.RPSFilters.operators;
+</code></pre>
+</div><h5 id="methods_operators_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="operators-page"><p>Object containing the key/value pairs of filter operators and their friendly names.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_parseisostringtodateobject">parseISOStringToDateObject()</h3>
+<div class="parseisostringtodateobject"><div class="parseisostringtodateobject-page"><p>Used to parse ISO date string to Date Object.If the param is not an ISO date string then returns input value<br /></p>
+<h4 id="methods_parseisostringtodateobject_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.parseISOStringToDateObject(&#39;ISODateString&#39;);
+</code></pre>
+</div><h5 id="methods_parseisostringtodateobject_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-date">Date</a></td><td><div class="parseisostringtodateobject-page"><p>Date Object value.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_responseparser">responseParser()</h3>
+<div class="responseparser"><div class="responseparser-page"><p>Used to strip away the outer layer of {data} objects and return a value that is more readily usable.<br /></p>
+<h4 id="methods_responseparser_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.responseParser(Object);
+</code></pre>
+</div><h5 id="methods_responseparser_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-object">Object</a></td><td><div class="responseparser-page"><p>Original object with the outer {data} layer removed.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_spaces">spaces()</h3>
+<div class="spaces"><div class="spaces-page"><p>Replaces any spaces with an empty space.<br /></p>
+<h4 id="methods_spaces_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.regex.replace.spaces(&#39;String&#39;);
+</code></pre>
+</div><h5 id="methods_spaces_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="spaces-page"><p>Original string with any spaces removed.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_toboolean">toBoolean()</h3>
+<div class="toboolean"><div class="toboolean-page"><p>Used to convert string values to booleans. Passing in <em>undefined</em> or <em>null</em> will return <strong>false</strong>.<br /></p>
+<h4 id="methods_toboolean_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.toBoolean(&#39;String&#39;);
+</code></pre>
+</div><h5 id="methods_toboolean_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="toboolean-page"><p>Boolean value indicating if the value is null or empty.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_totitlecase">toTitleCase()</h3>
+<div class="totitlecase"><div class="totitlecase-page"><p>Used to convert a string to TitleCase.<br /></p>
+<h4 id="methods_totitlecase_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.String.toTitleCase(&#39;str&#39;);
+</code></pre>
+</div><h5 id="methods_totitlecase_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="totitlecase-page"><p>String value that has its case changed.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_unicodefilter">unicodeFilter()</h3>
+<div class="unicodefilter"><div class="unicodefilter-page"><p>Used to quickly generate a filter string. This process encodes url-unsafe characters, doubles any
+double quotes found, and wraps the whole statement in parenthesis.<br /></p>
+<h4 id="methods_unicodefilter_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.RPSFilters.unicodeFilter(&#39;field&#39;,&#39;operator&#39;,&#39;term&#39;);
+</code></pre>
+</div><h5 id="methods_unicodefilter_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-string">String</a></td><td><div class="unicodefilter-page"><p>A properly formatted filter string for RPS server use.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_validdate">validDate()</h3>
+<div class="validdate"><div class="validdate-page"><p>Used to check if a date is in a valid UTC 8601 format.<br /></p>
+<h4 id="methods_validdate_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.isValidDate(&#39;String&#39;);
+</code></pre>
+</div><h5 id="methods_validdate_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="validdate-page"><p>Boolean value indicating if the value is a valid date.</p>
+</div></td></tr></table></div>
+</li>
+<li><h3 id="methods_validatetotal">validateTotal()</h3>
+<div class="validatetotal"><div class="validatetotal-page"><p>Used to check if an array of values adds up to the specified total.<br /></p>
+<h4 id="methods_validatetotal_usage-example">Usage Example</h4>
+<pre><code class="lang-js">    PrismUtilities.validateTotal(valuesArray,requiredTotal;
+</code></pre>
+</div><h5 id="methods_validatetotal_usage-example_returns">Returns</h5><table class="variables-matrix"><tr><td><a href="" class="label type-hint type-hint-boolean">Boolean</a></td><td><div class="validatetotal-page"><p>Boolean value indicating if the total matches the expected value.</p>
+</div></td></tr></table></div>
+</li>
+</ul>
+</div>
+</div>

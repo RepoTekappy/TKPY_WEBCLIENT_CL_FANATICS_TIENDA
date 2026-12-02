@@ -1,0 +1,15 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="col-xs-4">
+    <label data-translate="2788">Price with Tax</label>
+</div>
+<div class="col-xs-8">
+    <input id="imi-invnpricewt" class="form-control" type="text" ng-disabled="$ctrl.service.disableOnReadOnlyMode()||$ctrl.service.isPermissionDenied('price')||!$ctrl.service.isVat||(!$ctrl.service.item.active)" ng-blur="$ctrl.service.onPriceBlur($event)" numberonly data-currency-formatter="price" ng-model="$ctrl.service.item.actstrpricewt">
+</div>
+

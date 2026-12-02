@@ -1,0 +1,163 @@
+<ng-form name="pref_form" ng-controller="formStatEmitter" class="pref_form">
+    <div class="col-xs-12">
+        <div class="panel panel-default" ng-if="isSubsidiary||isCorporate||isStore">
+            <div class="panel-heading" data-translate="685">
+                General
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-xs-4 bottompadding5px">
+                        <label data-translate="1680">Tax Method</label>
+                        <select ng-disabled="isStore" ng-model="pData.taxes_general_tax_method.value" class="form-control form-group" ng-options="s.val as s.txt | translate for s in taxMethods"><option value style="display:none" data-translate="1358">Select...</option>
+                        </select>
+                        <label class="control-label">
+                            <span data-translate="3752">Send Sale Tax Location</span>
+                        </label>
+                        <select ng-disabled="isStore" class="form-control" ng-model="pData.documents_sendsale_tax_location.value">
+                            <option value="0" data-translate="3753">Selling Store</option>
+                            <option value="1" data-translate="3754">Fulfilling Store</option>
+                        </select>
+                    </div>
+                    <div class="col-xs-8">
+                        <ul class="list-group">
+
+                            <li class="list-group-item" ng-show="false">
+                                <label>
+                                <input ng-disabled="pData.taxes_general_tax_method.value!='1'&&pData.taxes_general_tax_method.value!='2'" ng-model="pData.taxes_general_tax_code_subtotal_calc.value" type="checkbox">
+                                <span data-translate="1681">Tax Code Subtotal Calculation</span>
+                                </label>
+                            </li>
+                            <li class="list-group-item">
+                                <label>
+                                <input ng-disabled="pData.taxes_general_tax_method.value!='3'" ng-model="pData.taxes_general_tax_use_first_to_calc_second_tax.value" type="checkbox">
+                                <span data-translate="1682">Include 1st tax when calculating 2nd tax on price</span>
+                                </label>
+                            </li>
+                            <li class="list-group-item">
+                                <label>
+                                <input ng-disabled="( ['4'].indexOf(pData.taxes_general_tax_method.value) == -1 )" ng-model="pData.taxes_general_calc_tax2_from_tax1.value" type="checkbox">
+                                <span data-translate="1684">Calculate Tax 2 from Tax 1</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default" ng-if="isSubsidiary||isCorporate">
+            <div class="panel-heading" data-translate="1685">
+                Rounding
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-xs-4">
+                        <label class="control-label">
+                        <input ng-disabled="pData.taxes_general_tax_method.value!=0" ng-model="pData.taxes_general_round_tax_amt.value" type="checkbox">
+                        <span data-translate="1686">Round Tax Amount</span>
+                        </label>
+                    </div>
+                    <div class="col-xs-4">
+                        <label class="control-label" data-translate="1353">Rounding Method</label>
+                        <select class="form-control" ng-disabled="!toBoolean(pData.taxes_general_round_tax_amt.value)" ng-model="pData.taxes_general_round_tax_method.value" ng-options="s.val as s.txt | translate for s in roundMethods"><option value="undefined" style="display:none" data-translate="1358">Select...</option>
+                        </select>
+                    </div>
+                    <div class="col-xs-8">
+                        <ul class="list-group" ng-show="false">
+                            <li class="list-group-item">
+                                <label class="control-label">
+                                    <input ng-disabled="pData.taxes_general_tax_method.value!=1&&pData.taxes_general_tax_method.value!=2" ng-model="pData.taxes_general_round_ext_tax_amt_up.value" type="checkbox">
+                                    <span data-translate="1687">Round Ext Tax Amount Up</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default" ng-show="false">
+            <div class="panel-heading" data-translate="1688">
+                Document Total Taxable Threshold
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-xs-4">
+                        <label class="control-label" data-translate="1689">1st Tax Area Threshold Amount</label>
+                        <input max="1000000000.00" placeholder="{{ '2058' | translate }} " ng-disabled="pData.taxes_general_tax_method.value!='0'&&pData.taxes_general_tax_method.value!='3'" class="numberonly form-control" ng-model="pData.taxes_general_1st_tax_area_threshold.value" type="text">
+                    </div>
+                    <div class="col-xs-4">
+                        <label class="control-label" data-translate="1690">2nd Tax Area Threshold Amount</label>
+                        <input max="1000000000.00" placeholder="{{ '2058' | translate }} " class="numberonly form-control" ng-disabled="pData.taxes_general_tax_method.value!='3'" ng-model="pData.taxes_general_2nd_tax_area_threshold.value" type="text">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default" ng-show="true">
+            <div class="panel-heading" data-translate="738">
+                Detax
+            </div>
+            <div class="panel-body">
+              <div class="row">
+                <div class="col-xs-3">
+                  <label class="control-label">
+                    <input ng-model="pData.customer_general_zeroout_taxperc_for_expcust.value" type="checkbox">
+                    <span data-translate="1102">Zero out tax for Detax customers</span>
+                  </label>
+                </div>
+                <div class="col-xs-3">
+                  <label class="control-label">
+                    <input ng-model="pData.taxes_general_apply_detax_to_tax_perc.value" type="checkbox">
+                    <span data-translate="2918">Apply Detax to Tax%</span>
+                  </label>
+                </div>
+                <div class="col-xs-3">
+                  <label class="control-label">
+                    <input ng-model="pData.taxes_general_apply_detax_to_shipping.value" type="checkbox">
+                    <span data-translate="3274">Apply Detax to Shipping</span>
+                  </label>
+                </div>
+                <div class="col-xs-3">
+                  <label class="control-label">
+                    <input ng-model="pData.taxes_general_apply_detax_to_fee.value" type="checkbox">
+                    <span data-translate="3275">Apply Detax to Fees</span>
+                  </label>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-4 bottompadding5px">
+                  <label class="control-label">
+                    <span data-translate="7465">Apply Detax</span>
+                  </label>
+                  <select class="form-control" ng-model="pData.taxes_apply_detax_when.value">
+                    <option value="0" data-translate="7466">After Discount</option>
+                    <option value="1" data-translate="7467">Before Discount</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+        </div>
+        <div class="panel panel-default" ng-show="true">
+            <div class="panel-heading" data-translate="734">
+                Tax Rebate
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-xs-4">
+                        <label class="control-label">
+                            <input ng-model="pData.taxes_general_allow_tax_rebates.value" type="checkbox">
+                            <span data-translate="1691">Allow Tax Rebate</span>
+                        </label>
+                    </div>
+                    <div class="col-xs-4">
+                        <label class="control-label" data-translate="1692">Default Tax Rebate Percentage</label>
+                        <input class="numberonly form-control" placeholder="{{ '2059' | translate }} " max="100.00" ng-model="pData.taxes_general_tax_rebate_percent.value" ng-disabled="!toBoolean(pData.taxes_general_allow_tax_rebates.value)" type="text">
+                    </div>
+                    <div class="col-xs-4">
+                        <label class="control-label" data-translate="1693">Tax Rebate Threshold Amount</label>
+                        <input placeholder="{{ '2060' | translate }} " class="numberonly form-control" ng-model="pData.taxes_general_tax_rebate_threshold.value" max="999999999.99" ng-disabled="!toBoolean(pData.taxes_general_allow_tax_rebates.value)" type="text">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</ng-form>

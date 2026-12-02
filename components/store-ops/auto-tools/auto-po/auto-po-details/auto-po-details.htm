@@ -1,0 +1,139 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="row">
+  <div class="col-xs-12">
+    <div class="well well-sm">
+      <div class="row">
+        <div class="col-xs-6">
+          <label class="control-label" data-translate="562">Subsidiary</label>
+          <rp-select-subsidiary ng-disabled="$ctrl.mode!=='read'" ng-model="$ctrl.autoPo.active.sbssid" ng-change="$ctrl.changeSbs()"></rp-select-subsidiary>
+        </div>
+        <div class="col-xs-6">
+          <label class="control-label">
+            <span data-translate="7638">Load Configuration</span>
+          </label>
+          <rp-select-input ng-model="$ctrl.autoPo.active" ng-required="true" ng-disabled="$ctrl.mode!=='read'" suppress-translate="true" ng-change="$ctrl.loadConfig()" default-obj="$ctrl.defaultConfig" repeater-data="$ctrl.autoPo.configList" key-string="'configname'"></rp-select-input>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="well well-sm text-center" ng-if="!$ctrl.sp.sid&&$ctrl.mode!=='new'">
+  <span class="glyphicon glyphicon-arrow-up"></span> <span data-translate="7737">Select a configuration, or create one with the "New" button below.</span><span class="glyphicon glyphicon-arrow-down"></span>
+</div>
+<div ng-if="$ctrl.sp.sid||$ctrl.mode==='new'">
+  <div class="row form-group">
+    <div class="col-xs-6">
+      <label class="control-label" data-translate="7639">Configuration Name</label>
+      <input class="form-control" maxlength="200" ng-disabled="$ctrl.mode==='read'" ng-required="true" ng-model="$ctrl.autoPo.active.configname">
+    </div>
+    <div class="col-xs-6">
+      <label class="control-label" data-translate="699">Associate</label>
+      <rp-select-associate ng-disabled="$ctrl.mode==='read'" ng-model="$ctrl.autoPo.active.associatesid"></rp-select-associate>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-4">
+      <label class="control-label" data-translate="PONumberFormat">PO Number Format</label>
+    </div>
+    <div class="col-xs-8">
+      <input type="text" ng-disabled="true" class="form-control" ng-model="$ctrl.PoNoPreview">
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-12">
+      <fieldset ng-disabled="$ctrl.mode==='read'">
+      <ul class="list-group">
+        <li class="list-group-item" ng-click="$ctrl.setActiveFormat(obj);" ng-class="{'active-list-item':$ctrl.activeFormat===obj}" ng-repeat="obj in $ctrl.appendPoNo">
+          <div class="row">
+            <div class="col-xs-8">
+              <label class="control-label">
+                <input type="checkbox" ng-disabled="obj.val==='G'" ng-click="$ctrl.setFormat(obj);" ng-model="obj.checked">
+                {{obj.txt | translate}}
+              </label>
+            </div>
+            <div class="col-xs-4 text-right">
+              <button ng-show="$ctrl.activeFormat===obj&&obj.checked" class="btn btn-default" ng-disabled="!obj.checked||$index===0" ng-click="$ctrl.sortFormat(obj,true);$event.stopPropagation();"><span class="glyphicon glyphicon-arrow-up"></span></button>
+              <button ng-show="$ctrl.activeFormat===obj&&obj.checked" class="btn btn-default" ng-disabled="!obj.checked||!$ctrl.appendPoNo[$index+1].checked" ng-click="$ctrl.sortFormat(obj,false);$event.stopPropagation();"><span class="glyphicon glyphicon-arrow-down"></span></button>
+            </div>
+          </div>
+        </li>
+      </ul>
+      </fieldset>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-3">
+      <label class="control-label" data-translate="4019">PO Type</label>
+      <rp-select-input ng-model="$ctrl.autoPo.active.potype" ng-required="true" ng-disabled="$ctrl.mode==='read'" repeater-data="$ctrl.poTypes" value-key="'val'" key-string="'txt'"></rp-select-input>
+    </div>
+    <div class="col-xs-3" style="padding-top:25px;">
+      <rp-select-input ng-model="$ctrl.autoPo.active.multistore" ng-required="true" ng-disabled="$ctrl.mode==='read'" repeater-data="$ctrl.poTypes2" value-key="'val'" key-string="'txt'"></rp-select-input>
+    </div>
+    <div class="col-xs-6">
+      <label class="control-label" data-translate="5529">Base Store</label>
+      <select-store-sbs ng-disabled="$ctrl.mode==='read'" store-model="$ctrl.autoPo.active.storesid" subsidiary-sid="$ctrl.autoPo.active.sbssid"></select-store-sbs>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-12">
+      <label class="control-label" data-translate="7640">PO Note</label>
+      <textarea ng-disabled="$ctrl.mode==='read'" maxlength="255" class="form-control" ng-model="$ctrl.autoPo.active.ponote"></textarea>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-12">
+      <label class="control-label" data-translate="3827">Order Date</label>
+      <div class="row">
+        <div class="col-xs-6">
+        <span ng-if="$ctrl.orderDateType===2" ng-init="$ctrl.autoPo.active.orderdate=null">
+          <input type="number" min="0" max="32767" ng-disabled="$ctrl.mode==='read'" ng-required="true" class="form-control" numberonly ng-model="$ctrl.autoPo.active.orderdpo">
+        </span>
+          <rp-select-date-time ng-disabled="$ctrl.mode==='read'" ng-init="$ctrl.autoPo.active.orderdpo=null" ng-if="$ctrl.orderDateType===1" format="'mediumDate'" enable-time="false" ng-model="$ctrl.autoPo.active.orderdate"></rp-select-date-time>
+        </div>
+        <div class="col-xs-6">
+          <rp-select-input ng-model="$ctrl.orderDateType" ng-disabled="$ctrl.mode==='read'" default-obj="$ctrl.orderDateDefaultObj" repeater-data="$ctrl.dateModes2" value-key="'val'" key-string="'txt'"></rp-select-input>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-12">
+      <label class="control-label" data-translate="4081">Shipping Date</label>
+      <div class="row">
+        <div class="col-xs-6">
+        <span ng-if="$ctrl.shipDateType===2" ng-init="$ctrl.autoPo.active.shippingdate=null">
+          <input type="number" min="0" max="32767" ng-disabled="$ctrl.mode==='read'" ng-required="true" class="form-control" numberonly ng-model="$ctrl.autoPo.active.shippingdpo">
+        </span>
+          <rp-select-date-time ng-disabled="$ctrl.mode==='read'" ng-init="$ctrl.autoPo.active.shippingdpo=null" ng-if="$ctrl.shipDateType===1" format="'mediumDate'" enable-time="false" ng-model="$ctrl.autoPo.active.shippingdate"></rp-select-date-time>
+        </div>
+        <div class="col-xs-6">
+          <rp-select-input ng-model="$ctrl.shipDateType" ng-disabled="$ctrl.mode==='read'" default-obj="$ctrl.shipDateDefaultObj" repeater-data="$ctrl.dateModes" value-key="'val'" key-string="'txt'"></rp-select-input>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row form-group">
+    <div class="col-xs-12">
+      <label class="control-label" data-translate="4012">Cancel Date</label>
+      <div class="row">
+        <div class="col-xs-6">
+        <span ng-if="$ctrl.cancelDateType===2" ng-init="$ctrl.autoPo.active.canceldate=null">
+          <input type="number" min="0" max="32767" ng-disabled="$ctrl.mode==='read'" ng-required="falsse" class="form-control" numberonly ng-model="$ctrl.autoPo.active.canceldpo">
+        </span>
+          <rp-select-date-time disabled="$ctrl.mode==='read'" placeholder="{{ '7691' | translate }}" ng-if="$ctrl.cancelDateType===1" format="'mediumDate'" enable-time="false" ng-model="$ctrl.autoPo.active.canceldate"></rp-select-date-time>
+        </div>
+        <div class="col-xs-6">
+          <rp-select-input ng-model="$ctrl.cancelDateType" ng-disabled="$ctrl.mode==='read'" default-obj="$ctrl.cancelDateDefaultObj" repeater-data="$ctrl.dateModes" value-key="'val'" key-string="'txt'"></rp-select-input>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,77 @@
+<div class="row padding-20">
+  <!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+  <div class="alert alert-danger" ng-if="!isSubsidiary" role="alert">
+    <span data-translate="6203">Inventory UDF information requires your context to be set to the
+      Subsidiary level.</span>
+  </div>
+  <div class="col-xs-6" ng-if="isSubsidiary">
+    <!-- <div class="row padding-5">
+      <div style="display: flex; justify-content: space-between">
+        <h4><span data-translate="6854">UDFs Naming</span></h4>
+        <button
+          type="button"
+          ng-click="openNewUdfDialog('inventory')"
+          ng-disabled="!checkLevel('subsidiary')||readonly||state.udfList.length>=15"
+          class="btn btn-default"
+        >
+          <span data-translate="needsID">New UDF</span>
+          <span class="glyphicon glyphicon-plus-sign" style="font-size: initial;top: 3px;"></span>
+        </button>
+      </div>
+      <div class="alert alert-info" style="margin-top: 0.5em;">Upto 15 Inventory UDF's are allowed</div>
+      <hr />
+    </div> -->
+    <div class="row padding-5" ng-repeat="udf in state.udfList">
+      <div class="col-xs-2 no-left-padding">
+        <label><span data-translate="5232">UDF</span>{{udf.udfno}}
+          <span data-translate="1113">Name</span></label>
+      </div>
+      <div class="col-xs-10 no-right-padding">
+        <input type="text" class="form-control" maxlength="15" ng-blur="onSaveUdfNamesBlur($index)" ng-disabled="!checkLevel('subsidiary')||readonly" ng-model="udf.name">
+      </div>
+    </div>
+    <!--
+    <div class="row padding-5">
+      <div class="col-xs-12">
+        <button
+          type="button"
+          ng-click="onSaveUdfNamesClick(0)"
+          ng-disabled="!checkLevel('subsidiary')||readonly"
+          class="btn btn-info btn-block"
+        >
+          <span data-translate="5326">Save UDFs</span>
+        </button>
+      </div>
+    </div>
+  -->
+  </div>
+  <div class="col-xs-6" ng-if="isSubsidiary">
+    <div class="row padding-5">
+      <h4 class="text-center">
+        <span data-translate="6855">UDFs Options</span>
+      </h4>
+      <hr>
+    </div>
+    <div class="row padding-5">
+      <div class="col-xs-2 no-left-padding">
+        <b><span data-translate="5329">Select UDF</span></b>
+      </div>
+      <div class="col-xs-10 no-right-padding">
+        <select class="form-control" ng-disabled="!checkLevel('subsidiary')||readonly" ng-change="onUdfSelectedChange()" ng-model="state.selectedUdf.value" ng-options="udf as udf.name for udf in state.udfList | filter:state.filterUdfOptions(true) ">
+          <option value="?" selected="selected"></option>
+        </select>
+      </div>
+    </div>
+    <div class="row padding-5">
+      <ac-udf-options udf="state.selectedUdf.value" service="service" ng-disabled="!checkLevel('subsidiary')||readonly" on-parent-change="state.selectedUdf.refreshOptions"></ac-udf-options>
+    </div>
+  </div>
+</div>

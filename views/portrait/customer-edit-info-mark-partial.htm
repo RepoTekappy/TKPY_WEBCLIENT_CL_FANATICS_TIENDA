@@ -1,0 +1,71 @@
+<form novalidate="" id="customerCreditProfileForm" name="customerCreditProfileForm" class="form-horizontal">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <h4 class="modal-title" data-translate="1093">Info and Mark Fields</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="container-fluid">
+              <div class="form-group">
+                  <label class="col-xs-4 control-label">
+                      <strong data-translate="530">Info 1</strong>
+                  </label>
+                  <div class="col-xs-4">
+                      <input maxlength="20" id="info1" name="info1" type="text" class="form-control" ng-model="customer.info1">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-xs-4 control-label">
+                      <strong data-translate="531">Info 2</strong>
+                  </label>
+                  <div class="col-xs-4">
+                      <input maxlength="20" id="info2" name="info2" type="text" class="form-control" ng-model="customer.info2">
+                  </div>
+              </div>
+
+              <div class="form-group">
+                  <label class="col-xs-4 control-label">
+                      <strong data-translate="532">Mark 1</strong>
+                  </label>
+                  <div class="col-xs-4">
+                      <input maxlength="4" id="mark1" name="mark1" type="text" class="form-control" ng-model="customer.mark1">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <div class="col-xs-4 text-right">
+                      <p class="form-control-static">
+                          <strong data-translate="1094">Mark 2</strong>
+                      </p>
+                  </div>
+                  <div class="col-xs-4">
+                      <input maxlength="4" id="mark2" name="mark2" type="text" class="form-control" ng-model="customer.mark2">
+                  </div>
+              </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xs-12 text-right">
+                        <button type="submit" id="customerInfoMarkSaveButton" event-name="customerInfoMarkSave" name="customerInfoMarkSaveButton" class="btn btn-lg btn-default" ng-click="customer.save();$close()" data-translate="547">Save</button>
+                        <button type="button" id="customerInfoMarkCancelButton" event-name="customerInfoMarkCancel" name="customerInfoMarkCancelButton" class="btn btn-lg btn-default" ng-click="$close()()"><span data-translate="1.2">Cancel</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

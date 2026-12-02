@@ -1,0 +1,28 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form name="form">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4>{{title}}</h4>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="control-label" data-translate="5190">Loyalty Program Name</label>
+      </div>
+      <select-ltylevelprogram ng-disabled="false" ng-model="ltyprogram" ng-required="true">
+      </select-ltylevelprogram>
+    </div>
+
+    <div class="modal-footer right">
+      <button class="btn btn-info btn-lrg" type="button" ng-disabled="!form.$valid" ng-click="add()"><span data-translate="1.8">Add</span></button>
+      <button class="btn btn-info btn-lrg" type="button" ng-click="cancel()"><span data-translate="1.2">Cancel</span></button>
+    </div>
+  </div>
+</ng-form>

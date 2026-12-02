@@ -1,0 +1,50 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<div class="btn-group btn-group-lg btn-group-justified" id="rpButtons">
+  <div class="btn-group">
+    <button class="btn btn-default btn-lg" type="button" data-permission="pimodifyzonecounts" data-permission-disabled="zoneSheet.merged_datetime || pisheetService.activePiSheet.in_progress===4 || ['default','bad_scans'].indexOf(currentPage)>-1" ng-click="mergeScans()">
+      <span data-translate="3717">Merge</span>
+    </button>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-default btn-lg" type="button" ng-disabled="zoneSheet.merged_datetime || pisheetService.activePiSheet.in_progress===4 || ['imported'].indexOf(currentPage)===-1" ng-click="importSheetItems()">
+      <span data-translate="3719">Import</span>
+    </button>
+  </div>
+  <div class="btn-group" ng-show="showSNLNPrefs">
+    <button class="btn btn-default btn-lg" type="button" ng-disabled="!canResolveSerials()" ng-click="resolveSerials()">
+      <span data-translate="7315">Resolve Serials</span>
+    </button>
+  </div>
+  <div class="btn-group" ng-show="showSNLNPrefs">
+    <button class="btn btn-default btn-lg" type="button" ng-disabled="!canResolveLots()" ng-click="resolveLots()">
+      <span data-translate="7316">Resolve Lots</span>
+    </button>
+  </div>
+  <div class="btn-group" ng-if="['default','discrepancy'].indexOf(currentPage)===-1">
+    <button class="btn btn-default btn-lg" type="button" data-permission="pimodifyzonecounts" data-permission-disabled="!enableClear() || ['default','discrepancy'].indexOf(currentPage)>-1" ng-click="clearSelectedOrAll()">
+      <span data-translate="3820">Clear Sel</span>
+    </button>
+  </div>
+  <div class="btn-group" ng-if="['default','discrepancy'].indexOf(currentPage)===-1">
+    <button class="btn btn-default btn-lg" type="button" data-permission="pimodifyzonecounts" data-permission-disabled="zoneSheet.merged_datetime || pisheetService.activePiSheet.in_progress===4 || ['default','discrepancy'].indexOf(currentPage)>-1" ng-click="clearSelectedOrAll(true)">
+      <span data-translate="1407">Clear All</span>
+    </button>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-default btn-lg" type="button" data-permission="piprintzonesheet" data-permission-disabled="zoneSheet === null" ng-click="printZoneSheetItems()">
+      <span data-translate="522">Print</span>
+    </button>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-default btn-lg" type="button" ng-click="closePiZone()">
+      <span data-translate="583">Close</span>
+    </button>
+  </div>
+</div>

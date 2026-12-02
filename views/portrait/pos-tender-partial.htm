@@ -1,0 +1,776 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<ng-form autocomplete="off" name="tenderDialogueForm" id="tenderDialogueForm" class="form-horizontal" ng-if="!loadingInProcess">
+    <div class="container-fluid">
+      <nav class="navbar navbar-default navbar-fixed-bottom">
+        <div class="container-fluid">
+          <div class="navbar-header navbar-portrait">
+            <div class="row">
+              <div class="col-xs-12">
+                <div class="btn-group btn-group-justified">
+                  <div class="btn-group"><button event-name="navPosTenderReturnTo" type="button" id="returnToDocumentButton" class="btn btn-primary ng-binding" ng-click="closeTender()"><span data-translate="801">Back</span></button></div>
+                  <div class="btn-group"><button event-name="navPosTenderGiftReceipt" type="button" id="giftReceiptButton" class="btn btn-primary ng-binding" ng-disabled="document.sold_qty===0||!document.sold_qty" ng-click="giftReceipt()"><span data-translate="5214" style="white-space: normal;">Gift</span></button></div>
+                  <div class="btn-group"><button event-name="navPosTenderPrintUpdate" type="button" id="printButton" class="btn btn-primary" ng-disabled="printButtonDisabled" ng-click="updateDocument(true)" disabled="disabled"><span data-translate="522">Print</span></button></div>
+                  <div class="btn-group"><button event-name="navPosTenderUpdateOnly" type="button" id="updateButton" class="btn btn-primary" ng-disabled="updateButtonDisabled" ng-click="updateDocument(false)" disabled="disabled"><span data-translate="951">Update</span></button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="row">
+        <div class="col-xs-12 margin-bottom15">
+          <div class="panel no-border">
+            <div class="panel-heading">
+              <div class="row top-margin">
+                <h3 class="pull-left" data-translate="643">
+                  Tender Transaction
+                </h3>
+              </div>
+            </div>
+            <div class="panel-body" style="background-color: #eeeeee;">
+                <div class="row">
+                    <div class="panel-body" style="height:5vh;">
+                        <div class="col-xs-12" ng-class="{'text-danger':showTake, 'text-success':showGive, 'text-muted':showBalanced}">
+                            <h4 class="inline-block" style="line-height:2.5vh;"><strong>{{tender.mode | translate}} <span data-translate="1479">Due</span></strong></h4>
+                            <h4 class="pull-right inline-block" style="line-height:2.5vh;">&nbsp;&nbsp;{{document.due_amt | currency}}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-12">
+          <div class="panel">
+            <div class="row">
+                  <div class="col-xs-12 btn-group btn-group-justified" role="group" aria-label="..." ng-if="showTabArea1">
+                    <div class="btn-group">
+                      <button style="background-color:transparent !important;font-weight : bold" class="btn btn-outline-info" id="tenderBtn" ng-click="showTab(1)" data-translate="914">Tenders</button>
+                    </div>
+                    <div class="btn-group">
+                      <button type="button" class="btn btn-info" id="paymentBtn" ng-click="showTab(2)" data-translate="1090">Payments</button>
+                    </div>
+                  </div>
+                  <div class="col-xs-12 btn-group btn-group-justified" role="group" aria-label="..." ng-if="showTabArea2">
+                    <div class="btn-group">
+                      <button type="button" class="btn btn-info" id="tenderBtn" ng-click="showTab(1)" data-translate="914">Tenders</button>
+                    </div>
+                    <div class="btn-group">
+                      <button style="background-color:transparent !important;font-weight : bold" type="button" class="btn btn-outline-info" id="paymentBtn" ng-click="showTab(2)" data-translate="1090">Payments</button>
+                    </div>
+                  </div>
+              </div>
+            <div ng-if="showTabArea1" class="row top-margin" id="tenders">
+              <div class="col-xs-12">
+                <div class="panel-body" style="padding: 5px 10px">
+                  <div class="row form-group top-margin10">
+                    <label class="col-xs-5 control-label" style="padding-top: 7px">
+                      <span data-translate="627">Tender Type</span>
+                    </label>
+                    <div class="col-xs-7 pull-right" ng-if="availableTenders">
+                      <pos-select-tender event-hook="'tenderSelection'" customer="customerData" active-document="document" tender-list="availableTenders" tender-type="activeTenderType" set-tender="setTender">
+                      </pos-select-tender>
+                    </div>
+                  </div>
+
+                  <!-- Cash -->
+                  <div ng-if="activeTenderType === 0">
+                    <hr style="margin-top:15px">
+                    <div class="row form-group top-margin20" style="margin-top:15px;">
+                      <label class="col-xs-5 control-label">
+                        {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input type="tel" id="Cash" tabindex="1" min="0" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && removeFocus('Cash'))" data-currency-formatter numberonly ng-focuser="focusMe.Cash" ng-model="tender.amount" ng-enter="amtUpdate(1)" ng-disabled="cashButtonsDisabled" ng-keypress="setManualEntry()">
+                      </div>
+                    </div>
+                    <div class="row" ng-show="oTenderFlag1 || oTenderFlag2">
+                      <div class="col-xs-offset-2 col-xs-10">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-7 col-xs-offset-5">
+                        <div style="margin-top:15px;text-align: center;">
+                          <div class="col-xs-12">
+                            <div>
+                              <div class="col-xs-4">
+                                <button event-name="posTenderOneDollar" id="oneDollarButton" tabindex="2" type="button" class="btn btn-info tender-cash-btn cashBtnSm" ng-disabled="cashButtonsDisabled" ng-click="addToAmount(1)">
+                                  <span data-translate="917">$1</span></button><br>
+                                <button event-name="posTenderTwentyDollar" id="twentyDollarButton" tabindex="5" type="button" class="btn btn-info tender-cash-btn cashBtnSm" ng-disabled="cashButtonsDisabled" ng-click="addToAmount(20)">
+                                  <span data-translate="920">$20</span></button>
+                              </div>
+                              <div class="col-xs-4">
+                                <button event-name="posTenderFiveDollar" id="fiveDollarButton" tabindex="3" type="button" class="btn btn-info tender-cash-btn cashBtnSm" ng-disabled="cashButtonsDisabled" ng-click="addToAmount(5)">
+                                  <span data-translate="918">$5</span></button><br>
+                                <button event-name="posTenderFiftyDollar" id="fiftyDollarButton" tabindex="6" type="button" class="btn btn-info tender-cash-btn cashBtnSm" ng-disabled="cashButtonsDisabled" ng-click="addToAmount(50)">
+                                  <span data-translate="921">$50</span></button>
+                              </div>
+                              <div class="col-xs-4">
+                                <button event-name="posTenderTenDollar" id="tenDollarButton" tabindex="4" type="button" class="btn btn-info tender-cash-btn cashBtnSm" ng-disabled="cashButtonsDisabled" ng-click="addToAmount(10)">
+                                  <span data-translate="919">$10</span></button><br>
+                                <button event-name="posTenderHundredDollar" id="hundredDollarButton" tabindex="7" type="button" class="btn btn-info tender-cash-btn cashBtnSm" ng-disabled="cashButtonsDisabled" ng-click="addToAmount(100)">
+                                  <span data-translate="3018">$100</span></button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Credit Cards -->
+                  <div ng-if="(activeTenderType === 2) && (prefs.eft_provider <= '1')">
+                    <hr style="margin-top:15px">
+                    <div class="row top-margin20">
+                      <div class="form-group">
+                        <label class="col-xs-5 control-label">
+                          {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                        </label>
+                        <div class="col-xs-7">
+                          <input tabindex="1" type="tel" id="CreditCard" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && click2AddTender($event))" data-currency-formatter numberonly ng-focuser="focusMe.CreditCard" ng-model="tender.amount" ng-keypress="setManualEntry()">
+                          <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label class="col-xs-5 control-label">
+                          <span data-translate="925">Card Type:</span>
+                        </label>
+                        <div class="col-xs-7">
+                          <select id="creditType" tabindex="3" class="form-control" ng-required="isFieldRequired('CARD_TYPE','credit_card') && !eftProvider" ng-model="tender.creditType" ng-options="cctype.sid as cctype.name for cctype in creditCardTypes">
+                            <option value style="display:none" data-translate="1358">Select...</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="row form-group margbot-3p" ng-show="tender.mode === 'Take'">
+                        <div class="col-xs-5 text-right">
+                          <label class="control-label">
+                            <span data-translate="1955">Force Authorization?</span>
+                          </label>
+                        </div>
+                        <div class="col-xs-7 top-padding5">
+                          <input type="checkbox" id="forceCreditAuth" class="checkbox" ng-false-value="'False'" ng-true-value="'True'" ng-change="amtUpdate(1)" ng-model="tender.forceCreditAuth">
+                        </div>
+                      </div>
+                      <div class="form-group" ng-show="sideBySide || tender.forceCreditAuth">
+                        <label class="col-xs-5 control-label">
+                          <span data-translate="926">Authorization No:</span>
+                        </label>
+                        <div class="col-xs-7">
+                          <input tabindex="4" maxlength="20" type="text" id="creditAuth" ng-required="isFieldRequired('AUTHORIZATION_CODE','credit_card')" class="form-control text-right" ng-focuser="focusMe.creditAuth" ng-model="tender.creditAuth" ng-change="amtUpdate(1);">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div ng-if="(activeTenderType === 2)&&(prefs.eft_provider >= '2')">
+                    <hr>
+                    <div ng-include="'/template/credit-tender-customization.tpl.htm'"></div>
+                  </div>
+
+                  <!-- COD -->
+                  <div ng-if="activeTenderType === 3">
+                    <div class="form-group top-margin10">
+                      <label class="col-xs-5 no-left-padding control-label">
+                        {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                      </label>
+                      <div class="col-xs-7 no-right-padding">
+                        <input type="text" id="COD" tabindex="1" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && removeFocus('COD'))" data-currency-formatter numberonly ng-focuser="focusMe.COD" ng-model="tender.amount" ng-disabled="cashButtonsDisabled" ng-keypress="setManualEntry()">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Charge -->
+                  <div ng-if="activeTenderType === 4">
+                    <div ng-if="!PrismUtilities.toBoolean(prefs.transactions_tenders_check_available_charge_balance) || (document && document.bt_cuid)">
+                      <div class="form-group top-margin10">
+                        <label class="col-xs-5 no-left-padding control-label">
+                          {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                        </label>
+                        <div class="col-xs-7 no-right-padding">
+                          <input tabindex="1" type="tel" id="Tenderamount-Charge" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && removeFocus('Tenderamount-Charge'))" data-currency-formatter numberonly ng-focuser="focusMe.Charge" ng-model="tender.amount" ng-keypress="setManualEntry()">
+                          <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                        </div>
+                      </div>
+                      <hr style="margin-top:15px">
+                      <div class="row form-group">
+                        <pos-charge-terms></pos-charge-terms>
+                      </div>
+                      <div class="row form-group">
+                        <pos-charge-terms-discount-percent></pos-charge-terms-discount-percent>
+                      </div>
+                      <div class="row form-group">
+                        <pos-charge-terms-discount-days></pos-charge-terms-discount-days>
+                      </div>
+                      <div class="row form-group">
+                        <pos-charge-terms-net-days></pos-charge-terms-net-days>
+                      </div>
+                    </div>
+                    <div ng-if="PrismUtilities.toBoolean(prefs.transactions_tenders_check_available_charge_balance) && (!document.bt_cuid || (document && !document.bt_cuid))">
+                      <span class="pull-right red-color" style="margin-right:15px" data-translate="7764">A customer is required to check charge limit.</span>
+                    </div>
+                  </div>
+
+                  <!-- Debit Card -->
+                  <div ng-if="activeTenderType === 11">
+                    <div class="row form-group top-margin10" style="margin-top:15px;">
+                      <label class="col-xs-5 control-label">
+                        {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input tabindex="1" type="tel" id="Tenderamount-Debit" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && click2AddTender($event))" data-currency-formatter numberonly ng-focuser="focusMe.Debit" ng-model="tender.amount" ng-keypress="setManualEntry()">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                    <hr style="margin-top:15px">
+                    <div class="row top-margin margin-bottom10">
+                      <div class="col-xs-5" style="padding-top: 7px;" data-translate="1484">Auth No</div>
+                      <div class="col-xs-7">
+                        <input tabindex="3" maxlength="20" ng-required="isFieldRequired('AUTHORIZATION_CODE','debit_card')" type="text" id="debitAuth" class="form-control text-right" ng-focuser="focusMe.debitAuth" ng-model="tender.debitAuth">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Gift Card -->
+                  <div ng-if="activeTenderType === 10">
+                    <div class="row form-group top-margin10" style="margin-top:15px;">
+                      <label class="col-xs-5 control-label">
+                        {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input type="tel" tabindex="1" id="GiftCard" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && click2AddTender($event))" data-currency-formatter numberonly ng-focuser="focusMe.GiftCard" ng-model="tender.amount" ng-keypress="setManualEntry()">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                    <hr style="margin-top:15px">
+                    <div ng-class="{'form-group':usingEFTMW, 'row top-margin margin-bottom10':!usingEFTMW}">
+                      <div ng-show="usingEFTMW">
+                        <label class="col-xs-5 control-label" data-translate="1484">Auth No</label>
+                      </div>
+                      <div ng-show="!usingEFTMW">
+                        <div class="col-xs-5" style="padding-top: 7px;" data-translate="1484">Auth No</div>
+                      </div>
+                      <div class="col-xs-7">
+                        <div class="col-xs-12">
+                          <input tabindex="3" maxlength="20" type="text" id="giftcardAuth" class="form-control text-right" ng-model="tender.giftcardAuth">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row top-margin" ng-show="usingEFTMW">
+                      <div class="col-xs-4 text-center">
+                        <button event-name="posTenderGiftCardPurchase" ng-disabled="disableGiftCard || document.status===4" type="button" id="purchaseGiftcardButton" class="btn btn-info" ng-click="giftCardTransaction('activate')"><span data-translate="930">Purchase</span></button>
+                      </div>
+                      <div class="col-xs-4 text-center">
+                        <button event-name="posTenderGiftCardAddValue" ng-disabled="disableGiftCard || document.status===4" type="button" id="addValueToGiftcardButton" class="btn btn-info" ng-click="giftCardTransaction('value')"><span data-translate="931">Add Value</span></button>
+                      </div>
+                      <div class="col-xs-4 text-center">
+                        <button event-name="posTenderGiftCardBalance" type="button" id="getGiftcardBalanceButton" class="btn btn-info" ng-click="giftCardTransaction('balance')"><span data-translate="932">Balance</span></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Checks -->
+                  <div ng-if="activeTenderType === 1">
+                    <div class="row form-group top-margin" style="margin-top:15px;">
+                      <label class="col-xs-5 control-label">
+                        {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input tabindex="1" type="tel" id="Check" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && removeFocus('Check'))" data-currency-formatter numberonly ng-focuser="focusMe.Check" ng-model="tender.amount" ng-keypress="setManualEntry()">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                    <hr style="margin-top:15px">
+                    <div class="row top-margin">
+                      <div class="col-xs-5" style="padding-top: 7px;" data-translate="933">Check No</div>
+                      <div class="col-xs-7">
+                        <input tabindex="2" type="text" id="checkNumber" maxlength="10" class="form-control text-right" ng-focuser="focusMe.checkNumber" ng-model="tender.checkNumber">
+                      </div>
+                    </div>
+                    <div class="row top-margin">
+                      <div class="col-xs-5" style="padding-top: 7px;" data-translate="1484">Auth No</div>
+                      <div class="col-xs-7">
+                        <input tabindex="5" maxlength="20" type="text" id="checkAuth" class="form-control text-right" ng-focuser="focusMe.checkAuth" ng-model="tender.checkAuth">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Gift Certificate -->
+                  <div ng-if="activeTenderType === 9">
+                    <div class="row form-group top-margin10" style="margin-top:15px;">
+                      <label class="col-xs-5 control-label">
+                        {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input tabindex="1" type="tel" id="GiftCert" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && removeFocus('GiftCert'))" data-currency-formatter numberonly ng-focuser="focusMe.GiftCertificate" ng-model="tender.amount" ng-keypress="setManualEntry()">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                    <hr style="margin-top:15px">
+                    <div class="row top-margin">
+                      <div class="col-xs-5" data-translate="938">Certificate No</div>
+                      <div class="col-xs-7">
+                        <input tabindex="2" type="text" id="giftcertNumber" class="form-control text-right" ng-focuser="focusMe.giftcertNumber" ng-model="tender.giftcertNumber">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Store Credit -->
+                  <div ng-if="activeTenderType === 5">
+
+                    <div class="form-group">
+                      <div class="row top-margin10">
+                        <label class="col-xs-5 control-label">
+                          {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                        </label>
+                        <div class="col-xs-7">
+                          <input tabindex="1" type="tel" id="StoreCredit" ng-disabled="customerStoreCredit===0" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && removeFocus('StoreCredit'))" data-currency-formatter numberonly ng-focuser="focusMe.StoreCredit" ng-model="tender.amount" ng-keypress="setManualEntry()">
+                          <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                        </div>
+                      </div>
+                      <hr style="margin-top:15px">
+                      <div class="row top-margin">
+                        <label class="col-xs-5 control-label" data-translate="1456">Customer Name</label>
+                        <div class="col-xs-7">
+                          <input tabindex="2" type="text" class="form-control" ng-readonly="true" ng-model="customerName">
+                        </div>
+                      </div>
+                      <div class="row top-margin">
+                        <label class="col-xs-5 control-label" data-translate="750">Customer ID</label>
+                        <div class="col-xs-7">
+                          <input tabindex="3" type="text" class="form-control" ng-readonly="true" ng-model="document.bt_id">
+                        </div>
+                      </div>
+                      <div class="row top-margin">
+                        <label class="col-xs-5 control-label" data-translate="3009">Avail Store Credit</label>
+                        <div class="col-xs-7">
+                          <input tabindex="4" type="text" class="form-control" ng-readonly="true" data-currency-formatter numberonly ng-model="customerStoreCredit">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Deposits -->
+                  <div ng-if="activeTenderType === 7">
+                    <div class="form-group">
+                      <label class="col-xs-5 control-label">
+                        {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input tabindex="1" type="tel" id="Deposit" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && removeFocus('Deposit'))" data-currency-formatter numberonly ng-focuser="focusMe.Deposit" ng-model="tender.amount" ng-keypress="setManualEntry()">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xs-5" data-translate="940">Available Deposit</div>
+                      <div class="col-xs-7">
+                        <input tabindex="2" type="text" id="availableDeposit" class="form-control text-right" data-currency-formatter numberonly ng-model="availableDeposit" ng-readonly="true">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Foreign Currency -->
+                  <div ng-if="activeTenderType === 12">
+                    <div class="row form-group top-margin" style="margin-top:15px;">
+                      <label class="col-xs-5 control-label" data-translate="941">Foreign Currency:</label>
+                      <div class="col-xs-7">
+                        <select id="currencyType" tabindex="5" class="form-control" ng-change="loadForeignCurrency()" ng-model="tender.currencyType" ng-options="c.sid as c.currency_name for c in currencyList"><option value style="display:none" data-translate="1358">Select...</option>
+                        </select>
+                      </div>
+                    </div>
+                    <hr style="margin-top:15px">
+                    <div class="row form-group top-margin">
+                      <label class="col-xs-6 control-label" data-translate="942">Foreign Due</label>
+                      <div class="col-xs-6">
+                        <input tabindex="1" type="text" id="foreigncurrencyForeignDue" foreign-currency-formatter="activeFC" class="form-control text-right" ng-readonly="true" display-positive="display-positive" ng-model="tender.foreigncurrencyTakeAmount">
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin">
+                      <label class="col-xs-6 control-label">{{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                      </label>
+                      <div class="col-xs-6">
+                        <input tabindex="6" type="text" id="ForeignCurrency" numberonly foreign-currency-formatter="activeFC" name="ForeignCurrency" class="form-control text-right" ng-keydown="(($event.keyCode === 13) && removeFocus('ForeignCurrency'))" ng-focuser="focusMe.ForeignCurrency" display-positive="display-positive" ng-model="tender.amount" ng-keypress="setManualEntry()">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin">
+                      <label class="col-xs-6 control-label" data-translate="943">Base Currency:</label>
+                      <div class="col-xs-6">
+                        <input type="text" id="foreigncurrencyBaseCurrency" class="form-control text-right" ng-readonly="true" ng-model="baseCurrencyName">
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin">
+                      <label class="col-xs-6 control-label">{{tender.mode | translate}} <span data-translate="1480">Rate:</span></label>
+                      <div class="col-xs-6">
+                        <input tabindex="2" type="text" id="foreigncurrencyTakeRate" class="form-control text-right" ng-readonly="true" ng-model="tender.foreigncurrencyRate">
+                      </div>
+                    </div>
+                    <div class="row top-margin" ng-if="invalidExchangeRate">
+                      <div class="col-xs-12">
+                        <div class="alert alert-danger" role="alert" data-translate="6270">No valid exchange rate exists for the selected currency.</div>
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin">
+                      <label class="col-xs-6 control-label">Base {{tender.mode | translate}}
+                        <span data-translate="982">Amount:</span></label>
+                      <div class="col-xs-6">
+                        <input tabindex="3" type="text" id="foreigncurrencyBaseTakeAmount" class="form-control text-right" data-currency-formatter ng-readonly="true" ng-model="tender.foreigncurrencyBaseTakeAmount">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Central Gift Card -->
+                  <div ng-if="activeTenderType === 15">
+                    <div class="row form-group top-margin10" style="margin-top:15px;">
+                      <label class="col-xs-5 control-label">
+                        {{tender.mode | translate}} <span data-translate="982">Amount:</span>
+                        <div ng-if="tender.mode === 'Give' && purchaseLimitGCConst > 0">
+                          (<em data-translate="3270">max.</em> {{purchaseLimitGCConst | currency}})
+                        </div>
+                      </label>
+                      <div class="col-xs-7">
+                        <input type="text" tabindex="1" id="CentralGiftCard" name="CentralGiftCard" class="form-control text-right" data-currency-formatter numberonly ng-focuser="focusMe.CentralGiftCard" ng-model="tender.amount" ng-keypress="setManualEntry()" max="{{tender.mode === 'Give' && purchaseLimitGCConst > 0 ? purchaseLimitGCConst : undefined}}">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                    <hr style="margin-top:15px">
+                    <div class="row form-group top-margin">
+                      <label class="col-xs-5 control-label">
+                        <span data-translate="2997">Central Gift Card No</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <div class="row form-group">
+                          <div class="col-xs-10">
+                            <input tabindex="2" type="{{centralGiftCardElementType}}" id="centralGiftCardNumber" class="form-control text-right" ng-disabled="!allowGCKey" ng-required="(!centralGiftCardGenerateCentralID || tender.mode === 'Take') && activeTenderType === 15" ng-maxlength="prefs.pos_tenders_gift_cards_number_max_length" ng-model="tender.centralCardNumber" ng-keydown="(($event.keyCode===13) && (centralGiftCardTransaction('balance', true)))" swipe-tracker after-swipe="centralGiftCardTransaction('balance', true)">
+                          </div>
+                          <div class="col-xs-2">
+                            <button class="btn btn-info btn-block" ng-click="swipeCard('centralCardNumber')" type="button"><span class="glyphicon glyphicon-credit-card"></span></button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin">
+                      <label class="col-xs-5 control-label">
+                        <span data-translate="932">Balance</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input type="tel" id="centralGiftCardBalance" name="centralGiftCardBalance" class="form-control text-right" data-currency-formatter numberonly ng-model="tender.cardBalance" ng-readonly="true" ng-disabled="true">
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin" ng-if="tender.cardMaxBalance">
+                      <label class="col-xs-5 control-label">
+                        <span data-translate="5940">Maximum Balance</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input type="tel" id="centralGiftCardMax" name="centralGiftCardMax" class="form-control text-right" data-currency-formatter numberonly ng-model="tender.cardMaxBalance" ng-readonly="true" ng-disabled="true">
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin" ng-if="tender.cardExpireDate">
+                      <label class="col-xs-5 control-label">
+                        <span data-translate="2094">Expiration Date</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <dateinput id="centralGiftCardExpire" name="centralGiftCardExpire" ng-model="tender.cardExpireDate" disabled="true" is-disabled="true"></dateinput>
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin" style="margin-top:15px;" ng-if="tender.mode === 'Take'">
+                      <div class="col-xs-12">
+                        <button event-name="posTenderCentralGiftCardClear" ng-show="centralCardRejected" type="button" id="clearCentralGiftcardButton" class="btn btn-block btn-info" ng-click="centralGiftCardClearData()"><span data-translate="1335">Clear</span></button>
+                      </div>
+                      <div class="col-xs-12 top-margin">
+                        <button event-name="posTenderCentralGiftCardBalance" ng-disabled="!tender.centralCardNumber || tender.centralCardNumber.length === 0" type="button" id="getCentralGiftcardBalanceButton" class="btn btn-block btn-info" data-permission="CheckCentralGiftCardBal" ng-click="centralGiftCardTransaction('balance')"><span data-translate="932">Balance</span></button>
+                      </div>
+                      <div class="col-xs-12 top-margin">
+                        <button event-name="posTenderCentralGiftCardPurchase" type="button" id="purchaseCentralGiftcardButton" class="btn btn-block btn-info" ng-click="centralGiftCardTransaction('activate')"><span data-translate="930">Purchase</span></button>
+                      </div>
+                    </div>
+                    <div class="row top-margin" style="margin-top:15px;" ng-if="tender.mode === 'Give'">
+                      <div class="col-xs-12">
+                        <button event-name="posTenderCentralGiftCardClear" ng-show="centralCardRejected" type="button" id="clearCentralGiftcardButton" class="btn btn-block btn-info" ng-click="centralGiftCardClearData()"><span data-translate="1335">Clear</span></button>
+                      </div>
+                      <div class="col-xs-12 top-margin">
+                        <button event-name="posTenderCentralGiftCardBalance" ng-disabled="!tender.centralCardNumber || tender.centralCardNumber.length === 0" type="button" id="getCentralGiftcardBalanceButton" class="btn btn-block btn-info" data-permission="CheckCentralGiftCardBal" ng-click="centralGiftCardTransaction('balance')"><span data-translate="932">Balance</span></button>
+                      </div>
+                      <div class="col-xs-12 top-margin">
+                        <button event-name="posTenderCentralGiftCardPurchase" type="button" id="purchaseCentralGiftcardButton" class="btn btn-block btn-info" ng-click="centralGiftCardTransaction('activate')"><span data-translate="930">Purchase</span></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Central Credit -->
+                  <div ng-if="activeTenderType === 17">
+                    <div class="row form-group top-margin10">
+                      <label class="col-xs-5 control-label">
+                        {{tender.mode}} <span data-translate="982">Amount:</span>
+                        <div ng-if="tender.mode === 'Give' && purchaseLimit > 0">
+                          (<em data-translate="3270">max.</em> {{(purchaseLimit - centralCreditGiven) | currency}})
+                        </div>
+                      </label>
+                      <div class="col-xs-7">
+                        <input type="text" tabindex="1" id="CentralCredit1" name="CentralCredit" class="form-control text-right" data-currency-formatter numberonly ng-focuser="focusMe.CentralCredit" ng-model="tender.amount" ng-keypress="setManualEntry()" max="{{tender.mode === 'Give' && purchaseLimit > 0 ? purchaseLimit - centralCreditGiven : undefined}}">
+                        <em ng-show="oTenderFlag1 || oTenderFlag2" style="color:red">{{oTenderFlag1}}<br>{{oTenderFlag2}}</em>
+                      </div>
+                    </div>
+                    <hr style="margin-top:15px">
+                    <div class="row form-group top-margin">
+                      <label class="col-xs-5 control-label">
+                        <span data-translate="751">Customer Name</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input type="text" tabindex="2" id="centralCustomerName" name="centralCustomerName" class="form-control text-right" ng-disabled="true" ng-model="document.full_name">
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin" ng-show="tender.mode === 'Take'">
+                      <label class="col-xs-5 control-label">
+                        <span data-translate="3010">Store Credit ID</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input type="text" tabindex="2" id="centralCustomerID" name="centralCustomerID" class="form-control text-right" ng-model="tender.creditID">
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin">
+                      <label class="col-xs-5 control-label">
+                        <span>{{labelBalance}}</span>
+                      </label>
+                      <div class="col-xs-7">
+                        <input type="tel" id="centralCreditBalance" name="centralCreditBalance" class="form-control text-right" data-currency-formatter numberonly ng-model="customerStoreCredit" ng-readonly="true" ng-disabled="true">
+                      </div>
+                    </div>
+                    <div class="row form-group top-margin">
+                      <div class="col-xs-4 col-xs-offset-4 text-center" ng-if="tender.mode === 'Take'">
+                        <button event-name="posStoreCreditBalance" type="button" id="getStoreCreditBalanceButton" class="btn btn-info" data-permission="CheckCentralCreditBal" ng-click="centralCreditTransaction('balance')"><span data-translate="932">Balance</span></button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                <div class="panel-footer">
+                  <div class="row">
+                    <div class="col-xs-12 no-padding">
+                      <div class="col-xs-5">
+                        <label class="pull-left top-margin">{{tender.mode | translate}} {{(tender.tenderType==='COD')?codName:tenderName}}</label>
+                      </div>
+                      <div class="col-xs-7">
+                        <button event-name="posTenderTake" type="button" id="takeButton" class="btn btn-success col-xs-12" ng-disabled="(!tender.amount && !tender.creditID.length>0)||!tenderDialogueForm.$valid||!enableTakeButton||rounding||invalidExchangeRate" ng-show="showTake" ng-click="addTender()">
+                          <span data-translate="1481">Take</span>
+                        </button>
+                        <button event-name="posTenderGive" ng-disabled="(!tender.amount||!tenderDialogueForm.$valid)||(!enableVoidButton)" type="button" id="giveButton" class="btn btn-warning col-xs-12" ng-show="showGive" ng-click="addTender()">
+                          <span data-translate="1482">Give</span>
+                        </button>
+                        <button event-name="posTenderTake" ng-disabled="!tender.amount||!enableTakeButton" type="button" id="noTenderActionButton" class="btn btn-default col-xs-12" ng-show="showBalanced" ng-click="addTender()">
+                          <span data-translate="1481">Take</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div ng-if="showTabArea2" class="row top-margin" id="payments">
+                <div class="col-xs-12">
+
+                      <div class="panel-header top-margin10">
+                        <strong><span data-translate="1483">Payments</span></strong>
+                        <div class="top-margin10" ng-if="takenTenders.length === 0" data-translate="1361">None</div>
+                        <div class="panel-body SmallResultsPane">
+                            <div class="list-group">
+                                <a id="takenTender{{$index}}" index="{{$index}}" class="list-group-item" ng-repeat="thisTransactionTender in takenTenders">
+                                    <div class="row">
+                                        <div class="col-xs-3">
+                                            <button event-name="posTenderVoidPayment" id="voidTakeTender{{$index}}" type="button" class="btn btn-danger btn-sm" style="margin-top: .3em;" ng-disabled="!enableVoidButton" ng-click="voidTender(thisTransactionTender.sid,$index,'Take')">
+                                                <span data-translate="1486">Void</span>
+                                            </button>
+                                        </div>
+                                        <div class="col-xs-5">
+                                          <span class="form-control-static">
+                                              <span ng-hide="thisTransactionTender.tender_type === 12">
+                                                  {{thisTransactionTender.tender_name}} {{thisTransactionTender.card_number}}
+                                              </span>
+                                              <span ng-show="thisTransactionTender.tender_type === 17">
+                                                  <span ng-show="thisTransactionTender.redeem_credit_id && thisTransactionTender.new_credit_id">
+                                                      &nbsp;<span data-translate="3032">Redeemed</span> {{thisTransactionTender.redeem_credit_id}} for {{thisTransactionTender.new_credit_value + thisTransactionTender.taken|currency}}
+                                                  </span>
+                                                  <span ng-show="thisTransactionTender.redeem_credit_id && !thisTransactionTender.new_credit_id">
+                                                      &nbsp;<span data-translate="3032">Redeemed</span> {{thisTransactionTender.redeem_credit_id}} for {{thisTransactionTender.taken|currency}}
+                                                  </span>
+                                                  <span ng-show="thisTransactionTender.new_credit_id">
+                                                      &nbsp;<span data-translate="3033">Issued</span> {{thisTransactionTender.new_credit_id}} for {{thisTransactionTender.new_credit_value|currency}}
+                                                  </span>
+                                              </span>
+                                              <span ng-show="thisTransactionTender.tender_type === 1 && thisTransactionTender.check_number">
+                                                <br><span data-translate="2084">Check No.</span> {{thisTransactionTender.check_number}}
+                                              </span>
+                                              <span ng-show="thisTransactionTender.tender_type === 1 || thisTransactionTender.tender_type === 2 || thisTransactionTender.tender_type === 10 || thisTransactionTender.tender_type === 11">
+                                                <br><span data-translate="1484">Auth No:</span> {{thisTransactionTender.authorization_code}}
+                                              </span>
+                                              <span ng-show="thisTransactionTender.tender_type === 12">
+                                                  {{thisTransactionTender.foreign_currency_name}}:
+                                                  � �{{thisTransactionTender.base_taken}}
+                                              </span>
+                                          </span>
+                                        </div>
+                                        <div class="col-xs-4 text-right">
+                                            <p class="form-control-static">
+                                                {{thisTransactionTender.taken|currency}}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                      </div>
+
+                    <div class="panel-header"><strong><span data-translate="1485">Change</span></strong>
+                        <div class="top-margin10" ng-if="givenTenders.length === 0" data-translate="1361">None</div>
+                        <div class="panel-body SmallResultsPane">
+                          <div class="list-group">
+                            <a id="givenTender{{$index}}" index="{{$index}}" class="list-group-item" ng-repeat="thisTransactionTender in givenTenders">
+                              <div class="row">
+                                <div class="col-xs-3">
+                                  <button event-name="posTenderVoidChange" id="voidGiveTender{{$index}}" class="btn btn-danger btn-sm" type="button" ng-disabled="!enableVoidButton" ng-click="voidTender(thisTransactionTender.sid, $index, 'Give')"><span data-translate="1486">Void</span></button>
+                                </div>
+                                <div class="col-xs-5">
+                                  <span class="form-control-static">
+                                      <span ng-hide="thisTransactionTender.tender_type === 12">
+                                          {{thisTransactionTender.tender_name}}<span ng-show="thisTransactionTender.card_number"> {{thisTransactionTender.card_number}}</span>
+                                      </span>
+                                      <span ng-show="thisTransactionTender.tender_type === 17">
+                                          <span ng-show="thisTransactionTender.redeem_credit_id && thisTransactionTender.new_credit_id">
+                                              &nbsp;<span data-translate="3032">Redeemed</span> {{thisTransactionTender.redeem_credit_id}} for {{thisTransactionTender.new_credit_value + thisTransactionTender.given|currency}}
+                                          </span>
+                                          <span ng-show="thisTransactionTender.redeem_credit_id && !thisTransactionTender.new_credit_id">
+                                              &nbsp;<span data-translate="3032">Redeemed</span> {{thisTransactionTender.redeem_credit_id}} for {{thisTransactionTender.given|currency}}
+                                          </span>
+                                          <span ng-show="thisTransactionTender.new_credit_id">
+                                              &nbsp;<span data-translate="3033">Issued</span> {{thisTransactionTender.new_credit_id}} for {{thisTransactionTender.new_credit_value|currency}}
+                                          </span>
+                                      </span>
+                                      <span ng-show="thisTransactionTender.tender_type === 15">
+                                          &nbsp;<span data-translate="3033">Issued</span> {{thisTransactionTender.central_card_number}} for {{thisTransactionTender.given|currency}}
+                                      </span>
+                                      <span ng-show="thisTransactionTender.tender_type === 1 || thisTransactionTender.tender_type === 2 || thisTransactionTender.tender_type === 10 || thisTransactionTender.tender_type === 11">
+                                          � �<br><span data-translate="1484">Auth No:</span> {{thisTransactionTender.authorization_code}}
+                                      </span>
+                                      <span ng-show="thisTransactionTender.tender_type === 12">
+                                          {{thisTransactionTender.foreign_currency_name}}:
+                                          � �{{thisTransactionTender.base_given}}
+                                      </span>
+                                  </span>
+                                </div>
+                                <div class="col-xs-4 text-right">
+                                  <p class="form-control-static">
+                                    {{thisTransactionTender.given|currency}}
+                                  </p>
+                                </div>
+                              </div>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="panel-footer SmallResultsPane">
+                        <div class="row">
+                          <div class="col-xs-6">
+                            <span data-translate="1833">Total</span>
+                          </div>
+                          <div class="col-xs-6 text-right">
+                            <input type="text" class="form-control text-right" disabled="disabled" data-currency-formatter="" numberonly="" ng-readonly="true" ng-model="document.due_amt">
+                          </div>
+                        </div>
+
+                        <div class="row">
+                          <div class="col-xs-6">
+                            <span data-translate="1487">Take Amount</span>
+                          </div>
+                          <div class="col-xs-6" text-right="">
+                            <input type="text" id="tenderTakeProcessed" disabled="disabled" class="form-control text-right" data-currency-formatter="" numberonly="" ng-readonly="true" ng-model="document.taken_amt">
+                          </div>
+                        </div>
+
+                        <div class="row">
+                          <div class="col-xs-6">
+                            <span data-translate="1488">Give Amount</span>
+                          </div>
+                          <div class="col-xs-6 text-right">
+                            <input type="text" id="tenderGiveProcessed" disabled="disabled" class="form-control text-right" data-currency-formatter="" numberonly="" ng-readonly="true" ng-model="document.given_amt">
+                          </div>
+                        </div>
+                      </div>
+
+                </div>
+              </div> <!-- end of showTabArea2 - (Payments) -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!--<div class="modal fade" id="tenderTypeModal" tabindex="-1" role="dialog" aria-labelledby="tenderTypeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+              <h4 class="modal-title" data-translate="needsID">Tender Type</h4>
+            </div>
+            <div class="modal-body">
+
+              <div class="row">
+                <div class="col-xs-12">
+                  <button event-name="posTenderTypesCash" type="button" id="CashButton" class="btn btn-lg btn-info btn-block tender" ng-disabled="AvailableTenders.cashButtonDisabled" ng-click="setTender('Cash')"><span data-translate="571" class="ng-scope">Cash</span></button>
+                </div>
+              </div>
+              <div class="row top-margin">
+                <div class="col-xs-12">
+                  <button event-name="posTenderTypesCredit" type="button" id="CreditButton" class="btn btn-lg btn-info btn-block tender" ng-disabled="AvailableTenders.creditButtonDisabled" ng-click="setTender('CreditCard')"><span data-translate="573" class="ng-scope">Credit</span></button>
+                </div>
+              </div>
+              <div class="row top-margin">
+                <div class="col-xs-12">
+                  <button event-name="posTenderTypesDebit" type="button" id="DebitCardButton" class="btn btn-lg btn-info btn-block tender" ng-disabled="AvailableTenders.debitButtonDisabled" ng-click="setTender('Debit Card')"><span data-translate="574" class="ng-scope">Debit</span></button>
+                </div>
+              </div>
+              <div class="row top-margin">
+                <div class="col-xs-12">
+                  <button event-name="posTenderTypesGiftCard" type="button" id="GiftCardButton" class="btn btn-lg btn-info btn-block tender" ng-disabled="AvailableTenders.giftCardButtonDisabled" ng-click="setTender('Gift Card')" disabled="disabled"><span data-translate="575" class="ng-scope">Gift Card</span></button>
+                </div>
+              </div>
+              <div class="row top-margin">
+                <div class="col-xs-12">
+                  <button event-name="posTenderTypesCheck" type="button" id="CheckButton" class="btn btn-lg btn-info btn-block tender" ng-disabled="AvailableTenders.checkButtonDisabled" ng-click="setTender('Check')"><span data-translate="572" class="ng-scope">Check</span></button>
+                </div>
+              </div>
+              <div class="row top-margin">
+                <div class="col-xs-12">
+                  <button event-name="posTenderTypesGiftCert" type="button" id="GiftCertButton" class="btn btn-lg btn-info btn-block tender" ng-disabled="AvailableTenders.giftCertButtonDisabled" ng-click="setTender('Gift Certificate')" disabled="disabled"><span data-translate="576" class="ng-scope">Gift Certificate</span></button>
+                </div>
+              </div>
+              <div class="row top-margin">
+                <div class="col-xs-12">
+                  <button event-name="posTenderTypesStoreCredit" type="button" id="StoreCreditButton" class="btn btn-lg btn-info btn-block tender" ng-disabled="AvailableTenders.storeCreditButtonDisabled" ng-click="setTender('Store Credit')" disabled="disabled"><span data-translate="577" class="ng-scope">Store Credit</span></button>
+                </div>
+              </div>
+              <div class="row top-margin">
+                <div class="col-xs-12">
+                  <button event-name="posTenderTypesDeposit" type="button" id="DepositButton" class="btn btn-lg btn-info btn-block ng-hide tender" ng-show="depositAvailable" ng-click="setTender('Deposit')"><span data-translate="578" class="ng-scope">Deposit</span></button>
+                </div>
+              </div>
+              <div class="row top-margin">
+                <div class="col-xs-12">
+                  <button event-name="posTenderTypesForeignCurrency" type="button" id="ForeignCurrencyButton" class="btn btn-lg btn-info btn-block tender" ng-disabled="AvailableTenders.foreignCurrencyButtonDisabled" ng-click="setTender('Foreign Currency')" disabled="disabled"><span data-translate="579" class="ng-scope">Foreign Currency</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> //container -->
+</ng-form>

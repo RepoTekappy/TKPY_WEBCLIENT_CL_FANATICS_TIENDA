@@ -1,0 +1,15 @@
+<div class="btn-group">
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+
+    <button data-permission="adjmemosunholdmemo" class="btn btn-default" data-permission-disabled="!adjMemo.memo.sid||adjMemo.memo.status!==3||adjMemo.saving" ng-click="toggleHold()">
+        <span ng-if="!adjMemo.memo.held" data-translate="775">Hold</span>
+        <span ng-if="adjMemo.memo.held" data-translate="4028">Unhold</span>
+    </button>
+</div>

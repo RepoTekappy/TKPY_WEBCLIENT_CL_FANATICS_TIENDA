@@ -1,0 +1,33 @@
+<!--
+==============================================================================================================
+
+Copyright (c) 2020 Retail Pro International, LLC. - All Rights Reserved.
+This source code is Proprietary and Confidential Information of Retail Pro International, LLC.
+
+==============================================================================================================
+-->
+<form name="service.form">
+  <br>
+  <div class="panel-body">
+    <div class="form-group">
+      <div ui-grid-resize-columns="" id="grid1" ui-grid-cellnav="" ui-grid-selection="" ui-grid="gridOptions">
+      </div>
+    </div>
+  </div>
+  <div class="panel-footer right" style="position: absolute;bottom: 0;width: 100%">
+    <div class="row text-center">
+      <paging-control ng-if="gridOptions.data.length || gridOptions.totalRecords" grid-reference="gridApi" total-records="gridOptions.totalRecords" results-per-page="20" call-back="getPage" init-page="page">
+      </paging-control>
+    </div>
+    <div class="row text-center" ng-if="gridOptions.totalRecords">
+      <div class="badge-info badge record-count"><span data-translate="2789">Total Records</span> {{gridOptions.totalRecords}}</div>
+    </div>
+    <div class="row text-left">
+      <button class="btn btn-info btn-lrg" type="button" ng-disabled="(service.form && !service.form.$valid) || service.mode==='new' || service.saving" ng-click="generate()"><span data-translate="5255">Generate</span></button>
+      <button class="btn btn-info btn-lrg" type="button" ng-disabled="(service.form && !service.form.$valid) || service.mode==='new' || service.saving" ng-click="import()"><span data-translate="3719">Import</span></button>
+      <button class="btn btn-info btn-lrg" type="button" ng-disabled="(service.form && !service.form.$valid) || service.mode==='new' || service.saving || countSelectedRows===0" ng-click="edit()"><span data-translate="774">Edit</span></button>
+      <button class="btn btn-info btn-lrg" type="button" ng-disabled="(service.form && !service.form.$valid) || service.mode==='new' || service.saving" ng-click="add()"><span data-translate="581">New</span></button>
+    </div>
+  </div>
+
+</form>
