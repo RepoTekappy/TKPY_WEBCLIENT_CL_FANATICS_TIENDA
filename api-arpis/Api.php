@@ -205,10 +205,17 @@ class Api extends Rest
 	}  	
 	
 	private function escribe_log($archivo,$texto){ 
-	 $ddf = fopen("Logs/".date("Ymd")."_".$archivo.'.log','a'); 
-	 fwrite($ddf,"[".date("r")."] $texto\r\n"); 
-	 fclose($ddf); 
-	} 
+		// Crea Logs/ si no existe y no corta el endpoint si no puede escribir (antes: fwrite(false) -> HTTP 500)
+		try {
+			if (!is_dir("Logs")) { @mkdir("Logs", 0777, true); }
+			$ddf = @fopen("Logs/".date("Ymd")."_".$archivo.'.log','a'); 
+			if ($ddf !== false) {
+				fwrite($ddf,"[".date("r")."] $texto\r\n"); 
+				fclose($ddf); 
+			}
+		} catch (Throwable $e) {
+		}
+	}
 	
 	private function getDirTiendas() 
 	{  	

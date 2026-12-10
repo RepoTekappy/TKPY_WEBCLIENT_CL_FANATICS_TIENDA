@@ -1,3 +1,9 @@
+<!-- LOG DE EVENTOS VENTA / RECEPCION / TRANSFERENCIA (TEKAPPY) - DEBE IR AL INICIO DE customizations.html -->
+<script type="text/javascript" src="/plugins/TEKAPPY/LOGVENTA/LogVentaListener.js?version=1.6"></script>
+<!-- END LOG DE EVENTOS (TEKAPPY)-->
+<!-- GUARDA PRECIO DE DEVOLUCIONES AL QUITAR EL CLIENTE (TEKAPPY) -->
+<script type="text/javascript" src="/plugins/TEKAPPY/GUARDADEVOLUCION/GuardaDevolucionCliente.js?version=1.0-CL"></script>
+<!-- END GUARDA DEVOLUCIONES (TEKAPPY)-->
 <!-- POSFLAGCONTROL (ENIAC)-->
 <script type="text/javascript" src="/plugins/ENIAC/POSFLAG/Controllers/PosFlagControlCtrl.js?version=1.5"></script>
 <script type="text/javascript" src="/plugins/ENIAC/POSFLAG/Listeners/PosFlagControlListener.js?version=1.5"></script>
@@ -77,9 +83,13 @@
 <!-- END CONTROLA VALIDACIÓN CREAR INVENTARIO (ARPIS)-->
 
 
+<!-- GUARDA DOCUMENTOS DE CAMBIO venta + devolucion (TEKAPPY) - antes de facturar corre primero (unshift) -->
+<script type="text/javascript" src="/plugins/TEKAPPY/GUARDACAMBIO/GuardaCambio.js?version=1.2"></script>
+<!-- END GUARDA DOCUMENTOS DE CAMBIO (TEKAPPY)-->
+
 <!-- IMPORTANTE SIEMPRE SE DEBE EJECUTAR COMO EL ULTIMO SCRIPT -->
 <!-- CONTROL PARA REDONDEO DE PRECIO (ARPIS)-->
-<script type="text/javascript" src="/plugins/ARPIS/REDONDEO/ControlRedondeo.js?version=1.5"></script>
+<script type="text/javascript" src="/plugins/ARPIS/REDONDEO/ControlRedondeo.js?version=1.6"></script>
 <!-- END CONTROL PARA REDONDEO DE PRECIO (ARPIS)-->
 
 <!-- VARIABLE GLOBAL PARA DETERMINAR SI SE UTILIZA VALIDADOR DE DIRECCIONDES DE GOOGLE (ARPIS)-->

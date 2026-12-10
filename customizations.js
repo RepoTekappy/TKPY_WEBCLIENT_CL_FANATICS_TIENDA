@@ -39,6 +39,7 @@
 	//****** FILA ACTIVA VYV ******//
 	dependencies.push('prismPluginsVyV.pos.register.controllers.VyVitemType');
 	dependencies.push('prismPluginsVyV.pos.register.controllers.vyvposItemDetails');
+	dependencies.push('tekappyPlugins.logVenta');
 
     /*DO NOT MODIFY BELOW THIS LINE!*/
     ng.module('prismApp.customizations', dependencies, null);
